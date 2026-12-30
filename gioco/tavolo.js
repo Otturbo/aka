@@ -83,8 +83,8 @@ function tavolo() {
   vecchi = pezzi; vecchi.mio = mio; m.classList.toggle('affanno', p.energeni < 3 && p.fase === 'azione'); adatta();
   if (!mio) $('#app').querySelectorAll('[data-a]').forEach(x => x.removeAttribute('data-a')); // chi guarda il tavolo di un altro legge soltanto
   if (nuovi.length) scivola(prima); differenze();
-  // a inizio turno, finiti i passi obbligati, la domanda sulle carte aspetta che il tavolo sia libero. Chi si fa guidare non la vede: i cambi li propone la guida
-  if (ui.cambio && mio && !ui.foglio && !p.nuove.length && !p.scelta && !p.prova) { ui.cambio = false; if (!ui.senzaCambio && !ui.segue && !p.pianoFatto && !p.azioni && p.fase === 'azione' && !M.esausto(p) && p.passo >= db.avventura.ingresso && p.onirux.length + p.repertorio.length + p.arsenale.length) ui.foglio = ['cambio']; }
+  // a inizio turno, finiti i passi obbligati, la domanda sulle carte aspetta che il tavolo sia libero
+  if (ui.cambio && mio && !ui.foglio && !p.nuove.length && !p.scelta && !p.prova) { ui.cambio = false; if (!ui.senzaCambio && !p.pianoFatto && !p.azioni && p.fase === 'azione' && !M.esausto(p) && p.passo >= db.avventura.ingresso && p.onirux.length + p.repertorio.length + p.arsenale.length) ui.foglio = ['cambio']; }
   // finiti i passi obbligati si chiede una volta sola se si vuole la guida passo passo
   if (!ui.chiesto && mem.get('aka-segue') === null && mio && !ui.foglio && !p.nuove.length && !p.scelta && !p.prova && p.passo >= db.avventura.ingresso) { ui.chiesto = true; mem.set('aka-segue', ''); ui.foglio = ['segui']; }
   disegnaFoglio();
@@ -117,7 +117,7 @@ const nomeVoce = v => v.tipo === 'Topic' ? `Topic ${v.nome}` : v.nome;
 const spunte = (v, apri) => { const ora = v.find(c => !c.fatto); return `<ul class="spunte">${v.map(c => `<li class="${c.fatto ? 'fatto' : ''}">${esc(c.testo)}${c.fatto ? '' : `<details ${apri && c === ora ? 'open' : ''}><summary>Come si fa</summary><ol>${c.come.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>`}</li>`).join('')}</ul>`; };
 // Segui un'Aspirazione completata? Allora la guida torna sui compiti del passo.
 const seguita = p => p.aspir.includes(T.ui.segue) ? T.ui.segue : T.ui.segue && 'passo';
-const segui = (p, cosa) => { const on = seguita(p) === cosa; return `<button class="bt ${on ? 'piano' : 'oro'}" data-segui="${on ? '' : esc(cosa)}" aria-pressed="${on}">${on ? 'Guida accesa. Tocca per spegnerla' : 'Guidami passo passo'}</button>`; };
+const segui = (p, cosa) => { const on = seguita(p) === cosa; return `<button class="bt ${on ? 'piano' : 'oro'}" data-segui="${on ? '' : esc(cosa)}" aria-pressed="${on}">${on ? 'Guida accesa. Tocca per spegnerla' : 'Guidami passo passo'}</button>${on ? '<p class="sub">Ti indica solo le meccaniche che non hai ancora usato.</p>' : ''}`; };
 const barra = (nome, icona, v, max, cl) => `<div class="barra ${cl}"><span>${ic(icona)}${nome}<b>${v}/${max}</b></span><i><i style="width:${Math.max(0, Math.min(100, v / max * 100))}%"></i></i></div>`;
 const lettura = l => `<div class="lettura"><h3>${esc(l.titolo)}</h3>${l.testo.trim().split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
 const spiegaOnirux = `<div class="spiega"><span class="mini mazzo onirux"><span>${ic('dx-abilita')}</span><b>Onirux</b></span><p>L'<b>Onirux</b> è il mazzo delle Abilità che possiedi e non hai in mano.</p></div>`;
@@ -155,7 +155,7 @@ const FOGLI = {
       + P.letture.filter((_, i) => p.dati.includes(p.passo + 'l' + i)).map(lettura).join('')
       + `<details><summary>Sei bloccato?</summary><p>Puoi passare al passo seguente. Ricevi le sue carte, ma non i premi che ti mancano.</p>${bt('Salta questo passo', { t: 'passo' }, 'piano', p.passo > av.passi.length - 2)}</details>`;
   },
-  segui: () => testa('Vuoi una guida passo passo?') + '<p>A ogni mossa ti mostro che cosa toccare per completare il compito. Puoi sempre fare altro.</p><div class="sino" style="--g:1"><button class="bt oro" data-segui="passo">SÌ</button><button class="bt piano" data-chiudi>NO</button></div><p class="sub">Per accenderla o spegnerla tocca il compito, in alto.</p>',
+  segui: () => testa('Vuoi una guida passo passo?') + '<p>La prima volta che serve una meccanica ti mostro che cosa toccare. Dalla seconda volta fai da te.</p><div class="sino" style="--g:1"><button class="bt oro" data-segui="passo">SÌ</button><button class="bt piano" data-chiudi>NO</button></div><p class="sub">Per accenderla o spegnerla tocca il compito, in alto.</p>',
   ent(p, id) {
     const e = p.entita.find(x => x.id === id); if (!e) return; const dado = +T.db.trova('Entità', e.nome).Dado.slice(1);
     const ins = p.insegna?.id === id ? `<h3>Che cosa vuoi imparare? ${lib('insegnamento')}</h3>${(T.db.avventura.insegna[e.nome] || []).map((v, i) => bt(nomeVoce(v), { t: 'impara', i }, 'oro', false, 'impara-' + v.nome)).join('') || '<p>Niente di utile per questa avventura.</p>'}` : '';
@@ -354,7 +354,7 @@ export function guida() {
     ban.innerHTML = `<p>${esc(g.testo)}</p><div>${g.voce ? lib(g.voce) : ''}${solo || !nome ? '<button class="bt oro" data-capito>Ho capito</button>' : '<span class="dito">Tocca l\'elemento illuminato</span>'}<button class="salta" data-guida>Spegni la guida</button></div>`;
     el?.scrollIntoView({ block: 'nearest', inline: 'center' }); ban.hidden = velo.hidden = false; ban.className = ''; $('#anello').hidden = !el; segue(''); return;
   }
-  const h = ui.segue && prossimo(T.db, io(), ui.segue), t = h && indica(h, dove, foglio); if (!t) return via();
+  const h = ui.segue && prossimo(T.db, io(), ui.segue), t = h && !M.usata(T.db, io(), h.a) && indica(h, dove, foglio); if (!t) return via();
   const k = 'segui ' + h.compito + t.testo; if (ui.guida?.k === k && ui.guida.el === t.el && !ban.hidden) return;
   if (foglio?.querySelector('.fresco') && !ui.fermi) { attesa = setTimeout(() => { ui.fermi = true; guida(); ui.fermi = false; }, calmo() ? 0 : 950); return via(); }
   spegni(); t.el.classList.add('davanti'); ui.guida = { k, solo: true, el: t.el }; // senza velo: si può sempre fare altro

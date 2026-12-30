@@ -197,7 +197,7 @@ Il Ciclo avanza quando hanno riposato tutti. Se non vuoi aspettare gli altri toc
 ## aspirazioni · Compiti e Aspirazioni
 Parole: obiettivi, premio, primaria
 In alto vedi il compito da fare. Toccalo per leggere tutti i compiti, le Letture e le Aspirazioni. Sotto ogni compito c'è «Come si fa», con i tocchi in ordine. Si spuntano da soli e il premio arriva subito.
-Con **Guidami passo passo** il gioco ti indica a ogni mossa che cosa toccare. Puoi accenderlo per i compiti del passo o per una sola Aspirazione, e spegnerlo quando vuoi. Porti 1 Aspirazione primaria e 3 secondarie.
+Con **Guidami passo passo** il gioco ti indica che cosa toccare la prima volta che serve una meccanica. Dalla seconda volta non lo ripete. Puoi accenderlo per i compiti del passo o per una sola Aspirazione, e spegnerlo quando vuoi. Porti 1 Aspirazione primaria e 3 secondarie.
 
 ## insieme · Giocare insieme
 Parole: ospitare, codice, rete, invito, musica

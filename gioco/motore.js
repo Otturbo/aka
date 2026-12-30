@@ -783,11 +783,18 @@ export function siede(S, db, id, nome) {
   S.giocatori[id] = giocatore(S, id, String(nome || '').trim().slice(0, 20) || 'Viticcio', db.avventura.partenza); S.ordine.push(id); scrivi(S, S.giocatori[id], 'si siede al tavolo'); segui(S, db, S.giocatori[id]);
 }
 export const forzaGiro = (S, db) => { Object.values(S.giocatori).forEach(p => { p.riposo = 0; }); giroNuovo(S, db, true); };
+// Il nome della meccanica che un'azione usa. «Guidami» la spiega solo finché non è stata usata una volta.
+function meccanica(db, p, a) {
+  if (a.t === 'vai') return 'vai ' + (a.edificio ? 'edificio' : a.amb && a.amb !== p.amb ? (uscite(db, p.amb).find(u => u.a === a.amb)?.ost ? 'ostacolo' : 'ambiente') : p.edificio ? 'fuori' : 'zona');
+  if (a.t === 'scegli') return `scegli ${p.scelta?.t} ${p.scelta?.t === 'interiorizza' ? a.cosa : ''}`;
+  return a.t + (a.t === 'presenza' && a.verso < 0 ? ' verso' : a.t === 'fine' && a.recupero ? ' recupero' : '');
+}
+export const usata = (db, p, a) => !!p.usate?.includes(meccanica(db, p, a));
 // Unico punto d'ingresso: arriva dalla rete, quindi accetta solo azioni note e solo sul giocatore che le manda.
 export function agisci(S, db, id, a) {
   if (S.attesa) return 'La partita non è ancora cominciata.';
   const p = S.giocatori[id]; if (!p || !a || !Object.hasOwn(AZIONI, a.t)) return 'Azione sconosciuta.';
-  const no = AZIONI[a.t](S, db, p, a) || undefined;
+  const k = meccanica(db, p, a), no = AZIONI[a.t](S, db, p, a) || undefined; if (!no && !(p.usate ||= []).includes(k)) p.usate.push(k);
   for (const g of Object.values(S.giocatori)) segui(S, db, g);
   return no;
 }

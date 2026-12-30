@@ -28,7 +28,7 @@ Il gioco capisce i testi scritti come quelli di oggi: «Subisci X a 2», «Un Tr
 - `### Guida`: `- [condizione] {elemento} testo §voce del manuale`. Tutto si oscura tranne l'elemento, e il banner aspetta il tocco. Con `{=elemento}` lo mostra soltanto e aspetta «Ho capito».
 - `## Meccaniche` ha i banner che valgono in ogni passo, la prima volta che succede qualcosa.
 - `## Aspirazione · Nome` dice come si completa un'Aspirazione, con `Serve a: …` e i compiti scritti come in un passo.
-- «Guidami passo passo» non si scrive: `aiuto.js` ricava dalla condizione del compito la prossima cosa da toccare.
+- «Guidami passo passo» non si scrive: `aiuto.js` ricava dalla condizione del compito la prossima cosa da toccare, e la mostra solo se in questa partita quella meccanica non è ancora stata usata.
 
 Condizioni: amb, zona, edificio, stato (ambiente già visitato), ha, topic, guizzo, repertorio, conosce, ricetta, risorsa, entita, oggetto, fatto, aspira, fase, agito, prova, scelta, colmare, incasso, insegna, fuga, dormito, esausto, condizione, bloccato, ostacolo, energeni, mossa, ostile. Si uniscono con « e », « o », «non ». L'elenco è nella funzione `vero` di `motore.js`. I nomi degli elementi sono i `data-g` di `tavolo.js`.
 
