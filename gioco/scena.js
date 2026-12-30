@@ -120,7 +120,7 @@ export function differenze() {
   if (ora.energeni < prima.energeni) T.ui.zitto = false; // speso un Energeno: a fine turno si torna a chiedere
   if (prima.fase === 'inizio' && ora.fase === 'azione') T.ui.cambio = true;
   if (calmo()) return;
-  const g = document.querySelector('.tavolo .giogo'); if (g && (ora.ak !== prima.ak || ora.ka !== prima.ka)) { const x = pende(prima), y = pende(ora); g.animate([x, y + (y - x) * .5, y - (y - x) * .25, y].map(v => ({ '--g': v + 'deg' })), { duration: 1100, easing: 'ease-in-out' }); }
+  const g = document.querySelector('.tavolo .giogo'); if (g && (ora.ak !== prima.ak || ora.ka !== prima.ka)) { const x = pende(prima), y = pende(ora); g.animate([x, y + (y - x) * .5, y - (y - x) * .25, y].map(v => ({ '--inclina': v + 'deg' })), { duration: 1100, easing: 'ease-in-out' }); }
   for (const [k, sel, nome, cl] of [['energeni', '.energia', 'Energeni', 'en'], ['extra', '.fila.ex', 'Extra', 'ex'], ['fatica', '.energia', 'Fatica', 'fa'], ['noz', '[data-g="guizzo"]', 'Nozioni', 'no']]) {
     const d = ora[k] - prima[k], r = d && document.querySelector(sel)?.getBoundingClientRect(); if (!r) continue;
     const s = document.createElement('span'); s.className = 'sale ' + cl; s.textContent = `${d > 0 ? '+' : '−'}${Math.abs(d)} ${nome}`; Object.assign(s.style, { left: r.left + r.width / 2 + 'px', top: r.top + (cl === 'fa' ? 22 : 0) + 'px' }); document.body.append(s); setTimeout(() => s.remove(), 1300);
