@@ -6,12 +6,75 @@ Insegna Nutrice: Topic Radice Profonda L01 (sempre) | Abilità Spillare la Resin
 Insegna Ricucitore: Topic Bastone da Sentinella A07 | Abilità Mano Ferma | Abilità Spaccare il Legno Morto | Abilità Arrampicata
 Insegna Coltivatore: Abilità Sfilare la Fibra Verde | Abilità Contorsione
 Insegna Custode: Abilità Arrampicata
-Aspirazione Primi passi: amb #00 e zona s = Raggiungi la Zona di Sosta | entita Nutrice = Una Nutrice è nella tua area
-Aspirazione Mani di resina: ha Spillare la Resina di Gemma = Impara Spillare la Resina di Gemma | risorsa R01 2 = Raccogli 2 unità di Resina di Gemma
-Aspirazione Il Bastone da Sentinella: ricetta A07 = Ottieni la Ricetta | ha Mano Ferma = Impara Mano Ferma | oggetto Bastone da Sentinella = Crea il Bastone e impugnalo
-Aspirazione Stretto è il passaggio: amb #04 e zona i = Raggiungi la Zona Impervia del Capillare | amb #04 e zona i e entita Tritumo = Un Tritumo è nella tua area
-Aspirazione La prima spina: mossa = Porta una Mossa nel Guizzo | fuga Biancore = Metti in fuga un Biancore
-Aspirazione Conosci la tua casa: topic L01 = Topic Radice Profonda | topic L02 = Topic Galleria Viva | topic L03 = Topic Coltura | topic L04 = Topic Humus
+
+## Aspirazione · Primi passi
+Serve a: Ottieni Presenza, la carta per avvicinarti e allontanarti dalle Entità.
+- amb #00 e zona s = Vai nella Zona di Sosta della Culla
+  - Tocca «Comincia», in basso a destra.
+  - Tocca la carta Percorrere, poi «Cambia zona».
+  - Guarda i dadi e tocca «Continua».
+  - Tocca la Zona di Sosta.
+- entita Nutrice = Fai entrare una Nutrice nella tua area
+  - Entra da sola quando tocchi «Comincia».
+
+## Aspirazione · Mani di resina
+Serve a: Ottieni Arrampicata, la carta per salire dal Pozzo alle Memorie.
+- ha Spillare la Resina di Gemma = Impara a raccogliere la Resina
+  - Se la Nutrice è a distanza 3, toccala e scegli «Avvicinati».
+  - Tocca il fumetto sotto la Nutrice.
+  - Se i dadi non sono pari, tocca «Colma» quando puoi. Ottieni un Incasso.
+  - Tocca il Topic Radice Profonda nel Guizzo, poi «Prendi» accanto alla Conoscenza.
+- risorsa R01 2 = Raccogli 2 unità di Resina di Gemma
+  - Vai nella Culla. Va bene qualsiasi zona.
+  - Tocca la carta Spillare la Resina di Gemma, poi «Raccogli».
+  - Se ne prendi 1 sola, ripeti nel turno dopo.
+
+## Aspirazione · Il Bastone da Sentinella
+Serve a: Il Bastone apre la Soglia, l'uscita dalla Nespula.
+- ricetta A07 = Ottieni la Ricetta del Bastone
+  - Entra nella Bottega, al Laboratorio.
+  - Interiorizza la Morsa di Radice finché il suo Topic ha 2 Nozioni. Tienilo nel Guizzo.
+  - Quando l'E20 cade su Scambio, tocca la Bottega e poi «Scambia» accanto al Bastone.
+- ha Mano Ferma = Ottieni Mano Ferma, la carta per lavorare alla Morsa
+  - Arriva da sola insieme alla Ricetta.
+- oggetto Bastone da Sentinella = Crea il Bastone
+  - Raccogli 1 Legno Morto agli Scarti, 1 Fibra Verde agli Orti e 1 Resina di Gemma nella Culla.
+  - Torna nella Bottega.
+  - Tocca la carta Mano Ferma, poi «Lavora Bastone da Sentinella».
+  - Ripeti nei turni dopo, finché hai usato tutte e 3 le risorse. Il Bastone si equipaggia da solo.
+
+## Aspirazione · Stretto è il passaggio
+Serve a: Ottieni Contorsione, la carta per passare dal Capillare agli Orti.
+- amb #04 e zona i = Vai nella Zona Impervia del Capillare
+  - Dagli Scarti apri la mappa e tocca Capillare.
+  - Quando sei nel Capillare, tocca la Zona Impervia.
+- amb #04 e zona i e entita Tritumo = Aspetta un Tritumo senza cambiare zona
+  - Tocca «Fine turno», poi «Comincia». A ogni inizio turno può entrarne uno.
+
+## Aspirazione · La prima spina
+Serve a: Ottieni lo Stile Rampicante, che rafforza i tuoi attacchi.
+- mossa = Porta una Mossa nel Guizzo
+  - Tocca l'Arsenale, il mazzo a destra del Guizzo.
+  - Tocca «Nel Guizzo» accanto a una Mossa. Se il Guizzo è pieno, scegli quale carta sostituire.
+- fuga Biancore = Metti in fuga un Biancore
+  - Tocca il Biancore e scegli «Avvicinati», finché è a distanza 1.
+  - Tocca le spade sotto il Biancore, poi «Usa».
+  - Ripeti nei turni dopo, finché fugge.
+
+## Aspirazione · Conosci la tua casa
+Serve a: Visiti tutti i biomi della Nespula.
+- topic L01 = Prendi il Topic Radice Profonda
+  - Vai nella Culla, nel Cuore o nel Pozzo.
+  - Tocca la carta Interiorizzare, poi il codice L01 e «Il Topic».
+- topic L02 = Prendi il Topic Galleria Viva
+  - Vai nelle Memorie, nel Laboratorio o nel Dormitorio.
+  - Tocca la carta Interiorizzare, poi il codice L02 e «Il Topic».
+- topic L03 = Prendi il Topic Coltura
+  - Vai agli Orti.
+  - Tocca la carta Interiorizzare, poi il codice L03 e «Il Topic».
+- topic L04 = Prendi il Topic Humus
+  - Vai agli Scarti o nel Capillare.
+  - Tocca la carta Interiorizzare, poi il codice L04 e «Il Topic».
 
 ## Passo 1 · Nascita
 Prendi: Abilità Percorrere | Aspirazione Primi passi | Abilità Interiorizzare [condizione]
@@ -25,7 +88,11 @@ Poco più in là una figura sottile si muove tra le gemme con le mani lucide. Si
 
 ### Compiti
 - entita Nutrice = Scopri chi c'è intorno a te
-- zona s = Raggiungi la Zona di Sosta
+  - Tocca «Comincia», in basso a destra. Si lancia l'E20 ed entra una Nutrice.
+- zona s = Vai nella Zona di Sosta
+  - Tocca la carta Percorrere, poi «Cambia zona».
+  - Guarda i dadi e tocca «Continua».
+  - Tocca la Zona di Sosta.
 
 ### Dadi
 - E20: 12
@@ -52,7 +119,12 @@ Poi indica la parete. Al tatto il legno è caldo, e sotto la superficie qualcosa
 
 ### Compiti
 - entita Nutrice 2 = Avvicinati alla Nutrice
+  - Se hai già agito, tocca «Fine turno» e poi «Comincia».
+  - Tocca la carta Presenza, poi «Avvicinati».
+  - Guarda i dadi e tocca «Continua».
 - topic L01 = Impara il tuo primo Topic
+  - Tocca «Fine turno». La Nutrice agisce.
+  - Quando sulla Nutrice compare un libro, toccala e scegli il Topic.
 
 ### Dadi
 - Presenza: AK
@@ -77,7 +149,13 @@ La Nutrice ne raccoglie un po' e la guarda controluce. Con quella chiude una cre
 
 ### Compiti
 - conosce L01 o ha Spillare la Resina di Gemma = Conversa con la Nutrice e prendi una Conoscenza
+  - Tocca il fumetto sotto la Nutrice. Deve essere a distanza 1 o 2.
+  - Tocca «Colma», poi «Continua». Ottieni un Incasso.
+  - Tocca il Topic nel Guizzo, poi «Prendi» accanto alla Conoscenza.
 - fatto Mani di resina = Raccogli 2 unità di Resina di Gemma
+  - Resta nella Culla. Va bene qualsiasi zona.
+  - Tocca la carta Spillare la Resina di Gemma, poi «Raccogli».
+  - Se ne prendi 1 sola, ripeti nel turno dopo.
 
 ### Dadi
 - Tremito: scarto 1
@@ -106,8 +184,11 @@ La sua voce è una vibrazione bassa che riempie la camera.
 Il volto rimane nella parete e chiude gli occhi.
 
 ### Compiti
-- amb #01 = Raggiungi il Cuore
+- amb #01 = Vai nel Cuore
+  - Vai nella Zona di Sosta della Culla.
+  - Tocca la mappa, poi Cuore.
 - aspira Il Bastone da Sentinella o fatto Il Bastone da Sentinella = Incontra chi ti aspetta
+  - Succede da solo quando arrivi nel Cuore.
 
 ### Dadi
 - Percorrere: AK | una volta, amb #00
@@ -133,8 +214,16 @@ Il passaggio è largo quanto un braccio. I Tritumi lo attraversano in fila, tene
 Prima di entrare ognuno si sgonfia un poco. Dall'altra parte torna tondo e riprende a masticare.
 
 ### Compiti
-- topic L04 1 = Negli Scarti, prendi il Topic Humus e 1 Nozione
+- topic L04 1 = Prendi il Topic Humus con 1 Nozione
+  - Dal Cuore apri la mappa e tocca Scarti.
+  - Tocca la carta Interiorizzare, poi il codice L04.
+  - Prendi «Il Topic» e «1 Nozione». Se puoi prendere una cosa sola, ripeti nel turno dopo.
+  - Se il Topic finisce nel Repertorio, portalo nel Guizzo. Le Nozioni vanno solo lì.
 - stato #05 o stato #07 = Supera un ostacolo e raggiungi le Memorie o gli Orti
+  - Per le Memorie torna nel Cuore e vai nel Pozzo. Serve Arrampicata.
+  - Per gli Orti vai dagli Scarti al Capillare. Serve Contorsione.
+  - Vai nella Zona Impervia, poi tocca la destinazione sulla mappa.
+  - Se ti manca la carta, tocca Interiorizzare e prendi l'Istinto dal codice dell'ostacolo.
 
 ### Dadi
 - Interiorizzare: AK
@@ -164,10 +253,19 @@ Il Ricucitore indica la Morsa e mostra dove appoggiare le mani. Le due radici si
 Le prime volte la presa scappa, e lui la corregge con calma. Dopo qualche prova il ramo rimane fermo.
 
 ### Compiti
-- stato #06 = Raggiungi il Laboratorio
-- edificio Bottega = Entra nella Bottega dalla Zona di Sosta
-- topic A01 2 o ricetta A07 = Interiorizza la Morsa di Radice fino a 2 Nozioni
-- ricetta A07 = Ottieni la Ricetta con uno scambio
+- stato #06 = Vai nel Laboratorio
+  - Dalle Memorie apri la mappa e tocca Laboratorio.
+- edificio Bottega = Entra nella Bottega
+  - Vai nella Zona di Sosta del Laboratorio.
+  - Tocca la mappa. Sotto trovi gli edifici, tocca Bottega.
+- topic A01 2 o ricetta A07 = Prendi il Topic Morsa di Radice con 2 Nozioni
+  - Tocca la carta Interiorizzare, poi il codice A01.
+  - Prendi «Il Topic» e «1 Nozione». Ripeti finché le Nozioni sono 2.
+  - Se il Topic è nel Repertorio, prima portalo nel Guizzo.
+- ricetta A07 = Scambia le 2 Nozioni con la Ricetta del Bastone
+  - Tieni il Topic Morsa di Radice nel Guizzo.
+  - Tocca «Comincia». Se l'E20 cade su Scambio, tocca la Bottega.
+  - Tocca «Scambia» accanto al Bastone da Sentinella.
 
 ### Dadi
 - Percorrere: AK | una volta, amb #06 e non zona s
@@ -192,12 +290,26 @@ Nel Dormitorio la parete è sottile e la linfa si sente passare. Sale, rallenta,
 Al risveglio la luce sembra la stessa, ma le fronde lungo la parete hanno cambiato piega. Forse è passato molto tempo.
 
 ### Compiti
-- topic L03 1 = Prendi il Topic Coltura e 1 Nozione agli Orti
-- ha Sfilare la Fibra Verde = Impara a raccogliere la Fibra Verde, alla Teca delle Memorie
-- ha Spaccare il Legno Morto = Impara a raccogliere il Legno Morto, alla Teca delle Memorie
-- risorsa R06 = Raccogli la Fibra Verde agli Orti
-- risorsa R13 = Raccogli il Legno Morto agli Scarti
 - dormito = Dormi nella Zona di Sosta del Dormitorio
+  - Dal Laboratorio apri la mappa e tocca Dormitorio.
+  - Vai nella Zona di Sosta e allontana le Entità a distanza 3.
+  - Tocca il simbolo del riposo, poi «Dormi».
+- topic L03 1 = Prendi il Topic Coltura con 1 Nozione
+  - Vai agli Orti, passando dalle Memorie.
+  - Tocca la carta Interiorizzare, poi il codice L03.
+  - Prendi «Il Topic» e «1 Nozione». La Nozione si può prendere solo se il Topic è nel Guizzo.
+- ha Sfilare la Fibra Verde = Impara a raccogliere la Fibra Verde
+  - Entra nella Teca, alle Memorie, con il Topic Coltura nel Guizzo.
+  - Quando l'E20 cade su Scambio, tocca la Teca e poi «Scambia» accanto a Fibra Verde.
+- ha Spaccare il Legno Morto = Impara a raccogliere il Legno Morto
+  - Nella Teca porta nel Guizzo il Topic Humus.
+  - Quando l'E20 cade su Scambio, tocca la Teca e poi «Scambia» accanto a Legno Morto.
+- risorsa R06 = Raccogli la Fibra Verde
+  - Vai agli Orti.
+  - Tocca la carta Sfilare la Fibra Verde, poi «Raccogli». Se è nell'Onirux, riportala in mano.
+- risorsa R13 = Raccogli il Legno Morto
+  - Vai agli Scarti. Dagli Orti scendi dal Capillare.
+  - Tocca la carta Spaccare il Legno Morto, poi «Raccogli». Se è nell'Onirux, riportala in mano.
 
 ### Dadi
 - E20: Scambio | edificio Teca e topic L03 1 e non ha Sfilare la Fibra Verde
@@ -219,8 +331,12 @@ Spina mostra due gesti, prima lenti e poi veloci. Un colpo corto con la spalla e
 «Quelli interi camminano. Per mandarli via basta spingerli.»
 
 ### Compiti
-- stato #10 = Raggiungi la Sala dei Custodi
+- stato #10 = Vai nella Sala dei Custodi
+  - Ci arrivi dalle Memorie o dal Laboratorio.
 - fuga Biancore = Metti in fuga un Biancore
+  - Tocca il Biancore e scegli «Avvicinati», finché è a distanza 1.
+  - Tocca le spade sotto il Biancore, poi «Usa».
+  - Se non fugge, attacca di nuovo nel turno dopo.
 
 ### Dadi
 - Presenza: KA
@@ -238,11 +354,17 @@ Il terzo pezzo entra, la Morsa stringe e un po' di resina esce dalle giunture. Q
 Appoggiato a terra assorbe il tremito del suolo. La mano che lo tiene rimane ferma.
 
 ### Compiti
+- risorsa R13 o oggetto Bastone da Sentinella = Porta 1 unità di Legno Morto
+  - Se ti manca, raccoglilo agli Scarti.
+- risorsa R06 o oggetto Bastone da Sentinella = Porta 1 unità di Fibra Verde
+  - Se ti manca, raccoglila agli Orti.
+- risorsa R01 o oggetto Bastone da Sentinella = Porta 1 unità di Resina di Gemma
+  - Se ti manca, raccoglila nella Culla.
 - edificio Bottega = Torna nella Bottega
-- risorsa R13 o oggetto Bastone da Sentinella = Hai 1 unità di Legno Morto
-- risorsa R06 o oggetto Bastone da Sentinella = Hai 1 unità di Fibra Verde
-- risorsa R01 o oggetto Bastone da Sentinella = Hai 1 unità di Resina di Gemma
-- oggetto Bastone da Sentinella = Crea il Bastone alla Morsa
+  - Dalla Zona di Sosta del Laboratorio apri la mappa e tocca Bottega.
+- oggetto Bastone da Sentinella = Crea il Bastone
+  - Tocca la carta Mano Ferma, poi «Lavora Bastone da Sentinella».
+  - Ripeti nei turni dopo, finché hai usato tutte e 3 le risorse.
 
 ### Dadi
 - Mano Ferma: KA
@@ -261,7 +383,10 @@ Vicino al varco il bastone si scalda. Il legno della parete si increspa e tornan
 «Il bastone va bene. Prima di uscire visita il resto della casa.»
 
 ### Compiti
-- stato #11 = Raggiungi la Soglia dalla Zona Impervia della Sala dei Custodi o della Dispensa
+- stato #11 = Attraversa la Soglia
+  - Vai nella Sala dei Custodi o nella Dispensa.
+  - Entra nella Zona Impervia con il Bastone equipaggiato.
+  - Tocca la mappa, poi Soglia.
 
 ### Guida
 - [amb #11] Il tutorial finisce qui. Puoi continuare a esplorare la casa e completare «Conosci la tua casa».
@@ -276,3 +401,4 @@ Vicino al varco il bastone si scalda. Il legno della parete si increspa e tornan
 - [energeni 3] {=energia} Gli Energeni stanno finendo. A fine turno puoi recuperarli con un D12, in cambio di 1 Fatica. §energeni
 - [dormito] {=extra} Dopo il primo Riposo si apre la fila Extra. Gli Extra servono a fare una seconda azione e ad aggiungere dadi ai Colpi. §energeni
 - [esausto] Hai troppe Fatiche e sei Esausto. L'unica cosa che puoi fare è riposare. §riposo
+- [repertorio e non prova e non scelta] {=repertorio} Il Guizzo è pieno e un Topic è finito nel Repertorio. Le Nozioni vanno solo sui Topic nel Guizzo. Per continuare a impararlo tocca il Repertorio e portalo nel Guizzo. §guizzo

@@ -1,9 +1,10 @@
 // Il tavolo e i fogli che si aprono sopra. Qui si disegna soltanto: le regole stanno in motore.js.
-import { T, $, esc, ic, icCat, slug, A, F, G, Z, lib, io, visto, abil, ambN, foto, giro, carta, M, calmo } from './comune.js';
+import { T, $, esc, ic, icCat, slug, A, F, G, Z, lib, io, visto, abil, ambN, foto, giro, carta, M, calmo, mem } from './comune.js';
 import { sfondo, ritratto, FORME } from './disegni.js';
 import { dado, rotola, recita, posti, scivola, differenze } from './scena.js';
 import { pagina, titolo } from './manuale.js';
 import { foglioMusica } from './musica.js';
+import { prossimo } from './aiuto.js';
 
 const ZONA = { v: 'Variante', i: 'Impervia', s: 'Sosta' };
 const LONTANO = ['', 'contatto', 'vicina', 'lontana'];
@@ -17,7 +18,7 @@ const mini = (tipo, nome, eti, attr, cl = '', extra = '') => `<button class="min
 const vuoto = (testo, attr = '') => `<${attr ? 'button' : 'span'} class="mini vuoto" ${attr}>${testo}</${attr ? 'button' : 'span'}>`;
 const topicMini = (t, attr, cl, cod = '') => mini('topic', t.id, t.titolo || t.nome, `${attr} data-k="t${t.id}"`, cl, `<i class="noz">${ic('nozione')}${t.noz}</i>${cod && `<i class="cod">${cod}</i>`}`);
 function mazzo(p, k, icona) {
-  const v = p[k]; return `<button class="mini mazzo ${k} ${v.length ? '' : 'spoglio'}" ${k === 'onirux' ? F(k) : F('mazzo', k)} aria-label="${k}, ${v.length} carte"><span>${ic(icona)}</span><b>${k[0].toUpperCase() + k.slice(1)}</b><i class="noz">${v.length}${k === 'onirux' && p.piano ? ' ↻' : ''}</i></button>`;
+  const v = p[k]; return `<button class="mini mazzo ${k} ${v.length ? '' : 'spoglio'}" ${k === 'onirux' ? F(k) : F('mazzo', k)} ${G(k)} aria-label="${k}, ${v.length} carte"><span>${ic(icona)}</span><b>${k[0].toUpperCase() + k.slice(1)}</b><i class="noz">${v.length}${k === 'onirux' && p.piano ? ' ↻' : ''}</i></button>`;
 }
 function bilancia(p) {
   const N = [['D4', 0], ['D6', 1], ['D8', 2], ['D10', 3], ['D12', 4], ['D10', 3], ['D8', 2], ['D6', 1], ['D4', 0]], punto = i => { const a = Math.PI * (1 - i / 8); return [80 + 66 * Math.cos(a), 78 - 62 * Math.sin(a)]; };
@@ -82,8 +83,10 @@ function tavolo() {
   vecchi = pezzi; vecchi.mio = mio; m.classList.toggle('affanno', p.energeni < 3 && p.fase === 'azione'); adatta();
   if (!mio) $('#app').querySelectorAll('[data-a]').forEach(x => x.removeAttribute('data-a')); // chi guarda il tavolo di un altro legge soltanto
   if (nuovi.length) scivola(prima); differenze();
-  // a inizio turno, finiti i passi obbligati, la domanda sulle carte aspetta che il tavolo sia libero
-  if (ui.cambio && mio && !ui.foglio && !p.nuove.length && !p.scelta && !p.prova) { ui.cambio = false; if (!ui.senzaCambio && !p.pianoFatto && !p.azioni && p.fase === 'azione' && !M.esausto(p) && p.passo >= db.avventura.ingresso && p.onirux.length + p.repertorio.length + p.arsenale.length) ui.foglio = ['cambio']; }
+  // a inizio turno, finiti i passi obbligati, la domanda sulle carte aspetta che il tavolo sia libero. Chi si fa guidare non la vede: i cambi li propone la guida
+  if (ui.cambio && mio && !ui.foglio && !p.nuove.length && !p.scelta && !p.prova) { ui.cambio = false; if (!ui.senzaCambio && !ui.segue && !p.pianoFatto && !p.azioni && p.fase === 'azione' && !M.esausto(p) && p.passo >= db.avventura.ingresso && p.onirux.length + p.repertorio.length + p.arsenale.length) ui.foglio = ['cambio']; }
+  // finiti i passi obbligati si chiede una volta sola se si vuole la guida passo passo
+  if (!ui.chiesto && mem.get('aka-segue') === null && mio && !ui.foglio && !p.nuove.length && !p.scelta && !p.prova && p.passo >= db.avventura.ingresso) { ui.chiesto = true; mem.set('aka-segue', ''); ui.foglio = ['segui']; }
   disegnaFoglio();
 }
 
@@ -111,7 +114,10 @@ const bt = (testo, a, cl = '', no = false, g = '') => `<button class="bt ${cl}" 
 const pm = (nome, val, k, id) => `<div class="pm">${nome}<span><button ${A({ t: 'ritocca', k, id, d: -1 })} aria-label="${nome} meno">−</button><i>${val}</i><button ${A({ t: 'ritocca', k, id, d: 1 })} aria-label="${nome} più">+</button></span></div>`;
 const mano = dentro => `<details><summary>Correggi a mano</summary>${dentro}</details>`;
 const nomeVoce = v => v.tipo === 'Topic' ? `Topic ${v.nome}` : v.nome;
-const spunte = v => `<ul class="spunte">${v.map(c => `<li class="${c.fatto ? 'fatto' : ''}">${esc(c.testo)}</li>`).join('')}</ul>`;
+const spunte = (v, apri) => { const ora = v.find(c => !c.fatto); return `<ul class="spunte">${v.map(c => `<li class="${c.fatto ? 'fatto' : ''}">${esc(c.testo)}${c.fatto ? '' : `<details ${apri && c === ora ? 'open' : ''}><summary>Come si fa</summary><ol>${c.come.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>`}</li>`).join('')}</ul>`; };
+// Segui un'Aspirazione completata? Allora la guida torna sui compiti del passo.
+const seguita = p => p.aspir.includes(T.ui.segue) ? T.ui.segue : T.ui.segue && 'passo';
+const segui = (p, cosa) => { const on = seguita(p) === cosa; return `<button class="bt ${on ? 'piano' : 'oro'}" data-segui="${on ? '' : esc(cosa)}" aria-pressed="${on}">${on ? 'Guida accesa. Tocca per spegnerla' : 'Guidami passo passo'}</button>`; };
 const barra = (nome, icona, v, max, cl) => `<div class="barra ${cl}"><span>${ic(icona)}${nome}<b>${v}/${max}</b></span><i><i style="width:${Math.max(0, Math.min(100, v / max * 100))}%"></i></i></div>`;
 const lettura = l => `<div class="lettura"><h3>${esc(l.titolo)}</h3>${l.testo.trim().split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
 const spiegaOnirux = `<div class="spiega"><span class="mini mazzo onirux"><span>${ic('dx-abilita')}</span><b>Onirux</b></span><p>L'<b>Onirux</b> è il mazzo delle Abilità che possiedi e non hai in mano.</p></div>`;
@@ -134,17 +140,22 @@ function manca(p, cod, n) {
   if (![...p.mano, p.slot].includes('Interiorizzare')) return `<p class="sub">${testo} Serve Interiorizzare${p.onirux.includes('Interiorizzare') ? ", che ora è nell'Onirux" : ''}.</p>${p.onirux.includes('Interiorizzare') ? `<button class="bt oro" ${F('onirux')}>Apri l'Onirux</button>` : ''}`;
   return `<p class="sub">${testo} ${t ? 'Prendi altre Nozioni' : 'Prendilo qui'} con Interiorizzare, scegliendo ${esc(qui.da)}.</p><button class="bt oro" ${F('carta', 'Interiorizzare')}>Interiorizza ${cod}</button>`;
 }
+function donazioni(p, e) {
+  const si = /^Donazione/.test(p.fasciaE) && p.fase === 'azione', noti = M.graditi(T.db, p);
+  return `<h3>Donazioni</h3>${si ? '' : "<p>Puoi donare nel turno in cui l'E20 cade su Donazione.</p>"}<p class="sub">Ogni edificio accetta tutte le risorse. Donare non spende la tua azione. Reputazione con ${esc(e['Comunità'])}: ${p.rep > 0 ? '+' : ''}${p.rep || 0}.</p><p class="sub">${noti.length ? `Qui danno +1 Reputazione: ${noti.map(g => `${esc(g.fam)} di valore ${g.valore}, donati nello stesso turno`).join('; ')}.` : 'Per guadagnare Reputazione serve una Conoscenza che dica quale dono è gradito qui.'}</p>${p.risorse.map(r => `<div class="voce ${si ? 'apri' : ''}"><span>${esc(r.nome)}, ${r.n}<br><span class="sub">${r.fam}, vale ${M.valore(p, r)} a unità</span></span>${bt('Dona 1', { t: 'dona', codice: r.codice }, 'oro', !si)}</div>`).join('') || '<p>Non hai risorse.</p>'}`;
+}
 const costoCarte = p => p.riordinato ? 'In questo turno cambi le carte senza pagare.' : 'Cambiare le carte costa 1 Energeno in tutto. Cambiare solo l\'ordine è gratis.';
 const dadiColpi = p => Math.min(9, M.secondaFila(p) + p.bonus);
 
 const FOGLI = {
   passo(p) {
     const av = T.db.avventura, P = av.passi[p.passo];
-    return testa(esc(P.titolo.split(' · ')[1] || P.titolo), P.titolo.split(' · ')[0], 'aspirazioni') + spunte(M.compiti(T.db, p))
-      + p.aspir.map(a => { const c = M.compitiAsp(T.db, p, a); return `<h3>${a}</h3>${carta('aspirazioni', a)}${c.length ? spunte(c) : bt('Riscuoti il premio', { t: 'riscuoti', nome: a }, 'oro')}`; }).join('')
+    return testa(esc(P.titolo.split(' · ')[1] || P.titolo), P.titolo.split(' · ')[0], 'aspirazioni') + segui(p, 'passo') + spunte(M.compiti(T.db, p), true)
+      + (p.aspir.length ? '<h2>Aspirazioni</h2>' : '') + p.aspir.map(a => { const c = M.compitiAsp(T.db, p, a); return `<h3>${a}</h3><p>${esc(av.serve[a] || '')}</p>${c.length ? segui(p, a) + spunte(c, true) : bt('Riscuoti il premio', { t: 'riscuoti', nome: a }, 'oro')}${carta('aspirazioni', a)}`; }).join('')
       + P.letture.filter((_, i) => p.dati.includes(p.passo + 'l' + i)).map(lettura).join('')
       + `<details><summary>Sei bloccato?</summary><p>Puoi passare al passo seguente. Ricevi le sue carte, ma non i premi che ti mancano.</p>${bt('Salta questo passo', { t: 'passo' }, 'piano', p.passo > av.passi.length - 2)}</details>`;
   },
+  segui: () => testa('Vuoi una guida passo passo?') + '<p>A ogni mossa ti mostro che cosa toccare per completare il compito. Puoi sempre fare altro.</p><div class="sino" style="--g:1"><button class="bt oro" data-segui="passo">SÌ</button><button class="bt piano" data-chiudi>NO</button></div><p class="sub">Per accenderla o spegnerla tocca il compito, in alto.</p>',
   ent(p, id) {
     const e = p.entita.find(x => x.id === id); if (!e) return; const dado = +T.db.trova('Entità', e.nome).Dado.slice(1);
     const ins = p.insegna?.id === id ? `<h3>Che cosa vuoi imparare? ${lib('insegnamento')}</h3>${(T.db.avventura.insegna[e.nome] || []).map((v, i) => bt(nomeVoce(v), { t: 'impara', i }, 'oro', false, 'impara-' + v.nome)).join('') || '<p>Niente di utile per questa avventura.</p>'}` : '';
@@ -220,8 +231,8 @@ const FOGLI = {
       + (M.edifici(db, p.amb).length && !p.edificio ? `<h3>Edifici ${lib('edifici')}</h3>${M.edifici(db, p.amb).map(e => bt(`${ic('dx-comunita')} ${e.Nome}`, { t: 'vai', edificio: e.Nome }, p.zona === 's' ? 'oro' : 'piano', false, 'casa-' + e.Nome)).join('')}` : '') + `<h3>Posti in cui sei stato</h3><p class="sub">Tocca un posto per vedere la sua carta.</p>${p.luoghi.map(a => `<button class="bt piano" ${F('ambiente', a)}>${ambN(a)}</button>`).join('')}`;
   },
   edificio(p) {
-    if (!p.edificio) return; const e = T.db.trova('Edifici', p.edificio), si = /^Scambio/.test(p.fasciaE);
-    return testa(e.Nome, `${ambN(p.amb)} · ${e.Premi}`, 'edifici') + [1, 2, 3, 4].map(i => `<div class="fascia ${e['Fascia ' + i] === p.fasciaE ? 'on' : ''}"><b>${e[`Fascia ${i} range`]}</b><span>${esc(e['Fascia ' + i])}</span></div>`).join('') + `<h3>Scambi</h3>${si ? '' : '<p>Gli scambi sono aperti solo nel turno in cui l\'E20 cade su Scambio. Se resti qui lo rilanci a ogni inizio turno.</p>'}${T.db.Scambi.filter(s => s.Edificio === p.edificio).map((s, i) => { const ha = p.guizzo.some(k => k?.t === 'topic' && (k.codice === s.Topic || s.Topic === 'qualsiasi') && k.noz >= +s.Nozioni); return `<div class="voce ${si && ha ? 'apri' : ''}"><span>${esc(s.Premio)}<br><span class="sub">${ic('nozione')} ${s.Nozioni} su ${s.Topic}, nel Guizzo</span>${s.Topic === 'qualsiasi' ? '' : manca(p, s.Topic, +s.Nozioni)}</span>${bt('Scambia', { t: 'scambia', i }, 'oro', !si)}</div>`; }).join('') || '<p>Nessuno.</p>'}`;
+    if (!p.edificio) return; const e = T.db.trova('Edifici', p.edificio), si = /^Scambio/.test(p.fasciaE), dona = /^Donazione/.test(p.fasciaE); // la fascia aperta sta in cima
+    return testa(e.Nome, `${ambN(p.amb)} · ${e.Premi}`, 'edifici') + [1, 2, 3, 4].map(i => `<div class="fascia ${e['Fascia ' + i] === p.fasciaE ? 'on' : ''}"><b>${e[`Fascia ${i} range`]}</b><span>${esc(e['Fascia ' + i])}</span></div>`).join('') + (dona ? donazioni(p, e) : '') + `<h3>Scambi</h3>${si ? '' : '<p>Gli scambi sono aperti solo nel turno in cui l\'E20 cade su Scambio. Se resti qui lo rilanci a ogni inizio turno.</p>'}${T.db.Scambi.filter(s => s.Edificio === p.edificio).map((s, i) => { const ha = p.guizzo.some(k => k?.t === 'topic' && (k.codice === s.Topic || s.Topic === 'qualsiasi') && k.noz >= +s.Nozioni); return `<div class="voce ${si && ha ? 'apri' : ''}"><span>${esc(s.Premio)}<br><span class="sub">${ic('nozione')} ${s.Nozioni} su ${s.Topic}, nel Guizzo</span>${s.Topic === 'qualsiasi' ? '' : manca(p, s.Topic, +s.Nozioni)}</span>${bt('Scambia', { t: 'scambia', i }, 'oro', !si)}</div>`; }).join('') || '<p>Nessuno.</p>'}` + (dona ? '' : donazioni(p, e));
   },
   ambiente(p, amb = p.amb) {
     const a = T.db.amb(amb), via = amb !== p.amb && M.uscite(T.db, p.amb).find(x => x.a === amb);
@@ -268,7 +279,7 @@ function presenza(p, e) {
 }
 function codici(p, ok) {
   const segno = { L: 'bioma', A: 'dx-banco-da-lavoro', O: 'ostacolo' };
-  return `<h3>Scegli un codice ${lib('interiorizzare')}</h3><div class="codici">${M.codiciAttivi(T.db, p).map(({ codice: c, da }) => `<button ${A({ t: 'interiorizza', codice: c })} ${G('cod-' + c)} ${ok ? '' : 'disabled'}><span class="fig">${c[0] === 'E' ? ritratto(da) : c[0] === 'S' ? foto('condizioni', da, '') : c[0] === 'R' ? foto('risorse', c, '') : ic(segno[c[0]] || 'dx-abilita')}</span><b>${esc(da)}</b><i>${c}</i></button>`).join('') || '<p>Qui non ci sono codici.</p>'}</div>`;
+  return `<h3>Scegli un codice ${lib('interiorizzare')}</h3><p class="sub">Le Nozioni vanno solo sui Topic nel Guizzo.</p><div class="codici">${M.codiciAttivi(T.db, p).map(({ codice: c, da }) => `<button ${A({ t: 'interiorizza', codice: c })} ${G('cod-' + c)} ${ok ? '' : 'disabled'}><span class="fig">${c[0] === 'E' ? ritratto(da) : c[0] === 'S' ? foto('condizioni', da, '') : c[0] === 'R' ? foto('risorse', c, '') : ic(segno[c[0]] || 'dx-abilita')}</span><b>${esc(da)}</b><i>${c}</i></button>`).join('') || '<p>Qui non ci sono codici.</p>'}</div>`;
 }
 
 /* ---------- carta nuova, Prova, scelte ---------- */
@@ -280,7 +291,7 @@ function foglioNuova(p) {
   else if (x.t === 'topic') {
     const t = [...p.guizzo, ...p.repertorio].find(k => k?.id === x.id); if (!t) h = '';
     else h = `<h2>Nuovo Topic</h2><div class="aperta">${carta('topic', t)}<div><label for="frase"><b>Con quale frase ne parleresti?</b></label><p class="sub">Scrivi come inizieresti un discorso su ${esc(t.nome)}. Diventa il titolo della carta, e al tavolo la leggi quando conversi. Per esempio «Hai mai appoggiato la mano a una radice che trema?»</p><textarea id="frase" maxlength="70" rows="2" placeholder="La tua frase">${esc(t.titolo || '')}</textarea></div></div>`;
-  } else { if (x.fatta) testo = 'Riscuoti'; h = `<h2>${x.fatta ? 'Aspirazione completata' : { abilita: 'Nuova Abilità', mosse: 'Nuova Mossa', aspirazioni: 'Nuova Aspirazione', oggetti: 'Nuovo oggetto' }[x.t]}</h2>${x.t === 'aspirazioni' ? `<div class="cartona larga">${foto(x.fatta ? 'premi' : 'aspirazioni', x.nome)}</div>` : carta(x.t, x.nome)}${x.t === 'aspirazioni' ? spunte(M.compitiAsp(T.db, p, x.nome)) : ''}${x.dove === 'onirux' ? "<p>La mano è piena, quindi va nell'Onirux.</p>" : ''}`; if (x.dove === 'onirux') testo = "Mettila nell'Onirux"; }
+  } else { if (x.fatta) testo = 'Riscuoti'; h = `<h2>${x.fatta ? 'Aspirazione completata' : { abilita: 'Nuova Abilità', mosse: 'Nuova Mossa', aspirazioni: 'Nuova Aspirazione', oggetti: 'Nuovo oggetto' }[x.t]}</h2>${x.t === 'aspirazioni' ? `<div class="cartona larga">${foto(x.fatta ? 'premi' : 'aspirazioni', x.nome)}</div>` : carta(x.t, x.nome)}${x.t === 'aspirazioni' ? `<p>${esc(x.fatta ? '' : T.db.avventura.serve[x.nome] || '')}</p>` + spunte(M.compitiAsp(T.db, p, x.nome)) : ''}${x.dove === 'onirux' ? "<p>La mano è piena, quindi va nell'Onirux.</p>" : ''}`; if (x.dove === 'onirux') testo = "Mettila nell'Onirux"; }
   return `<div class="fg nuova ${x.fatta ? 'festa' : ''} t-${x.t}" role="dialog" aria-modal="true">${h}<button class="bt oro" data-visto ${G('visto')}>${testo}</button></div>`;
 }
 function foglioProva(p) {
@@ -293,8 +304,8 @@ function foglioProva(p) {
 }
 function foglioScelta(p) {
   const s = p.scelta; if (s.t === 'distanza') return `<div class="fg lancio" role="dialog" aria-modal="true"><h2>A che distanza ti fermi?</h2>${(s.ent === 'tutte' ? [2, 3] : [1, 2, 3]).map(n => bt(`${n} · ${LONTANO[n]}`, { t: 'scegli', n })).join('')}</div>`;
-  const ha = [...p.guizzo, ...p.repertorio].some(t => t?.codice === s.codice), ist = T.db['Abilità'].find(a => a.Tipo === 'Istinto' && a.Codice === s.codice);
-  return `<div class="fg lancio" role="dialog" aria-modal="true"><h2>${s.codice}: scegli ${s.n > 1 ? s.n + ' cose' : 'una cosa'}</h2><div class="prese">${bt(`${ic('dx-topic')}Il Topic`, { t: 'scegli', cosa: 'topic' }, 'oro', ha || s.fatte.includes('topic'))}${ist ? bt(`${ic('dx-abilita')}Istinto ${ist.Nome}`, { t: 'scegli', cosa: 'istinto' }, 'oro', [...p.mano, p.slot, ...p.onirux].includes(ist.Nome)) : ''}${bt(`${ic('nozione')}1 Nozione`, { t: 'scegli', cosa: 'nozione' }, 'oro', !ha || s.fatte.includes('nozione'))}</div>${bt('Basta così', { t: 'scegli', cosa: 'basta' }, 'piano')}</div>`;
+  const ha = [...p.guizzo, ...p.repertorio].some(t => t?.codice === s.codice), qui = M.nelGuizzo(p, s.codice), ist = T.db['Abilità'].find(a => a.Tipo === 'Istinto' && a.Codice === s.codice);
+  return `<div class="fg lancio" role="dialog" aria-modal="true"><h2>${s.codice}: scegli ${s.n > 1 ? s.n + ' cose' : 'una cosa'}</h2><div class="prese">${bt(`${ic('dx-topic')}Il Topic`, { t: 'scegli', cosa: 'topic' }, 'oro', ha || s.fatte.includes('topic'))}${ist ? bt(`${ic('dx-abilita')}Istinto ${ist.Nome}`, { t: 'scegli', cosa: 'istinto' }, 'oro', [...p.mano, p.slot, ...p.onirux].includes(ist.Nome)) : ''}${bt(`${ic('nozione')}1 Nozione`, { t: 'scegli', cosa: 'nozione' }, 'oro', !qui || s.fatte.includes('nozione'))}</div>${ha && !qui ? '<p class="allarme">Il Topic è nel Repertorio. Le Nozioni vanno solo sui Topic nel Guizzo, quindi portalo lì prima di Interiorizzare di nuovo.</p>' : ''}${bt('Basta così', { t: 'scegli', cosa: 'basta' }, 'piano')}</div>`;
 }
 function foglioColpi(c) {
   return `<div class="fg lancio fresco" role="dialog" aria-modal="true"><h2>${c.mossa} su ${c.nome}</h2><div class="colpi">${c.dadi.map((d, i) => `<span class="${c.esiti[i]}">${dado(6, d, 'gira')}<small>${{ faccia: 'danno', costo: '−1 En.', nero: 'cede', sei: 'effetto' }[c.esiti[i]]}</small></span>`).join('')}</div><div class="dopo"><p class="esito KA">${c.danni} danni${c.completa ? '. Mossa completa' : ''}</p><p>${esc(c.esito)}</p><button class="bt oro" data-colpi>Continua</button></div></div>`;
@@ -330,9 +341,9 @@ let attesa;
 const spegni = () => document.querySelectorAll('.davanti').forEach(x => x.classList.remove('davanti'));
 export function guida() {
   const velo = $('#velo'), ban = $('#banner'), { ui } = T; const via = () => { spegni(); velo.hidden = ban.hidden = $('#anello').hidden = true; ui.guida = null; }; clearTimeout(attesa);
-  if (!T.S || inScena || ui.senzaGuida || ui.vista || io().nuove.length) return via();
+  if (!T.S || inScena || (ui.senzaGuida && !ui.segue) || ui.vista || (io().nuove.length && !io().prova && !io().scelta)) return via(); // le carte nuove aspettano la fine della scelta
   const foglio = $('#foglio').innerHTML ? $('#foglio') : null, dove = foglio || document;
-  for (const g of M.guida(T.db, io())) {
+  for (const g of ui.senzaGuida ? [] : M.guida(T.db, io())) {
     if (ui.viste.has(g.k)) continue;
     const solo = g.dove[0] === '=', nome = g.dove.replace('=', ''), el = nome ? dove.querySelector(`[data-g="${CSS.escape(nome)}"]`) : null;
     if (nome ? !el || el.disabled : foglio) continue; // l'elemento non c'è ancora: il banner aspetta
@@ -341,9 +352,24 @@ export function guida() {
     if (foglio?.querySelector('.fresco') && !ui.fermi) { attesa = setTimeout(() => { ui.fermi = true; guida(); ui.fermi = false; }, calmo() ? 0 : 950); return via(); }
     spegni(); ui.guida = { ...g, solo: solo || !nome, el }; if (el) el.classList.add('davanti');
     ban.innerHTML = `<p>${esc(g.testo)}</p><div>${g.voce ? lib(g.voce) : ''}${solo || !nome ? '<button class="bt oro" data-capito>Ho capito</button>' : '<span class="dito">Tocca l\'elemento illuminato</span>'}<button class="salta" data-guida>Spegni la guida</button></div>`;
-    el?.scrollIntoView({ block: 'nearest', inline: 'center' }); ban.hidden = velo.hidden = false; $('#anello').hidden = !el; segue(''); return;
+    el?.scrollIntoView({ block: 'nearest', inline: 'center' }); ban.hidden = velo.hidden = false; ban.className = ''; $('#anello').hidden = !el; segue(''); return;
   }
-  via();
+  const h = ui.segue && prossimo(T.db, io(), ui.segue), t = h && indica(h, dove, foglio); if (!t) return via();
+  const k = 'segui ' + h.compito + t.testo; if (ui.guida?.k === k && ui.guida.el === t.el && !ban.hidden) return;
+  if (foglio?.querySelector('.fresco') && !ui.fermi) { attesa = setTimeout(() => { ui.fermi = true; guida(); ui.fermi = false; }, calmo() ? 0 : 950); return via(); }
+  spegni(); t.el.classList.add('davanti'); ui.guida = { k, solo: true, el: t.el }; // senza velo: si può sempre fare altro
+  ban.className = 'lieve'; ban.innerHTML = `<small>${esc(h.compito)}</small><p>${esc(t.testo)}</p><button class="salta" data-segui="">Spegni</button>`;
+  t.el.scrollIntoView({ block: 'nearest', inline: 'center' }); velo.hidden = true; ban.hidden = $('#anello').hidden = false; segue('');
+}
+// L'ultimo tocco del suggerimento che adesso si può fare. In una scheda che non c'entra si indica come chiuderla, tranne in quelle da leggere.
+function indica(h, dove, foglio) {
+  const uno = q => [...dove.querySelectorAll(q)].find(e => !e.disabled), at = (k, v) => `[data-${k}="${CSS.escape(v)}"]`;
+  for (const x of h.passi.toReversed()) {
+    if (x.tenendo ? x.tenendo !== T.ui.presa : x.presa && T.ui.presa) continue;
+    const el = uno(x.f ? at('f', JSON.stringify(x.f)) : x.a ? at('a', JSON.stringify(x.a)) : x.g ? at('g', x.g) : at('presa', x.presa)); if (el) return { el, testo: x.testo };
+  }
+  if (!foglio || ['passo', 'segui', 'cambio', 'libro', 'menu', 'musica', 'invita', 'topic', 'frase', 'ambiente'].includes(T.ui.foglio?.[0])) return null;
+  const el = uno('[data-colpi]') || uno('[data-chiudi]'); return el && { el, testo: 'colpi' in el.dataset ? 'Tocca «Continua».' : 'Chiudi questa scheda.' };
 }
 export function colloca() {
   const g = T.ui.guida, ban = $('#banner'), velo = $('#velo'); if (!g || ban.hidden) return;

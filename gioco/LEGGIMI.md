@@ -23,13 +23,14 @@ Il gioco capisce i testi scritti come quelli di oggi: «Subisci X a 2», «Un Tr
 - `Ingresso dal passo: 4`, in testa al file, dice da quale passo di chi ospita altre persone possono unirsi a partita cominciata.
 - `Prendi: Abilità Tremito | Entità Nutrice (sempre) [amb #00]` consegna le carte. Tra parentesi quadre c'è la condizione. Con (sempre) un'Entità rientra a inizio turno.
 - `### Lettura 4 · Il volto [amb #01]` si apre quando la condizione è vera.
-- `### Compiti`: `- condizione = testo`. Si spuntano da soli e, quando sono completi, comincia il passo dopo.
+- `### Compiti`: `- condizione = testo`. Sotto, con due spazi e un trattino (`  - Tocca la mappa.`), i passaggi di «Come si fa». Si spuntano da soli e, quando sono completi, comincia il passo dopo.
 - `### Dadi`: `- Percorrere: AK`, `- E20: 12`, `- Nutrice: Insegna | non topic L01`, `- Tremito: scarto 1`. Senza condizione vale una volta. Con la condizione vale finché è vera, con `una volta,` davanti una volta sola.
 - `### Guida`: `- [condizione] {elemento} testo §voce del manuale`. Tutto si oscura tranne l'elemento, e il banner aspetta il tocco. Con `{=elemento}` lo mostra soltanto e aspetta «Ho capito».
 - `## Meccaniche` ha i banner che valgono in ogni passo, la prima volta che succede qualcosa.
-- `Aspirazione Nome: condizione = testo | condizione = testo` dice come si completa un'Aspirazione.
+- `## Aspirazione · Nome` dice come si completa un'Aspirazione, con `Serve a: …` e i compiti scritti come in un passo.
+- «Guidami passo passo» non si scrive: `aiuto.js` ricava dalla condizione del compito la prossima cosa da toccare.
 
-Condizioni: amb, zona, edificio, stato (ambiente già visitato), ha, topic, guizzo, conosce, ricetta, risorsa, entita, oggetto, fatto, aspira, fase, agito, prova, scelta, colmare, incasso, insegna, fuga, dormito, esausto, condizione, bloccato, ostacolo, energeni, mossa, ostile. Si uniscono con « e », « o », «non ». L'elenco è nella funzione `vero` di `motore.js`. I nomi degli elementi sono i `data-g` di `tavolo.js`.
+Condizioni: amb, zona, edificio, stato (ambiente già visitato), ha, topic, guizzo, repertorio, conosce, ricetta, risorsa, entita, oggetto, fatto, aspira, fase, agito, prova, scelta, colmare, incasso, insegna, fuga, dormito, esausto, condizione, bloccato, ostacolo, energeni, mossa, ostile. Si uniscono con « e », « o », «non ». L'elenco è nella funzione `vero` di `motore.js`. I nomi degli elementi sono i `data-g` di `tavolo.js`.
 
 ## Musica
 

@@ -128,6 +128,7 @@ Ogni Topic ha un rametto di Conoscenze. Accanto a ognuna leggi quante Nozioni co
 Parole: mazzi, ordine, riordinare, cambiare carta
 Il Guizzo sono le due carte pronte. A sinistra c'è il **Repertorio**, il mazzo dei Topic. A destra c'è l'**Arsenale**, il mazzo delle Mosse. Tocca un mazzo per vedere le carte nell'ordine in cui arrivano.
 Una Mossa usata torna in fondo all'Arsenale. Cambiare le carte costa 1 Energeno per turno, anche se ne cambi più di una.
+Le Nozioni vanno solo sui Topic nel Guizzo. Un Topic nel Repertorio non ne riceve.
 
 ## interiorizzare · Interiorizzare
 Parole: codice, Topic, Istinto, Nozione
@@ -135,7 +136,7 @@ Tocca la carta e scegli un codice che hai davanti. Può essere il bioma, un'Enti
 Poi scegli che cosa prendere.
 - il **Topic** di quel codice
 - il suo **Istinto**, se è un ostacolo o una Condizione
-- **1 Nozione** sul Topic, se lo hai
+- **1 Nozione** sul Topic, se lo hai nel Guizzo
 Con AK e AKA prendi due cose, con KA una. AK costa 1 Fatica.
 
 ## istinti · Gli Istinti
@@ -166,6 +167,7 @@ Porti 2 token, con al massimo 3 unità ciascuno. Un Contenitore apre altri posti
 ## edifici · Gli edifici
 Parole: Scambio, Teca, Bottega, Gilda, Nozioni
 Si entra dalla Zona di Sosta con AK o AKA. A inizio turno l'E20 cade in una fascia, che dice che cosa puoi fare. Sulla fascia **Scambio** spendi le Nozioni di un Topic nel Guizzo e prendi il premio.
+Sulla fascia **Donazione** puoi donare tutte le risorse che vuoi, in ogni edificio, senza spendere l'azione. Un'unità vale 1 se è Comune, 3 se è Rara, 5 se è Pregiata. La Reputazione sale solo se una tua Conoscenza dice che quel dono è gradito lì.
 
 ## creare · Creare un oggetto
 Parole: Ricetta, Banco, Tier, cariche, Morsa, Mano Ferma
@@ -194,7 +196,8 @@ Il Ciclo avanza quando hanno riposato tutti. Se non vuoi aspettare gli altri toc
 
 ## aspirazioni · Compiti e Aspirazioni
 Parole: obiettivi, premio, primaria
-In alto vedi il compito da fare. Toccalo per leggere tutti i compiti, le Letture e le Aspirazioni. Si spuntano da soli e il premio arriva subito. Porti 1 Aspirazione primaria e 3 secondarie.
+In alto vedi il compito da fare. Toccalo per leggere tutti i compiti, le Letture e le Aspirazioni. Sotto ogni compito c'è «Come si fa», con i tocchi in ordine. Si spuntano da soli e il premio arriva subito.
+Con **Guidami passo passo** il gioco ti indica a ogni mossa che cosa toccare. Puoi accenderlo per i compiti del passo o per una sola Aspirazione, e spegnerlo quando vuoi. Porti 1 Aspirazione primaria e 3 secondarie.
 
 ## insieme · Giocare insieme
 Parole: ospitare, codice, rete, invito, musica

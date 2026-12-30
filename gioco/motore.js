@@ -27,22 +27,24 @@ export function leggiTabelle(md, schede = {}) {
 }
 
 export function leggiAvventura(md) {
-  const a = { titolo: '', partenza: '#00', ingresso: 0, insegna: {}, aspirazioni: {}, passi: [], meccaniche: [] };
+  const a = { titolo: '', partenza: '#00', ingresso: 0, insegna: {}, aspirazioni: {}, serve: {}, passi: [], meccaniche: [] };
   let p = null, sez = null;
-  const fatti = t => t.split('|').map(x => { const [se, testo] = x.split(' = '); return { se: se.trim(), testo: (testo || se).trim() }; });
+  const fatti = t => t.split('|').map(x => { const [se, testo] = x.split(' = '); return { se: se.trim(), testo: (testo || se).trim(), come: [] }; });
   for (const l of md.split('\n')) {
     let m;
     if ((m = l.match(/^# (.+)/))) a.titolo = m[1];
     else if (/^## Meccaniche/.test(l)) { p = { guida: a.meccaniche }; sez = null; }
+    else if ((m = l.match(/^## Aspirazione · (.+)/))) { p = { compiti: a.aspirazioni[m[1]] = [], nome: m[1] }; sez = p.compiti; }
+    else if ((m = l.match(/^Serve a: (.+)/)) && p?.nome) a.serve[p.nome] = m[1];
     else if ((m = l.match(/^## (.+)/))) { a.passi.push(p = { titolo: m[1], prendi: [], letture: [], compiti: [], guida: [], dadi: [] }); sez = null; }
     else if ((m = l.match(/^### (Lettura .+?)(?: \[(.+)\])?$/))) p.letture.push(sez = { titolo: m[1], se: m[2] || '', testo: '' });
     else if ((m = l.match(/^### (.+)/))) sez = p[m[1].toLowerCase()];
     else if ((m = l.match(/^Partenza: (.+)/))) a.partenza = m[1].trim();
     else if ((m = l.match(/^Ingresso dal passo: (\d+)/))) a.ingresso = m[1] - 1;
     else if ((m = l.match(/^Insegna (.+?): (.+)/))) a.insegna[m[1]] = m[2].split('|').map(leggiVoce);
-    else if ((m = l.match(/^Aspirazione (.+?): (.+)/))) a.aspirazioni[m[1]] = fatti(m[2]);
     else if (p && !sez && (m = l.match(/^Prendi: (.+)/))) p.prendi = m[1].split('|').map(leggiVoce);
     else if (sez && !Array.isArray(sez)) sez.testo += l + '\n';
+    else if (sez && sez === p.compiti && (m = l.match(/^ {2}- (.+)/))) sez.at(-1).come.push(m[1]);
     else if (sez && l.startsWith('- ')) {
       if (sez === p.compiti) sez.push(...fatti(l.slice(2)));
       else if (sez === p.dadi) { m = l.match(/^- (.+?): (.+?)(?: \| (una volta, )?(.+))?$/); sez.push({ cosa: m[1], valore: m[2], una: !!m[3] || !m[4], se: m[4] || '' }); }
@@ -145,7 +147,7 @@ function giocatore(S, id, nome, amb) {
   const p = { id, nome, colore: COLORI.find(c => !Object.values(S.giocatori).some(g => g.colore === c)), amb, zona: 'v', edificio: null, fase: 'inizio', passo: 0,
     energeni: 8, extra: 0, maxExtra: 0, fatica: 0, sfinito: false, ak: 0, ka: 0,
     mano: [], slot: null, guizzo: [null, null], repertorio: [], arsenale: [], onirux: [], equip: {}, aspir: [], fatte: [],
-    condizioni: [], risorse: [], entita: [], e20: null, prova: null, scelta: null, incasso: false, noz: 0, insegna: null,
+    condizioni: [], risorse: [], entita: [], e20: null, prova: null, scelta: null, incasso: false, noz: 0, rep: 0, doni: {}, insegna: null,
     azioni: 0, riordinato: false, riposo: 0, dormito: false, colpi: null, lavoro: null, bonus: 0, fasciaE: '',
     aperto: false, spunte: [], dati: [], usati: [], visti: [], segni: [], luoghi: [amb], nuove: [], eventi: [] };
   lanciaBilancia(p);
@@ -314,6 +316,7 @@ function daiAbilita(S, db, p, nome) {
   if (tutte(p).includes(nome) || p.onirux.includes(nome)) return;
   const dove = p.mano.length < 7 ? 'mano' : 'onirux'; p[dove].push(nome); scrivi(S, p, `prende ${nome}`); nuova(p, { t: 'abilita', nome, dove });
 }
+export const nelGuizzo = (p, cod) => p.guizzo.find(t => t?.t === 'topic' && t.codice === cod); // le Nozioni si mettono solo qui
 const topicDi = (p, cod) => [...p.guizzo, ...p.repertorio].find(t => t?.t === 'topic' && t.codice === cod);
 function daiTopic(S, db, p, cod, nome) {
   let t = topicDi(p, cod); if (t && t.con.length < 3) return t;
@@ -353,13 +356,21 @@ function prendiRisorsa(S, db, p, cod, n) {
   }
   r.n = Math.min(3, r.n + n); scrivi(S, p, `raccoglie ${n} di ${r.nome}`); evento(S, p, { t: 'risorsa', codice: cod, nome: r.nome, n }); // shortcut: massimo 3 per token, i Contenitori che tolgono il limite servono fuori dal tutorial
 }
+const conoscenze = p => [...p.guizzo, ...p.repertorio].flatMap(t => t?.con || []);
+// Un'unità vale 1, 3 o 5, il doppio se si sa che la sua Essenza è gradita.
+export const valore = (p, r) => ({ Comune: 1, Rara: 3, Pregiata: 5 })[r.rar] * (conoscenze(p).some(c => c.includes(`gradisce l'Essenza ${r.ess}`)) ? 2 : 1);
+// I doni che danno Reputazione nell'edificio in cui si è: solo quelli scritti nelle Conoscenze possedute, «Legante di valore 2 alla Bottega».
+export function graditi(db, p) {
+  const e = db.trova('Edifici', p.edificio); if (!e) return []; const qui = [e.Nome, e.Ambiente.replace(/ #.*/, '')];
+  return conoscenze(p).flatMap(c => [...c.matchAll(/(\S+) di valore (\d+)([^,.]*)/g)].filter(m => qui.some(l => m[3].includes(l) || c.split(':')[0].includes(l))).map(m => ({ fam: m[1], valore: +m[2] })));
+}
 // Voci del rametto: cosa si può prendere e cosa manca.
 export function rametto(db, p, t) {
   const presi = [...p.guizzo, ...p.repertorio].filter(x => x?.t === 'topic' && x.codice === t.codice), con = presi.flatMap(x => x.con), noz = presi.reduce((s, x) => s + x.noz, 0);
   const righe = db.Rametti.filter(r => r.Codice === t.codice);
   return righe.map(r => {
     const presa = con.includes(r.Conoscenza) || (r.Conoscenza.startsWith('Ricetta') && !!t.ricetta), prima = r.Dopo && righe.find(x => x.ID === r.Dopo);
-    const manca = [prima && !con.includes(prima.Conoscenza) && 'viene dopo ' + r.Dopo, noz < +r.Nozioni && `servono ${r.Nozioni} Nozioni`, r['Altro Topic'] && !p.guizzo.some(x => x?.nome === r['Altro Topic']) && `serve ${r['Altro Topic']} nel Guizzo`, +r['Reputazione'] > 0 && 'serve Reputazione', t.con.length > 2 && 'carta piena'].filter(Boolean);
+    const manca = [prima && !con.includes(prima.Conoscenza) && 'viene dopo ' + r.Dopo, noz < +r.Nozioni && `servono ${r.Nozioni} Nozioni`, r['Altro Topic'] && !p.guizzo.some(x => x?.nome === r['Altro Topic']) && `serve ${r['Altro Topic']} nel Guizzo`, num(r['Reputazione'] || 0) > (p.rep || 0) && `serve Reputazione ${r['Reputazione']}`, t.con.length > 2 && 'carta piena'].filter(Boolean);
     return { testo: r.Conoscenza, noz: +r.Nozioni, presa, manca };
   });
 }
@@ -618,7 +629,7 @@ const AZIONI = {
   inizia(S, db, p) {
     if (esausto(p)) return 'Sei Esausto: puoi solo riposare.';
     if (p.fase !== 'inizio') return;
-    p.fase = 'azione'; p.e20 = null; p.pianoFatto = false; if (p.piano) applicaPiano(S, p);
+    p.fase = 'azione'; p.doni = {}; p.e20 = null; p.pianoFatto = false; if (p.piano) applicaPiano(S, p);
     if (p.aperto) for (const v of db.avventura.passi[p.passo].prendi) if (v.tipo === 'Entità' && v.sempre && vero(db, p, v.se)) accogli(S, db, p, v.nome);
     const l = p.condizioni.find(c => /perdi Energeni pari/.test(db.trova('Condizioni', c.nome).Effetto)); if (l) paga(S, p, l.v);
     if (p.zona !== 's' || p.edificio) lanciaE20(S, db, p);
@@ -693,7 +704,7 @@ const AZIONI = {
       if (s.fatte.includes(a.cosa)) return;
       if (a.cosa === 'topic') { if (topicDi(p, s.codice)?.con.length < 3) return 'Hai già questo Topic.'; daiTopic(S, db, p, s.codice); }
       else if (a.cosa === 'istinto') { const i = istintoDi(db, s.codice); if (!i) return; daiAbilita(S, db, p, i.Nome); }
-      else { const t = topicDi(p, s.codice); if (!t) return 'Prima serve il Topic.'; t.noz++; }
+      else { const t = nelGuizzo(p, s.codice); if (!t) return topicDi(p, s.codice) ? 'Le Nozioni vanno solo sui Topic nel Guizzo. Questo è nel Repertorio.' : 'Prima serve il Topic.'; t.noz++; }
       s.fatte.push(a.cosa); if (--s.n < 1) p.scelta = null;
     }
   },
@@ -706,11 +717,20 @@ const AZIONI = {
   scambia(S, db, p, a) {
     const x = db.Scambi.filter(s => s.Edificio === p.edificio)[a.i]; if (!x || !/^Scambio/.test(p.fasciaE)) return 'Lo scambio si fa quando l\'E20 cade sulla fascia Scambio.';
     const t = p.guizzo.find(k => k?.t === 'topic' && (k.codice === x.Topic || x.Topic === 'qualsiasi') && k.noz >= +x.Nozioni); if (!t) return `Servono ${x.Nozioni} Nozioni su ${x.Topic}, nel Guizzo.`;
-    if (+x['Reputazione'] > 0) return 'Serve Reputazione, che non è ancora nell\'app.';
+    if ((p.rep || 0) < num(x['Reputazione'] || 0)) return `Serve Reputazione ${x['Reputazione']}.`;
     const no = usaAzione(p); if (no) return no; let m;
     if ((m = x.Premio.match(/^Raccolta · (.+?) \(/))) { t.noz -= +x.Nozioni; const ab = datiRisorsa(db, codiceDi(db, m[1], 'Risorsa')); if (ab) daiAbilita(S, db, p, ab.Nome); }
     else if ((m = x.Premio.match(/^(.+) (A\d\d)$/))) { t.noz -= +x.Nozioni; ricetta(db, daiTopic(S, db, p, m[2], m[1])); }
     else { p.azioni--; return 'Questo scambio si fa a mano.'; }
+  },
+  // Sulla fascia Donazione ogni edificio accetta ogni risorsa, 1 unità alla volta e senza spendere l'azione.
+  dona(S, db, p, a) {
+    if (!p.edificio || !/^Donazione/.test(p.fasciaE)) return 'Si dona in un edificio, quando l\'E20 cade sulla fascia Donazione.';
+    if (p.fase !== 'azione') return 'Si dona nel tuo turno.';
+    const r = p.risorse.find(x => x.codice === a.codice && x.n > 0); if (!r) return;
+    const prima = (p.doni ||= {})[r.fam] || 0, ora = p.doni[r.fam] = prima + valore(p, r); r.n--; p.risorse = p.risorse.filter(x => x.n > 0);
+    const c = db.trova('Edifici', p.edificio)['Comunità']; scrivi(S, p, `dona 1 di ${r.nome} a ${c}`);
+    if (graditi(db, p).some(g => g.fam === r.fam && prima < g.valore && ora >= g.valore)) { p.rep = Math.min(5, (p.rep || 0) + 1); scrivi(S, p, `Reputazione +1 con ${c}`); }
   },
   riscuoti(S, db, p, a) {
     const r = p.aspir.includes(a.nome) && db.trova('Aspirazioni', a.nome); if (!r) return;
@@ -789,6 +809,7 @@ export function vero(db, p, se) {
     case 'ha': return tutte(p).includes(resto) || p.onirux.includes(resto);
     case 'topic': return topic.length > 0 && topic.reduce((s, t) => s + t.noz, 0) >= +num;
     case 'guizzo': return p.guizzo.some(t => t?.codice === x);
+    case 'repertorio': return p.repertorio.some(t => !x || t.codice === x);
     case 'conosce': return topic.some(t => t.con.length > 0);
     case 'ricetta': return topic.some(t => t.ricetta);
     case 'risorsa': return p.risorse.some(r => r.codice === x && r.n >= (+num || 1));
@@ -848,8 +869,8 @@ function segui(S, db, p) {
 // I banner della guida che valgono adesso: quelli del passo, poi le meccaniche incontrate per la prima volta.
 export const guida = (db, p) => [[p.passo + 'g', db.avventura.passi[p.passo].guida], ['m', db.avventura.meccaniche]]
   .flatMap(([pre, v]) => v.map((g, i) => ({ ...g, k: pre + i })).filter(g => !p.visti.includes(g.k) && vero(db, p, g.se)));
-export const compiti = (db, p) => db.avventura.passi[p.passo].compiti.map((c, i) => ({ testo: c.testo, fatto: p.spunte.includes(p.passo + 'c' + i) }));
-export const compitiAsp = (db, p, a) => (db.avventura.aspirazioni[a] || []).map((c, i) => ({ testo: c.testo, fatto: p.fatte.includes(a) || p.spunte.includes(a + i) }));
+export const compiti = (db, p) => db.avventura.passi[p.passo].compiti.map((c, i) => ({ ...c, fatto: p.spunte.includes(p.passo + 'c' + i) }));
+export const compitiAsp = (db, p, a) => (db.avventura.aspirazioni[a] || []).map((c, i) => ({ ...c, fatto: p.fatte.includes(a) || p.spunte.includes(a + i) }));
 
 /* ---------- quando si può usare una carta ---------- */
 

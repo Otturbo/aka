@@ -23,21 +23,24 @@ let salta = null;
 const pausa = ms => new Promise(ok => { const fine = () => { clearTimeout(t); salta = null; ok(); }, t = setTimeout(fine, calmo() ? Math.min(ms, 900) : ms); salta = fine; });
 const anima = (el, k, o) => calmo() ? null : el?.animate(k, o);
 
+// Un testo da leggere aspetta il tocco su «Continua», che vale solo quando il dado si è fermato.
+const letto = async () => { await new Promise(ok => setTimeout(ok, calmo() ? 0 : DURATA)); await new Promise(ok => { salta = () => { salta = null; ok(); }; }); };
+
 // Fa vedere gli eventi uno alla volta sul tavolo com'era prima dell'azione. Un tocco passa al successivo.
 export async function recita(eventi) {
   const box = $('#scena');
   for (const e of eventi) {
     const el = document.querySelector(`[data-e="${CSS.escape(e.nome || '')}"]`), en = document.querySelector('.energia'); let h = '', ms = 1500;
-    if (e.t === 'e20' || e.t === 'dado') { h = `<div class="lancio-e">${dado(e.facce, e.n, 'gira oro grande')}<div class="dopo"><small>${esc(e.titolo)}</small><p>${esc(e.testo)}</p></div></div>`; ms = 1500 + Math.min(1500, e.testo.length * 16); }
+    if (e.t === 'e20' || e.t === 'dado') { h = `<div class="lancio-e">${dado(e.facce, e.n, 'gira oro grande')}<div class="dopo"><small>${esc(e.titolo)}</small><p>${esc(e.testo)}</p>${T.ui.vista ? '' : '<button class="bt oro">Continua</button>'}</div></div>`; ms = T.ui.vista ? 2000 + e.testo.length * 40 : 0; }
     else if (e.t === 'ent') {
       anima(el, [{ transform: 'none' }, { transform: 'rotate(-4deg) scale(1.08)' }, { transform: 'rotate(4deg) scale(1.1)' }, { transform: 'rotate(-3deg) scale(1.08)' }, { transform: 'none' }], { duration: DURATA, iterations: 1 });
-      h = `<div class="mossa-e ${e.ostile ? 'ostile' : ''}"><div class="busto">${ritratto(e.nome)}</div><b>${esc(e.nome)}</b>${dado(e.facce, e.n, `gira ${e.ostile ? 'nero' : 'avorio'}`)}<p class="dopo">${icCat(e.cat)}${esc(e.testo)}</p></div>`; ms = 1750;
+      h = `<div class="mossa-e ${e.ostile ? 'ostile' : ''}"><div class="busto">${ritratto(e.nome)}</div><b>${esc(e.nome)}</b>${dado(e.facce, e.n, `gira ${e.ostile ? 'nero' : 'avorio'}`)}<p class="dopo">${icCat(e.cat)}${esc(e.testo)}</p></div>`; ms = 1800 + e.testo.length * 40;
     } else if (e.t === 'entra') { h = `<div class="mossa-e entra"><div class="busto">${ritratto(e.nome)}</div><b>${esc(e.nome)}</b><p>entra nella tua area</p></div>`; ms = 1000; }
     else if (e.t === 'via') { anima(el, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-60px) scale(.6)' }], { duration: 500, fill: 'forwards' }); h = `<div class="mossa-e"><b>${esc(e.nome)}</b><p>${ic('fuga')} lascia l'area${e.perche ? '. ' + esc(e.perche[0].toUpperCase() + e.perche.slice(1)) : ''}</p></div>`; ms = 1000; }
     else if (e.t === 'danno') { anima($('.tavolo'), [0, -8, 7, -5, 3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 350 }); anima(en, [{ filter: 'brightness(2) saturate(0)' }, { filter: 'none' }], { duration: 500 }); h = `<div class="botta">−${e.n}</div>`; ms = 650; }
     else if (e.t === 'risorsa') { h = `<div class="mossa-e entra"><div class="token grande">${foto('risorse', e.codice, e.nome)}</div><b>+${e.n} ${esc(e.nome)}</b></div>`; ms = 1100; }
     else if (e.t === 'riposo') { h = `<div class="notte"><p>${ic('ric-riposo')} ${esc(e.testo)}</p></div>`; ms = 1300; }
-    box.innerHTML = h; rotola(box); await pausa(ms);
+    box.innerHTML = h; rotola(box); await (ms ? pausa(ms) : letto());
   }
   box.innerHTML = '';
 }
