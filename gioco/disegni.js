@@ -23,4 +23,4 @@ export function ritratto(nome) {
   }
   return `<svg viewBox="0 0 100 120" width="100%" height="100%" aria-hidden="true">${s}</svg>`;
 }
-export const FORME = { v: '<circle cx="50" cy="50" r="38" fill="#10201acc" stroke="#e9d9ae" stroke-width="9"/>', i: '<path d="M50 3l11 21 23-8-8 23 21 11-21 11 8 23-23-8-11 21-11-21-23 8 8-23L3 50l21-11-8-23 23 8z" fill="#3a1510dd" stroke="#e08b6f" stroke-width="4"/>', s: '<path d="M6 88V54a44 44 0 0 1 88 0v34z" fill="#2c3d1fdd" stroke="#c7dc92" stroke-width="7"/>' };
+export const FORME = { v: '<circle cx="50" cy="50" r="38" fill="#10201acc" stroke="#e9d9ae" stroke-width="9"/>', i: '<path d="M50 3l11 21 23-8-8 23 21 11-21 11 8 23-23-8-11 21-11-21-23 8 8-23L3 50l21-11-8-23 23 8z" fill="#3a1510dd" stroke="#e08b6f" stroke-width="4"/>', s: '<path d="M6 88V54a44 44 0 0 1 88 0v34z" fill="#2c3d1fdd" stroke="#c7dc92" stroke-width="7"/>', e: '<path d="M50 5L95 44H85V93H15V44H5Z" fill="#6d4318ee" stroke="#ffd98a" stroke-width="5" stroke-linejoin="round"/><path d="M38 93V68a12 12 0 0 1 24 0v25z" fill="#ffd98a"/><circle cx="50" cy="38" r="8" fill="#ffd98a"/>' };

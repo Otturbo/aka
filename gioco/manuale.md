@@ -54,9 +54,9 @@ A fine turno puoi recuperare. Lanci un D12, riprendi altrettanti Energeni e mett
 
 ## zone · Le zone
 Parole: Variante, Impervia, Sosta, E20
-- :zona-variante: **Variante**: il luogo vive. A inizio turno lanci l'E20 e può entrare qualcuno.
-- :zona-ostacolo: **Impervia**: il luogo resiste. L'E20 è più duro, ma da qui si superano gli ostacoli.
-- :zona-sosta: **Sosta**: il luogo accoglie. Niente E20. Da qui riposi, entri negli edifici e raggiungi altri ambienti.
+- :zona-variante: **Variante**: il luogo vive. A inizio turno lanci l'E20 e può entrare qualcuno. Da qui parti per gli altri ambienti.
+- :zona-ostacolo: **Impervia**: il luogo resiste. L'E20 è più duro, ma da qui parti per gli altri ambienti e superi gli ostacoli.
+- :zona-sosta: **Sosta**: il luogo accoglie. Niente E20. Da qui riposi ed entri negli edifici, ma non parti per altri ambienti.
 
 ## percorrere · Percorrere
 Parole: spostarsi, viaggiare, seguire
@@ -70,7 +70,7 @@ Tra le zone dello stesso ambiente le Entità restano con te. Se cambi ambiente o
 Parole: ambienti, uscite, minimappa, collegamenti
 Il riquadro in alto a destra apre la mappa. Al centro c'è l'ambiente in cui sei, intorno quelli collegati. Gli ambienti più lontani sono in ombra.
 Tocca un posto in cui sei già stato per vedere la sua carta. Se è collegato, da lì tocca **Vai qui**. Sotto la mappa c'è l'elenco di tutti i posti visitati.
-Un'uscita libera si usa dalla Zona di Sosta. Un'uscita rossa ha un ostacolo e si supera dalla Zona Impervia.
+Un'uscita libera si usa dalla Zona Variante o Impervia, mai dalla Sosta. Un'uscita rossa ha un ostacolo e si supera dalla Zona Impervia.
 
 ## ostacoli · Gli ostacoli
 Parole: Arrampicata, Contorsione, Parete Viva, Soglia
@@ -82,7 +82,7 @@ Sul tavolo le Entità a distanza 3 sono in alto, a 2 a metà, a 1 in basso.
 - **1, contatto**: puoi fare tutto. Un'Entità neutra perde 1 Pazienza alla fine di ogni tuo turno.
 - **2, vicina**: puoi conversare e usare Mosse di Distanza. È la più comoda per conversare a lungo.
 - **3, lontana**: non è ingaggiata.
-Ti sposti con **Presenza**. AK muove di 1, KA porta fino in fondo, AKA dove vuoi. Se hai 2 o più Entità ingaggiate puoi allontanarti da tutte con una sola Prova.
+Ti sposti con **Presenza**. AK muove di 1. Con KA scegli tra a contatto, distanza 1, e lontano, distanza 3. AKA dove vuoi. Se hai 2 o più Entità ingaggiate puoi allontanarti da tutte con una sola Prova.
 
 ## entita · Le Entità
 Parole: Pazienza, dado, comportamento, neutra, turno delle Entità, vita
@@ -162,11 +162,11 @@ Il lato in alto dice quante unità hai. Tieni premuto il token per leggerlo, toc
 - Il colore è il **polo**, blu AK e rosso KA.
 - Il simbolo al centro è l'**Essenza**.
 - I rombi sono la **Rarità**.
-Porti 2 token, con al massimo 3 unità ciascuno. Un Contenitore apre altri posti.
+Porti 2 token, con al massimo 3 unità ciascuno. Un Contenitore apre altri posti. Se i posti sono pieni raccogli lo stesso, poi scegli quale risorsa lasciare.
 
 ## edifici · Gli edifici
 Parole: Scambio, Teca, Bottega, Gilda, Nozioni
-Si entra dalla Zona di Sosta con AK o AKA. A inizio turno l'E20 cade in una fascia, che dice che cosa puoi fare. Sulla fascia **Scambio** spendi le Nozioni di un Topic nel Guizzo e prendi il premio.
+Si entra dalla Zona di Sosta con AK o AKA, toccando l'icona dell'edificio accanto alle zone. A inizio turno l'E20 cade in una fascia, che dice che cosa puoi fare. Sulla fascia **Scambio** spendi le Nozioni di un Topic nel Guizzo e prendi il premio.
 Sulla fascia **Donazione** puoi donare tutte le risorse che vuoi, in ogni edificio, senza spendere l'azione. Un'unità vale 1 se è Comune, 3 se è Rara, 5 se è Pregiata. La Reputazione sale solo se una tua Conoscenza dice che quel dono è gradito lì.
 
 ## creare · Creare un oggetto

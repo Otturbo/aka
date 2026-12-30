@@ -3,7 +3,7 @@ import * as M from './motore.js';
 import { T, $, esc, mem } from './comune.js';
 import { disegna as tavolo, disegnaFoglio, prendi, scorri, guida, tavoloRete, DOVE } from './tavolo.js';
 import { sfondo, ritratto } from './disegni.js';
-import { scuoti, vola } from './scena.js';
+import { scuoti, vola, colpito } from './scena.js';
 import { caricaManuale, elenco } from './manuale.js';
 import { apriMusica, partita, comandoMusica, volume } from './musica.js';
 
@@ -160,7 +160,7 @@ document.addEventListener('click', async e => {
     else if (d.libro) { ui.foglio = ['libro', d.libro]; $('#foglio').dataset.k = ''; disegnaFoglio(); }
     else if (d.vista) { ui.vista = d.vista === T.io ? null : d.vista; ui.foglio = null; ui.eventi = Infinity; await disegna(); ui.eventi = Math.max(0, ...Object.values(T.S.giocatori).flatMap(x => x.eventi.map(k => k.k))); }
     else if ('chiudi' in d) chiudi();
-    else if ('colpi' in d) { ui.colpi = T.S.giocatori[T.io].colpi.n; disegna(); }
+    else if ('colpi' in d) { const c = T.S.giocatori[T.io].colpi; ui.colpi = c.n; await disegna(); colpito(c.nome, c.danni); }
     else if (d.extra) { ui.extra = +d.extra; disegnaFoglio(); }
     else if (d.siesta) { ui.siesta = ui.siesta.includes(d.siesta) ? ui.siesta.filter(x => x !== d.siesta) : [...ui.siesta, d.siesta].slice(-2); disegnaFoglio(); }
     else if (d.musica) { await comandoMusica(d.musica); disegnaFoglio(); }

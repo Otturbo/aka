@@ -105,7 +105,7 @@ Poco più in là una figura sottile si muove tra le gemme con le mani lucide. Si
 - [fase azione e non agito] {carta-Percorrere} Queste sono le tue carte. Il bordo verde dice che ora puoi usarne una. Tienila premuta per ingrandirla. Tocca Percorrere. §carte
 - [fase azione e non agito] {usa} Percorrere ti porta in un'altra zona. Usalo. §percorrere
 - [prova Percorrere] {accetta} Ogni Prova lancia due dadi, AK blu e KA rosso. Vince il più alto e la carta dice che cosa ottieni e quanto costa. §prove
-- [scelta zona] {zona-s} Scegli la Zona di Sosta. Qui non si lancia l'E20 e puoi riposare. §zone
+- [scelta zona] {zona-s} Scegli la Zona di Sosta. Qui non si lancia l'E20, puoi riposare ed entrare negli edifici. §zone
 
 ## Passo 2 · La Nutrice
 Prendi: Entità Nutrice (sempre) [amb #00] | Abilità Interiorizzare [condizione]
@@ -185,20 +185,22 @@ Il volto rimane nella parete e chiude gli occhi.
 
 ### Compiti
 - amb #01 = Vai nel Cuore
-  - Vai nella Zona di Sosta della Culla.
+  - Dalla Zona di Sosta non si parte. Vai in Zona Variante o Impervia.
   - Tocca la mappa, poi Cuore.
 - aspira Il Bastone da Sentinella o fatto Il Bastone da Sentinella = Incontra chi ti aspetta
   - Succede da solo quando arrivi nel Cuore.
 
 ### Dadi
-- Percorrere: AK | una volta, amb #00
+- Percorrere: AK | una volta, amb #00 e zona s
+- Percorrere: AK | una volta, amb #00 e non zona s
 
 ### Guida
 - [] {=invita} Hai finito i primi passi. Da adesso altre persone possono unirsi alla partita. Da qui mandi l'invito. §insieme
 - [risorsa R01] {=risorse} Il lato in alto del token dice quante unità hai. Tieni almeno 1 unità di Resina, ti servirà più avanti. §risorse
-- [amb #00 e zona s e fase azione e non agito] {mappa} È ora di lasciare la Culla. Apri la mappa. §mappa
-- [amb #00 e zona s e fase azione e non agito] {nodo-#01} Dalla Zona di Sosta puoi raggiungere gli ambienti collegati. Quelli più lontani sono in ombra. Tocca il Cuore. §mappa
-- [amb #00 e scelta zona] Anche in un nuovo ambiente l'esito dice in quali zone puoi arrivare. Ti seguono le Entità a distanza 1 e 2, le altre restano indietro. §percorrere
+- [amb #00 e zona s e fase azione e non agito] {zona-v} È ora di lasciare la Culla. Dalla Zona di Sosta non si parte, si riposa e si entra negli edifici. Per cambiare ambiente vai prima in Zona Variante. §zone
+- [amb #00 e non zona s e fase azione e non agito] {mappa} Da qui si parte. Apri la mappa. §mappa
+- [amb #00 e non zona s e fase azione e non agito] {nodo-#01} Dalla Zona Variante e da quella Impervia puoi raggiungere gli ambienti collegati. Quelli più lontani sono in ombra. Tocca il Cuore. §mappa
+- [amb #01] Anche in un nuovo ambiente l'esito dice in quali zone puoi arrivare. Ti seguono le Entità a distanza 1 e 2, le altre restano indietro. §percorrere
 
 ## Passo 5 · Salire
 Prendi: Abilità Interiorizzare | Aspirazione Stretto è il passaggio [amb #02]
@@ -257,7 +259,7 @@ Le prime volte la presa scappa, e lui la corregge con calma. Dopo qualche prova 
   - Dalle Memorie apri la mappa e tocca Laboratorio.
 - edificio Bottega = Entra nella Bottega
   - Vai nella Zona di Sosta del Laboratorio.
-  - Tocca la mappa. Sotto trovi gli edifici, tocca Bottega.
+  - Tocca l'icona della Bottega, accanto alle zone.
 - topic A01 2 o ricetta A07 = Prendi il Topic Morsa di Radice con 2 Nozioni
   - Tocca la carta Interiorizzare, poi il codice A01.
   - Prendi «Il Topic» e «1 Nozione». Ripeti finché le Nozioni sono 2.
@@ -361,7 +363,7 @@ Appoggiato a terra assorbe il tremito del suolo. La mano che lo tiene rimane fer
 - risorsa R01 o oggetto Bastone da Sentinella = Porta 1 unità di Resina di Gemma
   - Se ti manca, raccoglila nella Culla.
 - edificio Bottega = Torna nella Bottega
-  - Dalla Zona di Sosta del Laboratorio apri la mappa e tocca Bottega.
+  - Dalla Zona di Sosta del Laboratorio tocca l'icona della Bottega.
 - oggetto Bastone da Sentinella = Crea il Bastone
   - Tocca la carta Mano Ferma, poi «Lavora Bastone da Sentinella».
   - Ripeti nei turni dopo, finché hai usato tutte e 3 le risorse.

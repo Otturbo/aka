@@ -50,9 +50,9 @@ function vai(db, p, va, z) {
   if (typeof va === 'string') { const n = va; va = x => x === n; }
   if (va(p.amb)) return p.edificio || (z && p.zona !== z) ? spostati(db, p, z || 's') : null;
   const v = strada(db, p.amb, va); if (!v) return attendi(p);
-  const amb = v[0], nome = db.amb(amb).Nome, ost = M.uscite(db, p.amb).find(u => u.a === amb).ost, serve = ost ? 'i' : 's';
+  const amb = v[0], nome = db.amb(amb).Nome, ost = M.uscite(db, p.amb).find(u => u.a === amb).ost, serve = ost ? 'i' : 'v'; // dalla Sosta non si parte; gli ostacoli si superano solo dall'Impervia
   if (ost && attrezzo(db, ost) && p.equip.Attrezzo?.nome !== attrezzo(db, ost)) return oggetto(db, p, attrezzo(db, ost));
-  if (p.edificio || p.zona !== serve) return spostati(db, p, serve);
+  if (p.edificio || (ost ? p.zona !== 'i' : !['v', 'i'].includes(p.zona))) return spostati(db, p, serve);
   const passa = () => s({ t: 'vai', amb }, apri(['mappa'], `Tocca la mappa. Devi andare in: ${nome}.`), apri(['ambiente', amb], `Tocca ${nome}.`), tocca({ t: 'vai', amb }, `Tocca ${nome}${ost ? `. Superi l'ostacolo ${ost.nome}` : ''}.`));
   if (!ost) return conCarta(db, p, 'Percorrere', passa);
   if (attrezzo(db, ost)) return passa();
@@ -62,7 +62,7 @@ function vai(db, p, va, z) {
 function entra(db, p, nome) {
   if (p.edificio === nome) return null;
   const amb = db.trova('Edifici', nome).Ambiente.match(/#\d\d/)[0];
-  return vai(db, p, amb, 's') || conCarta(db, p, 'Percorrere', () => s({ t: 'vai', edificio: nome }, apri(['mappa'], 'Tocca la mappa.'), tocca({ t: 'vai', edificio: nome }, `Sotto la mappa, tocca ${nome}.`)));
+  return vai(db, p, amb, 's') || conCarta(db, p, 'Percorrere', () => s({ t: 'vai', edificio: nome }, tocca({ t: 'vai', edificio: nome }, `Tocca ${nome}, accanto alle zone.`)));
 }
 
 /* ---------- ottenere le cose ---------- */
@@ -99,7 +99,7 @@ function prendiTopic(db, p, codice, n) {
   const banco = (db.Banchi || []).find(b => M.codiceDi(db, b.Nome) === codice), casa = banco && db.Edifici.find(e => banco.Dove.includes(e.Nome));
   if (casa) return entra(db, p, casa.Nome) || interiorizza(db, p, codice);
   const qui = (x, z) => M.codiceDi(db, M.bioma(db, { amb: x, zona: z }), 'Luogo') === codice;
-  return strada(db, p.amb, x => qui(x, 's')) ? vai(db, p, x => qui(x, 's'), 's') || interiorizza(db, p, codice) : vai(db, p, x => qui(x, 'i'), 'i') || attendi(p);
+  return strada(db, p.amb, x => qui(x, 's')) ? vai(db, p, x => qui(x, 's'), p.zona === 'i' ? 'v' : '') || interiorizza(db, p, codice) : vai(db, p, x => qui(x, 'i'), 'i') || attendi(p);
 }
 function scambio(db, p, x) {
   const n = +x.Nozioni, t = topic(p, x.Topic), i = db.Scambi.filter(k => k.Edificio === x.Edificio).indexOf(x), a = { t: 'scambia', i };
@@ -116,10 +116,6 @@ function impara(db, p, nome) {
 }
 function raccogli(db, p, cod) {
   const r = M.datiRisorsa(db, cod); if (!possiede(p, r.Nome)) return impara(db, p, r.Nome);
-  if (!p.risorse.some(x => x.codice === cod) && p.risorse.length >= M.postiRisorse(db, p)) {
-    const servono = JSON.stringify(db.avventura.passi.flatMap(x => x.compiti.map(c => c.se))), via = p.risorse.find(x => !servono.includes(x.codice)) || p.risorse[0], a = { t: 'lascia', codice: via.codice };
-    return s(a, apri(['risorsa', via.codice], `I posti per le risorse sono pieni. Tocca ${via.nome}.`), tocca(a, 'Lasciala, così fai posto.'));
-  }
   const a = { t: 'gioca', nome: r.Nome };
   return vai(db, p, x => r.Nota.includes(db.amb(x).Nome)) || conCarta(db, p, r.Nome, () => s(a, carta(r.Nome), tocca(a, 'Tocca «Raccogli».')));
 }
@@ -208,7 +204,8 @@ function mossa(db, p, c) {
   if (p.scelta) {
     const x = p.scelta; let a, testo;
     if (x.t === 'zona') { const z = libero(db, da({ amb: x.amb, zona: '', edificio: null }), c).zona || 's', k = x.zone.includes(z) ? z : x.zone.includes('s') ? 's' : 'v'; a = { t: 'scegli', zona: k }; testo = `Scegli la ${NOMI[k]}.`; }
-    else if (x.t === 'distanza') { const n = x.ent === 'tutte' ? 3 : libero(db, da({ entita: p.entita.map(e => e.id === x.ent ? { ...e, dist: 3 } : e) }), c).fino || 3; a = { t: 'scegli', n }; testo = `Scegli la distanza ${n}.`; }
+    else if (x.t === 'posto') { const servono = JSON.stringify(db.avventura.passi.flatMap(k => k.compiti.map(y => y.se))), via = p.risorse.find(r => !servono.includes(r.codice)); a = servono.includes(x.codice) && via ? { t: 'scegli', via: via.codice } : { t: 'scegli', cosa: 'basta' }; testo = a.via ? `Lascia ${via.nome}, che adesso non serve.` : 'Tieni quello che hai.'; }
+    else if (x.t === 'distanza') { let n = x.ent === 'tutte' ? 3 : libero(db, da({ entita: p.entita.map(e => e.id === x.ent ? { ...e, dist: 3 } : e) }), c).fino || 3; if (!(x.tra || [n]).includes(n)) n = 1; a = { t: 'scegli', n }; testo = `Scegli la distanza ${n}.`; }
     else {
       const i = istinto(db, x.codice), cosa = i ? (possiede(p, i) ? 'basta' : 'istinto') : !topic(p, x.codice) ? 'topic' : x.fatte.includes('nozione') || !M.nelGuizzo(p, x.codice) ? 'basta' : 'nozione';
       a = { t: 'scegli', cosa }; testo = { topic: 'Prendi il Topic.', istinto: `Prendi l'Istinto ${i}.`, nozione: 'Prendi 1 Nozione.', basta: 'Tocca «Basta così».' }[cosa];
@@ -220,7 +217,7 @@ function mossa(db, p, c) {
   if (M.esausto(p)) return dormi(db, p);
   if (p.incasso) for (const t of p.guizzo) if (t?.t === 'topic') { const i = M.rametto(db, p, t).findIndex(r => !r.presa && !r.manca.length), a = { t: 'conoscenza', topic: t.id, i }; if (i >= 0) return s(a, apri(['topic', t.id], `Hai un Incasso. Tocca il Topic ${t.nome}.`), tocca(a, 'Tocca «Prendi» accanto alla Conoscenza.')); }
   if (p.noz) { const v = p.guizzo.filter(t => t?.t === 'topic'), t = v.find(k => c.se.includes(k.codice)) || v[0], a = t && { t: 'nozione', i: p.guizzo.indexOf(t) }; if (t) return s(a, apri(['topic', t.id], `Hai ${p.noz} Nozioni da assegnare. Tocca il Topic ${t.nome}.`), tocca(a, 'Tocca «Mettine 1 qui».')); }
-  const h = libero(db, p, c), gratis = ['piano', 'guizzo', 'lascia'].includes(h.a.t);
+  const h = libero(db, p, c), gratis = ['piano', 'guizzo'].includes(h.a.t);
   if (gratis || h.a.t === 'riposa') return h;
   if (p.fase === 'inizio') return attendi(p);
   return p.azioni ? fine(p, 'Hai già agito. Tocca «Fine turno».') : h;
