@@ -1,0 +1,567 @@
+[
+{
+"Termine": "Prova",
+"Sinonimi": "Prove",
+"Definizione": "Si lancia il dado di AK, poi quello di KA. L'esito (AK, KA o AKA) dice cosa succede."
+},
+{
+"Termine": "AK",
+"Sinonimi": "",
+"Definizione": "Il polo fluido, mentale. Se il suo dado è più alto vale l'esito AK, con la sua conseguenza."
+},
+{
+"Termine": "KA",
+"Sinonimi": "",
+"Definizione": "Il polo rigido, fisico e istintivo. Se il suo dado è più alto vale l'esito KA, con la sua conseguenza."
+},
+{
+"Termine": "AKA",
+"Sinonimi": "",
+"Definizione": "I due dadi mostrano lo stesso valore: esito centrale, senza conseguenze."
+},
+{
+"Termine": "Bilancia",
+"Sinonimi": "",
+"Definizione": "L'arco D4–D12 con un cubo viola per AK e uno per KA: dice quale dado lanci per ogni polo."
+},
+{
+"Termine": "Colmare",
+"Sinonimi": "",
+"Definizione": "Dopo il lancio paghi Energeni Extra pari alla differenza fra i due dadi: la Prova vale come AKA."
+},
+{
+"Termine": "Conseguenza",
+"Sinonimi": "conseguenze",
+"Definizione": "Il simbolo sul sigillo accanto a un esito AK o KA: bilancia, Energeno, Pazienza, distanza, oggetto, Condizione o Fatica."
+},
+{
+"Termine": "Limitazione",
+"Sinonimi": "Limitazioni",
+"Definizione": "Fa fallire la Prova. Con le Condizioni succede se la loro somma supera il dado più alto, o il più basso se una è Letale. Paghi 1 Energeno e non succede altro."
+},
+{
+"Termine": "CD",
+"Sinonimi": "CD+, CD−",
+"Definizione": "CD+ rilancia e tiene il migliore, CD− il peggiore. Nelle Prove funziona in modo proprio."
+},
+{
+"Termine": "Energeni",
+"Sinonimi": "Energeno",
+"Definizione": "La capacità d'azione: cubi neutri sulla griglia. Pagano le conseguenze con il loro simbolo e i dadi a vuoto."
+},
+{
+"Termine": "Energeni Extra",
+"Sinonimi": "Energeno Extra, Extra",
+"Definizione": "La terza fila. Pagano la seconda azione, Colmare, i dadi in più e il secondo lancio."
+},
+{
+"Termine": "Fatica",
+"Sinonimi": "Fatiche",
+"Definizione": "Cubi rossi sulla griglia, dalla prima casella. Si toglie solo con il Riposo."
+},
+{
+"Termine": "Esausto",
+"Sinonimi": "",
+"Definizione": "La Fatica ha raggiunto la seconda fila, o le Condizioni Letali sono troppe: puoi fare solo Risposte."
+},
+{
+"Termine": "Recupero",
+"Sinonimi": "",
+"Definizione": "Nel tuo turno lanci il D12, recuperi altrettanti Energeni e prendi 1 Fatica."
+},
+{
+"Termine": "Risposta",
+"Sinonimi": "Risposte",
+"Definizione": "Un'Azione Bonus usata fuori dal tuo turno. Costa 1 Energeno."
+},
+{
+"Termine": "Azione Bonus",
+"Sinonimi": "Azioni Bonus",
+"Definizione": "Scambiare oggetti, consumare nutrienti, aiutare. Costano 1 Energeno."
+},
+{
+"Termine": "Abilità Base",
+"Sinonimi": "",
+"Definizione": "Presenza, Percorrere e Interiorizzare: le hanno tutti."
+},
+{
+"Termine": "Categoria",
+"Sinonimi": "Categorie, categorie",
+"Definizione": "Interiore, Movimento, Manualità, Contatto, Distanza: l'icona accanto al nome di Abilità, Mosse e celle delle Entità."
+},
+{
+"Termine": "Interiore",
+"Sinonimi": "",
+"Definizione": "Categoria: agire su di sé."
+},
+{
+"Termine": "Movimento",
+"Sinonimi": "",
+"Definizione": "Categoria: spostarsi, avvicinarsi o allontanarsi."
+},
+{
+"Termine": "Manualità",
+"Sinonimi": "",
+"Definizione": "Categoria: mettere le mani su qualcosa."
+},
+{
+"Termine": "Contatto",
+"Sinonimi": "",
+"Definizione": "Categoria: agire su qualcuno toccandolo. Solo a distanza 1."
+},
+{
+"Termine": "Conscio",
+"Sinonimi": "",
+"Definizione": "La mano di Abilità del personaggio, fino a 7 carte, Abilità Base comprese."
+},
+{
+"Termine": "Slot Abilità",
+"Sinonimi": "",
+"Definizione": "Tiene l'Abilità in uso, una sola, finché non la sostituisci."
+},
+{
+"Termine": "Clessidra",
+"Sinonimi": "",
+"Definizione": "Dice quando si usa un'Abilità: vuota nel tuo turno, piena anche nel turno altrui."
+},
+{
+"Termine": "Linguaggio",
+"Sinonimi": "Linguaggi",
+"Definizione": "Abilità per conversare: i suoi esiti sono gli esiti dello scambio."
+},
+{
+"Termine": "Guizzo",
+"Sinonimi": "",
+"Definizione": "I due slot carta del personaggio: un Topic per conversare, una Mossa per combattere."
+},
+{
+"Termine": "Repertorio",
+"Sinonimi": "",
+"Definizione": "Il mazzo dei Topic, fino a 12 carte."
+},
+{
+"Termine": "Arsenale",
+"Sinonimi": "",
+"Definizione": "Il mazzo delle Mosse, fino a 8 carte."
+},
+{
+"Termine": "Onirux",
+"Sinonimi": "",
+"Definizione": "Il mazzo a parte con tutte le carte che possiedi ma non usi."
+},
+{
+"Termine": "Topic",
+"Sinonimi": "",
+"Definizione": "Un argomento che il personaggio conosce. Ha una categoria, un codice e spazio per 3 Conoscenze."
+},
+{
+"Termine": "Codice",
+"Sinonimi": "",
+"Definizione": "Lettera e numero del soggetto di un Topic (L Luogo, E Entità, O Ostacolo, A Arte, C Comunità, K Arcano, R Risorsa)."
+},
+{
+"Termine": "Nozione",
+"Sinonimi": "Nozioni",
+"Definizione": "Token sulla carta Topic: si guadagnano con gli scambi e si spendono all'Incasso e negli edifici."
+},
+{
+"Termine": "Conoscenza",
+"Sinonimi": "Conoscenze",
+"Definizione": "Una voce del rametto di un Topic, scritta sulla sua carta."
+},
+{
+"Termine": "Rametto",
+"Sinonimi": "rametti",
+"Definizione": "L'albero delle Conoscenze di un Topic, con lo sblocco di ognuna."
+},
+{
+"Termine": "Presenza",
+"Sinonimi": "",
+"Definizione": "Abilità Base: ti avvicini a un'Entità o te ne allontani."
+},
+{
+"Termine": "Distanza",
+"Sinonimi": "",
+"Definizione": "Da 1 a 3, segnata col cubo viola: 1 Contatto, 2 Vicina, 3 Lontana. È anche una categoria di azioni."
+},
+{
+"Termine": "Ingaggiata",
+"Sinonimi": "ingaggiate",
+"Definizione": "Un'Entità a distanza 1 o 2."
+},
+{
+"Termine": "Affiancare",
+"Sinonimi": "affianca",
+"Definizione": "Ingaggiare un'Entità già ingaggiata da un altro personaggio."
+},
+{
+"Termine": "Percorrere",
+"Sinonimi": "",
+"Definizione": "Abilità Base: ti sposti tra le zone, verso un altro ambiente o in un Edificio."
+},
+{
+"Termine": "Interiorizzare",
+"Sinonimi": "",
+"Definizione": "Abilità Base: da un codice prendi il suo Topic, il suo Istinto o una Nozione."
+},
+{
+"Termine": "Istinto",
+"Sinonimi": "Istinti",
+"Definizione": "Abilità semplice presa da un codice: supera un ostacolo o rimuove una Condizione."
+},
+{
+"Termine": "Zona Variante",
+"Sinonimi": "",
+"Definizione": "A ogni turno si lancia l'E20 sul lato Variante della carta Bioma."
+},
+{
+"Termine": "Zona Impervia",
+"Sinonimi": "",
+"Definizione": "La parte più difficile dell'ambiente: da qui si superano gli ostacoli. A inizio turno si lancia l'E20 sul lato Impervio."
+},
+{
+"Termine": "Zona di Sosta",
+"Sinonimi": "",
+"Definizione": "Il punto di uscita dell'ambiente: Edifici, Campo Base e uscite senza ostacoli."
+},
+{
+"Termine": "E20",
+"Sinonimi": "",
+"Definizione": "Il D20 degli eventi: si legge sulla carta Bioma, sulla carta Territorio o sull'Edificio."
+},
+{
+"Termine": "Carta Bioma",
+"Sinonimi": "carte Bioma",
+"Definizione": "Carta a due lati, Variante e Impervio, con quattro slot E20 dal più duro al più mite."
+},
+{
+"Termine": "Tipo di ambiente",
+"Sinonimi": "Ospitale, Selvatico, Angusto, Malsano",
+"Definizione": "Ospitale, Selvatico, Angusto o Malsano: dice come si riposa in quel luogo."
+},
+{
+"Termine": "Ciclo",
+"Sinonimi": "",
+"Definizione": "Le fasi del giorno: avanzano solo con il Riposo."
+},
+{
+"Termine": "Riposo",
+"Sinonimi": "",
+"Definizione": "Al Campo Base: Siesta o Dormita. Alla fine si rilancia la bilancia."
+},
+{
+"Termine": "Siesta",
+"Sinonimi": "",
+"Definizione": "Riposo breve: +1 ciclo e 2 opzioni a scelta."
+},
+{
+"Termine": "Dormita",
+"Sinonimi": "",
+"Definizione": "Riposo lungo: +2 cicli, toglie la Fatica, recupera gli Energeni, ricarica gli oggetti."
+},
+{
+"Termine": "Campo Base",
+"Sinonimi": "",
+"Definizione": "Il retro della carta Ambiente: Banco da Lavoro, Riposo, Aspirazioni."
+},
+{
+"Termine": "Edificio",
+"Sinonimi": "Edifici, edifici",
+"Definizione": "Luogo di scambio e donazione: Amporio, Crocchio, Teca, Aringo, Bottega, Gilda."
+},
+{
+"Termine": "Reputazione",
+"Sinonimi": "",
+"Definizione": "Traccia da −5 a +5 con una comunità: apre scambi e oggetti e dà la Pazienza iniziale."
+},
+{
+"Termine": "Grandezza",
+"Sinonimi": "",
+"Definizione": "La taglia. Con 2 o più di differenza non si usa il Guizzo, salvo indicazioni."
+},
+{
+"Termine": "Traccia",
+"Sinonimi": "traccia da 1 a 12, traccia dell'Entità, sulla traccia",
+"Definizione": "Le caselle da 1 a 12 attorno a ogni spazio Entità: Pazienza, Dado e danni."
+},
+{
+"Termine": "Dado Entità",
+"Sinonimi": "",
+"Definizione": "Il dado di ogni Entità: dice cosa fa nel suo turno e quanto resiste prima di fuggire."
+},
+{
+"Termine": "Ultima azione",
+"Sinonimi": "",
+"Definizione": "Il cubo neutro sulla carta Entità: segna la riga eseguita, fino alla prossima."
+},
+{
+"Termine": "Comportamento",
+"Sinonimi": "",
+"Definizione": "Le righe Neutra e Ostile sulla carta Entità: il Dado dice quale si esegue."
+},
+{
+"Termine": "Ordine",
+"Sinonimi": "",
+"Definizione": "Quando agisce un'Entità: Normale, Fulminea o Reattiva."
+},
+{
+"Termine": "Ostile",
+"Sinonimi": "ostili",
+"Definizione": "Entità col cubo nero: segue la colonna Ostile."
+},
+{
+"Termine": "Entità Unica",
+"Sinonimi": "Entità Uniche",
+"Definizione": "Figura centrale con casella Unica barrata: una carta sola, ha una Routine e non ricompare se sconfitta."
+},
+{
+"Termine": "Pazienza",
+"Sinonimi": "",
+"Definizione": "Il cubo neutro sulla traccia: quanto l'Entità ha ancora voglia di conversare."
+},
+{
+"Termine": "Scambio",
+"Sinonimi": "",
+"Definizione": "Una Prova del Linguaggio: dà Nozioni e muove la Pazienza."
+},
+{
+"Termine": "Incasso",
+"Sinonimi": "",
+"Definizione": "Lo scambio dà AKA: prendi una Conoscenza sbloccata di un Topic nel Guizzo."
+},
+{
+"Termine": "Calmare",
+"Sinonimi": "calma, calmarla",
+"Definizione": "Conversare con un'Entità ostile per farla tornare neutra."
+},
+{
+"Termine": "Insegnamento",
+"Sinonimi": "",
+"Definizione": "Impari da un'Entità Insegnante o da un personaggio: Prova con AK o AKA."
+},
+{
+"Termine": "Colpi",
+"Sinonimi": "",
+"Definizione": "I D6 dell'attacco, al massimo 9."
+},
+{
+"Termine": "Mossa",
+"Sinonimi": "Mosse",
+"Definizione": "Carta dell'Arsenale: facce, effetto con il 6, incastro."
+},
+{
+"Termine": "Mossa completa",
+"Sinonimi": "",
+"Definizione": "Tutte le facce coperte: danni in più pari ai dadi lanciati."
+},
+{
+"Termine": "Incastro",
+"Sinonimi": "",
+"Definizione": "La Mossa che può seguire senza pagare l'Extra."
+},
+{
+"Termine": "Incalzare",
+"Sinonimi": "",
+"Definizione": "Ogni 5 sposta di 1 il cubo nero."
+},
+{
+"Termine": "Innesco",
+"Sinonimi": "",
+"Definizione": "Ogni 6 attiva l'effetto della Mossa, se hai coperto una faccia."
+},
+{
+"Termine": "Mossa difensiva",
+"Sinonimi": "Mosse difensive",
+"Definizione": "Lasci dei dadi sulle sue facce: ognuno previene 1 danno del tipo indicato."
+},
+{
+"Termine": "Stile",
+"Sinonimi": "Stili",
+"Definizione": "Abilità che apre le sue Mosse e, con la sua Prova, cambia i Colpi."
+},
+{
+"Termine": "Fuga",
+"Sinonimi": "fugge",
+"Definizione": "Nero e rosso nella stessa casella: l'Entità si allontana di 1 a turno."
+},
+{
+"Termine": "Esausta",
+"Sinonimi": "",
+"Definizione": "Un'Entità in fuga contro cui hai completato una Mossa: non agisce e se ne possono raccogliere le risorse."
+},
+{
+"Termine": "Armatura",
+"Sinonimi": "",
+"Definizione": "Facce da 1 a 4 che non fanno danno a quell'Entità."
+},
+{
+"Termine": "Condizione",
+"Sinonimi": "Condizioni",
+"Definizione": "Effetto Lieve o Letale con un valore da 1 a 6, segnato dal lato in alto del token. Limita le Prove. I posti sono due."
+},
+{
+"Termine": "Letale",
+"Sinonimi": "Letali",
+"Definizione": "Condizione dal bordo nero: con almeno una la somma si confronta con il dado più basso."
+},
+{
+"Termine": "Stabilizzare",
+"Sinonimi": "Stabilizza, stabilizza, stabilizzata",
+"Definizione": "Girare una Condizione Letale sulla faccia chiara, tenendo il numero."
+},
+{
+"Termine": "Intrappolato",
+"Sinonimi": "",
+"Definizione": "Condizione Lieve: non puoi usare Movimento. Letale: Stritolato."
+},
+{
+"Termine": "Appiccicoso",
+"Sinonimi": "",
+"Definizione": "Condizione Lieve: non puoi usare Manualità. Letale: Invischiato."
+},
+{
+"Termine": "Sbilanciato",
+"Sinonimi": "",
+"Definizione": "Condizione Lieve: CD− al Movimento e ai Colpi. Letale: Travolto."
+},
+{
+"Termine": "Mente Annebbiata",
+"Sinonimi": "",
+"Definizione": "Condizione Lieve: CD− a Interiore. Letale: Delirante."
+},
+{
+"Termine": "Contuso",
+"Sinonimi": "",
+"Definizione": "Condizione Lieve: quando subisci danni, 1 in più. Letale: Fratturato."
+},
+{
+"Termine": "Disagio del Bordo",
+"Sinonimi": "",
+"Definizione": "Condizione Letale: blocca caselle Energeno pari al numero. Stabilizzata: Assuefatto."
+},
+{
+"Termine": "Lacerato",
+"Sinonimi": "",
+"Definizione": "Condizione Letale: a inizio turno perdi Energeni pari al numero. Stabilizzata: Fasciato."
+},
+{
+"Termine": "Secromone",
+"Sinonimi": "",
+"Definizione": "Condizione Lieve: nessun altro effetto. Letale: Sopraffatto."
+},
+{
+"Termine": "Avvilito",
+"Sinonimi": "",
+"Definizione": "Condizione Lieve: CD− alla Distanza. Letale: Disperato."
+},
+{
+"Termine": "Afflosciato",
+"Sinonimi": "",
+"Definizione": "Condizione Lieve: CD− ai Colpi di Contatto. Letale: Svuotato."
+},
+{
+"Termine": "Digestione",
+"Sinonimi": "",
+"Definizione": "Condizione dei nutrienti: finché ce l'hai non ne consumi altri."
+},
+{
+"Termine": "Raccogliere",
+"Sinonimi": "Raccolta, carta di raccolta, carte di raccolta",
+"Definizione": "Prova con la carta della risorsa nello Slot Abilità, nel posto giusto."
+},
+{
+"Termine": "Token Risorsa",
+"Sinonimi": "",
+"Definizione": "Esagono bianco da compilare: il lato verso la freccia dice quante unità hai."
+},
+{
+"Termine": "Famiglia",
+"Sinonimi": "Famiglie",
+"Definizione": "Che cos'è una risorsa: Struttura, Filo, Legante, Fluido, Polpa o Polvere."
+},
+{
+"Termine": "Rarità",
+"Sinonimi": "",
+"Definizione": "Comune, Rara o Pregiata: il valore della risorsa e la Materia dell'oggetto."
+},
+{
+"Termine": "Crafting",
+"Sinonimi": "",
+"Definizione": "Creare, Trattare o Ricaricare a un Banco da Lavoro."
+},
+{
+"Termine": "Banco da Lavoro",
+"Sinonimi": "Banchi da Lavoro",
+"Definizione": "Focolare, Fucina, Telaio, Alambicco: decide quali ricette si eseguono."
+},
+{
+"Termine": "Abilità di Banco",
+"Sinonimi": "",
+"Definizione": "Palato Fine, Distillare, Mano Ferma, Intrecciare: la Prova con cui lavori le risorse."
+},
+{
+"Termine": "Ricetta",
+"Sinonimi": "Ricette",
+"Definizione": "Oggetto, tipo di Banco e da 2 a 4 ingredienti con il polo. Si scrive sul retro del Topic Arte."
+},
+{
+"Termine": "Polo",
+"Sinonimi": "poli",
+"Definizione": "AK se la risorsa cede, KA se resiste. Trattandola si inverte."
+},
+{
+"Termine": "Ingombro",
+"Sinonimi": "",
+"Definizione": "Piccola 6, Media 4, Grande 3: quante unità stanno su un token."
+},
+{
+"Termine": "Trattare",
+"Sinonimi": "trattamento, trattamenti",
+"Definizione": "A un Banco giri una risorsa sull'altro polo, con la Conoscenza giusta."
+},
+{
+"Termine": "Inventario",
+"Sinonimi": "",
+"Definizione": "I posti dei token Risorsa: 2, con 3 unità al massimo, più quelli aperti da un Contenitore."
+},
+{
+"Termine": "Contenitore",
+"Sinonimi": "Contenitori",
+"Definizione": "Oggetto che ti fa portare più token o più unità."
+},
+{
+"Termine": "Ricarica",
+"Sinonimi": "Rigenerante, Riparabile, Esauribile",
+"Definizione": "Come tornano le cariche: con il Riposo, con le risorse o ricreando l'oggetto."
+},
+{
+"Termine": "Tier",
+"Sinonimi": "",
+"Definizione": "Materia, Preparazione e Mano: da 1 a 5, quante cariche ha un oggetto."
+},
+{
+"Termine": "Cianfrusaglia",
+"Sinonimi": "",
+"Definizione": "Oggetto nato con Tier 0: ha le sue Essenze, ma nessun effetto, tratto o carica."
+},
+{
+"Termine": "Essenza",
+"Sinonimi": "Essenze",
+"Definizione": "Il carattere di una risorsa. Passa agli oggetti, e il mondo reagisce."
+},
+{
+"Termine": "Aspirazione",
+"Sinonimi": "Aspirazioni",
+"Definizione": "Obiettivo con un premio: una primaria e fino a tre secondarie."
+},
+{
+"Termine": "Zona di Sosta",
+"Sinonimi": "Zona Neutra",
+"Definizione": "Il punto di uscita dell'ambiente: Edifici, Campo Base e uscite senza ostacoli."
+},
+{
+"Termine": "Zona Impervia",
+"Sinonimi": "Zona Ostacolo, lato Difficile",
+"Definizione": "La parte più difficile dell'ambiente: da qui si superano gli ostacoli. A inizio turno si lancia l'E20 sul lato Impervio."
+}
+]

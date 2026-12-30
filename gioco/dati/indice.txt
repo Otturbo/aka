@@ -1,0 +1,3 @@
+Nespula_Carte_dati.md
+Nespula_Carte_luoghi.md
+Nespula_Carte_sapere.md
