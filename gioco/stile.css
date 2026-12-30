@@ -212,7 +212,7 @@ textarea{width:100%;border:2px solid var(--viola);border-radius:12px;padding:10p
 .mini:not(.vuoto):after{content:"";position:absolute;inset:0;border-radius:7px;background:linear-gradient(125deg,#fff7 0,transparent 28%,transparent 70%,#0002);box-shadow:inset 0 0 0 1px #fff6;pointer-events:none}
 .mensola{background:linear-gradient(#8d5d3d,#6a4329 45%,#4b2d1b);box-shadow:inset 0 1px 0 #ffd9a055,inset 0 10px 16px #0005}.vuoto{border-color:#b98d5e88;background:radial-gradient(#1c100a,#2b1a10)}
 .energia{background:linear-gradient(160deg,#2b3350,#141829);border-color:var(--ottone);box-shadow:0 3px 8px #0008,inset 0 1px 0 #fff3}.cr{border-radius:4px;box-shadow:inset 0 1px 2px #0009}.cr.e{box-shadow:0 0 6px #ffcf6a99,inset 0 1px 0 #fff}.cr.f{box-shadow:0 0 5px #ff5a3c80,inset 0 1px 0 #ffd0c4}
-.compiti{background:linear-gradient(#fffaf0,#ecdfc2)}.bt{background-image:linear-gradient(#ffffff2e,transparent 55%)}.bt.oro{background:linear-gradient(#ffdf8f,#f0a63a 60%,#d98a1c);box-shadow:0 3px 0 #0005,inset 0 1px 0 #fff9}
+.compiti{background:linear-gradient(#fffaf0,#ecdfc2)}.bt.oro{background:linear-gradient(#ffdf8f,#f0a63a 60%,#d98a1c);box-shadow:0 3px 0 #0005,inset 0 1px 0 #fff9}
 .fg:not(.lancio):not(.nuova){background:radial-gradient(130% 60% at 50% 0,#fffaf0,#f3ead5)}
 /* bilancia */
 .eroe{grid-template-columns:122px minmax(0,1fr) 92px}.arco{max-width:220px}.arco .pista{fill:none;stroke:#e0a94a;stroke-width:21;stroke-linecap:round}.arco .pista.dentro{stroke:#120d14;stroke-width:17.500}.arco .luce{fill:none;stroke-width:13;stroke-linecap:round;filter:drop-shadow(0 0 4px #fff6);opacity:.95}
@@ -247,3 +247,5 @@ textarea{width:100%;border:2px solid var(--viola);border-radius:12px;padding:10p
 .notte{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#0b1030ee,#2c2a5ce0);animation:sfuma .4s}@keyframes sfuma{from{opacity:0}}.luna{position:absolute;top:22%;width:96px;height:96px;border-radius:50%;box-shadow:inset -26px -6px 0 0 #ffeeb8,0 0 50px #ffeeb866;transform:scaleX(-1) rotate(-20deg);animation:luna 1.4s ease-out}@keyframes luna{from{translate:0 160px;opacity:0}}.stella{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 7px #fff;animation:sfuma .7s var(--d) infinite alternate}
 @media (max-width:899px) and (max-height:740px){.riposa{height:38px;bottom:5px}.entita{inset:20px 0 4px}}
 .conto{width:100%;border-collapse:collapse;text-align:left;font-size:14.5px;margin:8px 0}.conto td{padding:6px 4px;border-bottom:1px solid #fff2}.conto td:last-child{text-align:right;font:800 17px var(--testo);white-space:nowrap}.conto .tot td{border:0;font:700 18px var(--titolo);color:#ff9c8c}.conto .tot td:last-child{font-size:30px}.fermo .dado{--d:#8d8797}
+/* la conversazione è alta: dadi più piccoli, così i pulsanti restano nello schermo */
+.dialogo~.dadi{margin:8px 0 0}.dialogo~.dadi .dado{width:62px;height:62px}.dialogo .risponde .busto{width:60px;height:66px}
