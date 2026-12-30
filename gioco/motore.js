@@ -869,13 +869,14 @@ function accogli(S, db, p, nome) {
   entra(S, db, p, nome);
 }
 const avanza = (db, p) => { if (p.passo < db.avventura.passi.length - 1) { p.passo++; p.aperto = false; } };
+const QUI = /^(amb|zona|edificio|entita) /; // «essere lì» vale solo mentre ci sei: se te ne vai il compito si riapre
 // Dopo ogni azione: consegna carte e Letture del passo, spunta i compiti, riscuote le Aspirazioni, passa al passo dopo.
 function segui(S, db, p) {
   for (let giri = 0; giri < 12; giri++) {
     const n = p.passo, P = db.avventura.passi[n], una = (k, se) => !p.dati.includes(n + k) && vero(db, p, se) && p.dati.push(n + k); p.aperto = true;
     P.letture.forEach((l, i) => { if (una('l' + i, l.se)) nuova(p, { t: 'lettura', n, i }); });
     P.prendi.forEach((v, i) => { if (una('p' + i, v.se)) v.tipo === 'Entità' ? accogli(S, db, p, v.nome) : prendi(S, db, p, v); });
-    const spunta = (k, c) => { c.forEach((x, i) => { if (!p.spunte.includes(k + i) && vero(db, p, x.se)) p.spunte.push(k + i); }); return c.length > 0 && c.every((x, i) => p.spunte.includes(k + i)); };
+    const spunta = (k, c) => { c.forEach((x, i) => { const si = vero(db, p, x.se), gia = p.spunte.includes(k + i); if (si && !gia) p.spunte.push(k + i); else if (!si && gia && QUI.test(x.se)) p.spunte = p.spunte.filter(y => y !== k + i); }); return c.length > 0 && c.every((x, i) => p.spunte.includes(k + i)); };
     for (const a of [...p.aspir]) if (spunta(a, db.avventura.aspirazioni[a] || [])) AZIONI.riscuoti(S, db, p, { nome: a });
     if (!spunta(n + 'c', P.compiti) || n === db.avventura.passi.length - 1) return;
     avanza(db, p);
