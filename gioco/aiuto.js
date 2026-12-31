@@ -12,8 +12,9 @@ const s = (a, ...passi) => ({ a, passi });
 const apri = (f, testo) => ({ f, testo }), tocca = (a, testo) => ({ a, testo });
 const carta = n => apri(['carta', n], `Tocca la carta ${n}.`);
 
+const quasiPieno = p => p.energeni >= Math.min(7, M.spazioEn(p)); // il tavolo non propone il recupero
 const fine = (p, testo = 'Tocca «Fine turno».') => {
-  const recupero = p.fatica < 4 && (p.energeni < 4 || M.secondaFila(p) < 1), a = recupero ? { t: 'fine', recupero } : { t: 'fine' };
+  const lotta = p.entita.some(e => (e.ostile || e.sfida) && !e.esausta), recupero = !quasiPieno(p) && (lotta ? (p.fatica < 3 && M.secondaFila(p) < 5) || M.secondaFila(p) + p.extra < 1 : (p.fatica < 4 && (p.energeni < 4 || M.secondaFila(p) < 1)) || p.energeni + p.extra < 1), a = recupero ? { t: 'fine', recupero } : { t: 'fine' };
   return s(a, { g: 'turno', testo }, tocca(a, recupero ? 'Tocca SÌ. Lanci un D12 e recuperi Energeni, in cambio di 1 Fatica.' : 'Tocca NO. Hai abbastanza Energeni.'));
 };
 const attendi = (p, testo) => p.fase === 'inizio' ? s({ t: 'inizia' }, tocca({ t: 'inizia' }, 'Tocca «Comincia».')) : fine(p, testo);
@@ -94,9 +95,10 @@ function lezione(db, p, nome, v) {
   if (p.insegna?.id === e.id) { const a = { t: 'impara', i: db.avventura.insegna[nome].findIndex(v) }; return s(a, apri(['ent', e.id], `${nome} vuole insegnarti qualcosa. Toccala.`), tocca(a, 'Tocca quello che vuoi imparare.')); }
   return avvicina(db, p, e, 2) || attendi(p, `Tocca «Fine turno». Poi ${nome} agisce e può insegnarti qualcosa.`);
 }
-function parla(db, p, codice) {
+function parla(db, p, codice, serve = manchevole(db, p, codice)) {
   const capisce = e => { const l = db.trova('Entità', e.nome).Linguaggio; return !e.ostile && possiede(p, l) && l; }, e = p.entita.filter(capisce).sort((a, b) => a.dist - b.dist)[0];
   if (!topic(p, codice)) return prendiTopic(db, p, codice, 0);
+  if (serve?.['Altro Topic']) { const altro = db.Rametti.find(k => k.Topic === serve['Altro Topic']).Codice, n = +serve['Nozioni altro'] || 0, t = topic(p, altro); if (!t || t.noz < n) return prendiTopic(db, p, altro, n); const no = [t, topic(p, codice)].map(x => nelGuizzo(p, x)).find(Boolean); if (no) { if (no.a.t === 'guizzo') no.a.i = [0, 1].find(i => ![altro, codice].includes(p.guizzo[i]?.codice)); return no; } }
   if (!e) { const n = insegna(db, v => v.codice === codice) || db.avventura.passi[p.passo].prendi.find(v => v.tipo === 'Entità' && possiede(p, db.trova('Entità', v.nome).Linguaggio))?.nome; return n ? cerca(db, p, n) : p.edificio ? vai(db, p, p.amb, 'v') : vai(db, p, x => /Mestiere/.test(db.amb(x)['Zona Variante']), 'v') || attendi(p, 'Tocca «Fine turno». Aspetta qualcuno con cui parlare.'); }
   return avvicina(db, p, e, 2) || nelGuizzo(p, topic(p, codice)) || conCarta(db, p, capisce(e), () => s({ t: 'conversa', ent: e.id }, tocca({ t: 'conversa', ent: e.id }, `Tocca il fumetto sotto ${e.nome}.`)));
 }
@@ -125,6 +127,9 @@ function scambio(db, p, x) {
   return entra(db, p, x.Edificio) || nelGuizzo(p, t) || (/^Scambio/.test(p.fasciaE) && p.fase === 'azione' ? s(a, apri(['edificio'], `Tocca ${x.Edificio}. L'E20 è caduto su Scambio.`), tocca(a, `Tocca «Scambia» accanto a ${x.Premio.replace(/^Raccolta · | \(.*| A\d\d$/g, '')}.`)) : attendi(p, 'Tocca «Fine turno». Gli scambi si aprono quando l\'E20 cade su Scambio.'));
 }
 // Fra le Conoscenze che danno la stessa cosa, prima quella di un Topic che si ha già, poi la meno costosa.
+// La Conoscenza cercata adesso su un Topic: la prima che manca lungo la catena.
+const manchevole = (db, p, codice) => { const ha = [...p.guizzo, ...p.repertorio].flatMap(t => t?.con || []); return punta?.find(k => k.Codice === codice && !ha.includes(k.Conoscenza)); };
+let punta = null;
 const rami = (db, p, va) => db.Rametti.filter(va).sort((a, b) => !!topic(p, b.Codice) - !!topic(p, a.Codice) || !!a.Dopo - !!b.Dopo || a.Nozioni - b.Nozioni)[0];
 // La Conoscenza a cui porta un compito, con quelle che vengono prima. Serve per non riempire la carta con altro.
 function mira(db, p, se) {
@@ -151,6 +156,7 @@ function impara(db, p, nome) {
 }
 function raccogli(db, p, cod) {
   const r = M.datiRisorsa(db, cod); if (!possiede(p, r.Nome)) return impara(db, p, r.Nome);
+  if (p.risorse.some(x => x.codice === cod && x.tratt)) { const a = { t: 'lascia', codice: cod }; return s(a, apri(['risorsa', cod], 'Tocca la risorsa già trattata.'), tocca(a, 'Lasciala, così puoi raccoglierne altra.')); }
   const a = { t: 'gioca', nome: r.Nome }, solo = r.Nota.match(/solo con (Linfa [a-z ]+)/)?.[1], da = r.Nota.match(/^Da un (\S+?) a distanza 1/)?.[1];
   if (solo && p.ciclo !== solo) return passaTempo(db, p, solo);
   if (da) { const e = p.entita.find(x => x.nome === da); return e ? avvicina(db, p, e, 1) || conCarta(db, p, r.Nome, () => s(a, carta(r.Nome), tocca(a, 'Tocca «Raccogli».'))) : cerca(db, p, da); }
@@ -189,26 +195,31 @@ function pronta(db, p, va) {
   const { st } = usa(p.guizzo[i].nome); if (st && p.slot !== st) return { no: conCarta(db, p, st, () => s({ t: 'gioca', nome: st }, carta(st), tocca({ t: 'gioca', nome: st }, `Tocca «Usa». Lo Stile non spende la tua azione.`))) };
   return { i };
 }
+// Prima si scelgono gli Extra, poi si tocca la Mossa.
+const conExtra = (a, i, testo) => [...(a.extra ? [{ extra: a.extra, testo: `Aggiungi ${a.extra} Extra.` }] : []), { mossa: i, conExtra: a.extra, testo }];
 function batti(db, p, nome) {
   const e = p.entita.find(x => x.nome === nome && !x.esausta); if (!e) return cerca(db, p, nome);
   if (p.azioni) return attendi(p);
   if (e.riga && /si difende/i.test(M.cella(db, e).azione) && e.ostile) return attendi(p, `Tocca «Fine turno». ${nome} si difende e ferma ogni danno finché non agisce di nuovo.`);
-  if (M.secondaFila(p) + p.extra < 3) return attendi(p, 'Tocca «Fine turno». Per attaccare bene servono più Energeni nella seconda fila.');
+  const tutti = M.secondaFila(p) + p.extra, serve = e.fugge ? 5 : 4;
+  if (!e.ostile && p.fatica > 1 && tutti < 6) return dormi(db, p); // prima di uno scontro conviene riposare
+  if (tutti < 1 || (tutti < serve && p.fatica < 4 && !quasiPieno(p))) return attendi(p, 'Tocca «Fine turno». Per attaccare bene servono più Energeni nella seconda fila.');
   const no = avvicina(db, p, e, 1); if (no) return no;
   const v = pronta(db, p, m => m.Difensiva !== 'SI'); if (v.no) return v.no;
-  return s({ t: 'attacca', ent: e.id, i: v.i, extra: Math.max(0, Math.min(p.extra, 9 - M.secondaFila(p) - p.bonus)), cinque: -1, calda: M.scaldato(p) }, apri(['attacco', e.id], `Tocca le spade sotto ${nome}. Aggiungi gli Extra, se ne hai.`), { g: 'colpisci', testo: `Tocca «Usa ${p.guizzo[v.i].nome}».` });
+  const a = { t: 'attacca', ent: e.id, i: v.i, extra: Math.max(0, Math.min(p.extra, 9 - M.secondaFila(p) - p.bonus)), cinque: -1, calda: M.scaldato(p) };
+  return s(a, apri(['attacco', e.id], `Tocca le spade sotto ${nome}.`), ...conExtra(a, v.i, `Tocca «Usa ${p.guizzo[v.i].nome}».`));
 }
 function difenditi(db, p) {
-  if (p.azioni || M.secondaFila(p) + p.extra < 2) return attendi(p);
+  if (p.azioni || M.secondaFila(p) + p.extra < 1) return attendi(p);
   const v = pronta(db, p, m => m.Difensiva === 'SI'); if (v.no) return v.no; const a = { t: 'attacca', i: v.i, extra: p.extra };
-  return s(a, apri(['mossa', v.i], `Tocca ${p.guizzo[v.i].nome}, nel Guizzo.`), { g: 'colpisci', testo: 'Tocca «Difenditi». I dadi restano sulla carta fino al tuo prossimo turno.' });
+  return s(a, apri(['mossa', v.i], `Tocca ${p.guizzo[v.i].nome}, nel Guizzo.`), ...conExtra(a, v.i, 'Tocca «Difenditi». I dadi restano sulla carta fino al tuo prossimo turno.'));
 }
 function scaccia(db, p, nome) {
   const e = p.entita.find(x => x.nome === nome && !x.fugge); if (!e) return cerca(db, p, nome);
   const no = avvicina(db, p, e, 1); if (no) return no;
   const i = p.guizzo.findIndex(c => c?.t === 'mossa'); if (i < 0) return p.arsenale[0] ? nelGuizzo(p, p.arsenale[0]) : attendi(p);
   if (M.secondaFila(p) + p.bonus < 1) return attendi(p, 'Tocca «Fine turno». Per attaccare servono Energeni nella seconda fila.');
-  return s({ t: 'attacca', ent: e.id, i, extra: 0, cinque: -1 }, apri(['attacco', e.id], `Tocca le spade sotto ${nome}.`), { g: 'colpisci', testo: `Tocca «Usa ${p.guizzo[i].nome}».` });
+  return s({ t: 'attacca', ent: e.id, i, extra: 0, cinque: -1 }, apri(['attacco', e.id], `Tocca le spade sotto ${nome}.`), { mossa: i, testo: `Tocca «Usa ${p.guizzo[i].nome}».` });
 }
 function dormi(db, p, testo, lungo = true) {
   const nome = db.Ambienti.find(a => testo?.includes(a.Nome)), no = !M.esausto(p) && vai(db, p, x => nome ? x === nome.Numero : db.amb(x).Tipo === 'Ospitale', 's'); if (no) return no;
@@ -224,6 +235,7 @@ function verso(db, p, se, testo) {
   if (se.includes(' o ')) return verso(db, p, se.split(' o ')[0], testo);
   if (se.includes(' e ')) {
     const v = se.split(' e '), amb = v.find(x => x.startsWith('amb '))?.slice(4), z = v.find(x => x.startsWith('zona '))?.slice(5), no = (amb || z) && vai(db, p, amb || p.amb, z), resto = v.find(x => !M.vero(db, p, x));
+    if (!no && resto?.startsWith('non amb')) return cerca(db, p, v.find(x => x.startsWith('entita ')).slice(7).replace(/ \d$/, '')); // è qui, ma il compito lo vuole altrove
     return no || (resto ? verso(db, p, resto, testo) : null);
   }
   const [k, ...x] = se.split(' '), resto = x.join(' '), n = /^\d$/.test(x.at(-1)) ? +x.at(-1) : 0, nome = n ? x.slice(0, -1).join(' ') : resto;
@@ -259,7 +271,7 @@ function verso(db, p, se, testo) {
 // Una Condizione che blocca o che fa fallire le Prove passa davanti al compito.
 function cura(db, p) {
   const eff = c => db.trova('Condizioni', c.nome).Effetto, tot = p.condizioni.reduce((a, c) => a + c.v, 0);
-  const riposo = p.zona === 's' && !p.edificio && !vicine(p).length && db.amb(p.amb).Tipo !== 'Angusto';
+  const riposo = p.zona === 's' && !p.edificio && !vicine(p).length && !['Angusto', 'Malsano'].includes(db.amb(p.amb).Tipo);
   if (riposo && p.fatica > 3 && p.energeni < 4) return dormi(db, { ...p, sfinito: true });
   const c = p.condizioni.find(x => /Non puoi/.test(eff(x))) || (tot > 3 && [...p.condizioni].sort((a, b) => b.v - a.v)[0]); if (!c) return null;
   const cod = db.trova('Condizioni', c.nome).Istinto, i = istinto(db, cod), chiusa = p.condizioni.some(x => /Non puoi usare Interiore/.test(eff(x)));
@@ -280,6 +292,7 @@ export function prossimo(db, p, segue) {
   const h = mossa(db, p, c); return h && { ...h, compito: c.testo };
 }
 function mossa(db, p, c) {
+  punta = mira(db, p, c.se);
   const da = x => ({ ...p, prova: null, scelta: null, azioni: 0, fase: 'azione', ...x }); // la stessa situazione a turno libero, per sapere che cosa servirà dopo
   if (p.prova) {
     const v = p.prova, es = v.esito, d = Math.abs(v.ak - v.ka), t = v.per.t, r = db.trova('Abilità', v.carta), a = { t: 'accetta' };
@@ -292,7 +305,8 @@ function mossa(db, p, c) {
     const x = p.scelta; let a, testo;
     if (x.t === 'zona') { const z = libero(db, da({ amb: x.amb, zona: '', edificio: null }), c).zona || 's', k = x.zone.includes(z) ? z : x.zone.includes('s') ? 's' : 'v'; a = { t: 'scegli', zona: k }; testo = `Scegli la ${NOMI[k]}.`; }
     else if (x.t === 'stile') { const n = x.opz.findIndex(o => /1 dado|cubo nero/.test(o)); a = { t: 'scegli', n: Math.max(0, n) }; testo = 'Scegli uno dei due effetti.'; }
-    else if (x.t === 'posto') { const servono = JSON.stringify(db.avventura.passi.flatMap(k => k.compiti.map(y => y.se))), via = p.risorse.find(r => !servono.includes(r.codice)); a = servono.includes(x.codice) && via ? { t: 'scegli', via: via.codice } : { t: 'scegli', cosa: 'basta' }; testo = a.via ? `Lascia ${via.nome}, che adesso non serve.` : 'Tieni quello che hai.'; }
+    else if (x.t === 'congeda') { a = { t: 'scegli', cosa: 'tutte' }; testo = 'Tocca «Tutte».'; }
+    else if (x.t === 'posto') { const A = db.avventura, servono = JSON.stringify([...A.passi.flatMap(k => k.compiti), ...(A.tutti ? p.aspir.flatMap(n => A.aspirazioni[n] || []) : [])].map(y => y.se)), utile = (cod, fam) => servono.includes(cod) || servono.includes(` ${fam}`) || (fam === 'Legante' && servono.includes('"rep ')), via = p.risorse.find(r => !utile(r.codice, r.fam)); a = utile(x.codice, M.datiRisorsa(db, x.codice).Famiglia) && via ? { t: 'scegli', via: via.codice } : { t: 'scegli', cosa: 'basta' }; testo = a.via ? `Lascia ${via.nome}, che adesso non serve.` : 'Tieni quello che hai.'; }
     else if (x.t === 'distanza') { let n = x.ent === 'tutte' ? 3 : libero(db, da({ entita: p.entita.map(e => e.id === x.ent ? { ...e, dist: 3 } : e) }), c).fino || 3; if (!(x.tra || [n]).includes(n)) n = 1; a = { t: 'scegli', n }; testo = `Scegli la distanza ${n}.`; }
     else if (x.posa) { const v = p.guizzo.map((k, i) => [k, i]), i = (v.find(([k]) => k.t === 'topic' && !c.se.includes(k.codice)) || v.find(([k]) => k.t === 'mossa') || v[0])[1]; a = { t: 'scegli', cosa: 'guizzo', i }; testo = `Mettilo al posto di ${p.guizzo[i].nome}.`; }
     else {
@@ -304,7 +318,6 @@ function mossa(db, p, c) {
   if (p.fase === 'riposa' && p.riposo) return s({ t: 'sveglia' }, apri(['attesa'], 'Hai riposato. Se non vuoi aspettare gli altri tocca «Svegliati».'), tocca({ t: 'sveglia' }, 'Tocca «Svegliati».'));
   if (!['inizio', 'azione'].includes(p.fase)) return null; // tocca agli altri
   if (M.esausto(p)) return dormi(db, p);
-  const punta = mira(db, p, c.se);
   if (p.incasso) for (const t of p.guizzo) if (t?.t === 'topic') { const i = M.rametto(db, p, t).findIndex(r => !r.presa && !r.manca.length && (!punta || punta.some(k => k.Conoscenza === r.testo))), a = { t: 'conoscenza', topic: t.id, i }; if (i >= 0) return s(a, apri(['topic', t.id], `Hai un Incasso. Tocca il Topic ${t.nome}.`), tocca(a, 'Tocca «Prendi» accanto alla Conoscenza.')); }
   if (p.noz) { const v = p.guizzo.filter(t => t?.t === 'topic'), t = v.find(k => c.se.includes(k.codice)) || v.find(k => punta?.[0].Codice === k.codice) || v[0], a = t && { t: 'nozione', i: p.guizzo.indexOf(t) }; if (t) return s(a, apri(['topic', t.id], `Hai ${p.noz} Nozioni da assegnare. Tocca il Topic ${t.nome}.`), tocca(a, 'Tocca «Mettine 1 qui».')); }
   const h = libero(db, p, c), gratis = ['piano', 'guizzo'].includes(h.a.t);

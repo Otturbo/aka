@@ -1,1 +1,5 @@
-risveglio.md
+risveglio.md | Il Risveglio | tutorial base
+torneo.md | Il Torneo dell'Aringo | combattere e difendersi
+cucina.md | La gara di cucina | raccogliere e trattare
+bastone.md | Il Bastone migliore | creare un oggetto di Tier alto
+conversazioni.md | Le Conversazioni profonde | Topic e Quercis

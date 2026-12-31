@@ -10,7 +10,7 @@ import { apriMusica, partita, comandoMusica, volume } from './musica.js';
 const leggi = async f => { const r = await fetch(f); if (!r.ok) throw Error('Non trovo ' + f); return r.text(); };
 const righe = t => t.split('\n').map(x => x.trim()).filter(Boolean);
 const ui = T.ui;
-let schede, avventure;
+let schede;
 
 /* ---------- rete: chi ospita tiene lo stato, gli altri mandano azioni ---------- */
 
@@ -71,7 +71,7 @@ function entra(codice, nome) {
     c.on('close', riprova);
     c.on('data', async m => {
       ultimo = Date.now();
-      if (m.t === 'stato') { if (!T.db || T.db.avventura.file !== m.S.avventura) await apri(m.S.avventura); if (T.rete.stato !== 'aperta') avvisa(''); T.rete.stato = 'aperta'; if (!T.S) pronto(); T.S = m.S; T.io = m.io; disegna(); }
+      if (m.t === 'stato') { if (!T.db || T.db.avventura.file !== m.S.avventura) { await apri(m.S.avventura); if (T.S) capitolo(); } if (T.rete.stato !== 'aperta') avvisa(''); T.rete.stato = 'aperta'; if (!T.S) pronto(); T.S = m.S; T.io = m.io; disegna(); }
       else if (m.t === 'coda') { avvisa(''); sala(`<h2>Quasi pronti</h2><p>${esc(m.nome)} ha già cominciato e sta facendo i primi ${esc(m.passi)} passi. Appena li finisce entri da solo. Tieni aperta questa pagina.</p>`); }
       else if (m.t === 'no') avvisa(m.m);
       else if (m.t === 'pieno') { fermo = true; T.rete.ruolo = 'solo'; peer.destroy(); if (!T.S) ingresso(); avvisa(m.m); }
@@ -85,6 +85,8 @@ function manda(a) {
 
 /* ---------- avvio ---------- */
 
+// Un capitolo nuovo riparte con le schermate pulite, senza ripetere le animazioni già viste.
+const capitolo = () => { const k = ui.eventi; pronto(); ui.eventi = k; };
 async function apri(file) {
   schede ||= (await Promise.all(righe(await leggi('dati/indice.txt')).map(f => leggi('dati/' + f)))).reduce((s, t) => M.leggiTabelle(t, s), {});
   const a = M.leggiAvventura(await leggi('avventure/' + file)); a.file = file; T.db = M.preparaDb(schede, a);
@@ -92,7 +94,7 @@ async function apri(file) {
 }
 let timer; function avvisa(t) { $('#avviso').textContent = t || ''; clearTimeout(timer); if (t) timer = setTimeout(() => { $('#avviso').textContent = ''; }, 9000); }
 async function comincia(nome) {
-  await apri($('#avv')?.value || avventure[0]);
+  await apri($('#avv').value);
   T.S = M.nuovaPartita(T.db.avventura.file); T.io = 'g1'; M.siede(T.S, T.db, T.io, nome); T.rete.chiavi = {}; T.rete.codice = ''; pronto();
   sveglio(); window.Peer ? ospita() : diffondi();
 }
@@ -121,9 +123,9 @@ function disegna() {
 function ingresso() {
   T.S = null; for (const x of ['#velo', '#banner', '#anello']) $(x).hidden = true; $('#scena').innerHTML = ''; const p = mem.get('aka-partita'), o = mem.get('aka-ospite'), cod = location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || '';
   $('#foglio').innerHTML = '';
-  $('#app').innerHTML = `<main class="casa0">${sfondo('Radice Profonda', 'ingresso')}<form><h1>A.K.A.</h1><p>Il tutorial base della Nespula, da soli o fino a 4 giocatori.</p>
+  $('#app').innerHTML = `<main class="casa0">${sfondo('Radice Profonda', 'ingresso')}<form><h1>A.K.A.</h1><p>Un'avventura nella Nespula, da soli o fino a 4 giocatori.</p>
   <label for="nome">Il tuo nome</label><input id="nome" maxlength="20" autocomplete="nickname" value="${esc(o?.nome || '')}">
-  ${avventure.length > 1 ? `<label for="avv">Avventura</label><select id="avv">${avventure.map(a => `<option>${esc(a)}</option>`).join('')}</select>` : ''}
+  <label for="avv">Avventura</label><select id="avv">${T.avventure.map(a => `<option value="${esc(a.file)}">${esc(a.titolo)} · ${esc(a.testo)}</option>`).join('')}</select>
   ${!window.Peer ? '' : `<label for="cod">Hai un codice?</label><div class="due"><input id="cod" maxlength="5" autocapitalize="characters" autocomplete="off" value="${esc(cod)}"><button type="button" class="bt ${cod ? 'oro' : ''}" data-entra>Entra al tavolo</button></div>`}
   ${p?.S ? '<button type="button" class="bt oro" data-riprendi>Riprendi la tua partita</button>' : ''}<button type="button" class="bt ${p?.S || cod ? '' : 'oro'}" data-nuova>Nuova partita</button><a class="bt piano" href="../index.html">Torna alla Companion</a></form></main>`;
 }
@@ -148,7 +150,7 @@ document.addEventListener('click', async e => {
     }
     if ('zitto' in d) { ui.zitto = true; if (!mem.get('aka-zitto')) { mem.set('aka-zitto', true); avvisa('Va bene. Per riattivare la domanda tocca la bilancia.'); } }
     if (d.a) { const a = JSON.parse(d.a); if (!RESTA.includes(a.t)) ui.foglio = null; manda(a); }
-    else if (d.f) { const f = JSON.parse(d.f); ui.foglio = f; ui.presa = null; if (f[0] === 'riposo') ui.siesta = ['fatica']; if (f[0] === 'attacco') ui.extra = 0; disegnaFoglio(); }
+    else if (d.f) { const f = JSON.parse(d.f); ui.foglio = f; ui.presa = null; if (f[0] === 'riposo') ui.siesta = ['fatica']; if (['attacco', 'mossa'].includes(f[0])) ui.extra = 0; disegnaFoglio(); }
     else if ('visto' in d) { const x = T.S.giocatori[T.io].nuove[0], frase = $('#frase')?.value; vola(b.closest('.fg').querySelector('.cartona'), DOVE[x.t][1]); manda({ t: 'visto', titolo: frase }); }
     else if ('cambio' in d) { ui.senzaCambio = !ui.senzaCambio; mem.set('aka-cambio', !ui.senzaCambio); if (ui.foglio?.[0] === 'cambio') { ui.foglio = null; avvisa('Non te lo chiedo più. Per cambiare le carte o riaccendere la domanda tocca Onirux, il mazzo verde accanto alle carte in mano.'); } disegna(); }
     else if ('chiedi' in d) { ui.zitto = false; disegna(); }
@@ -160,7 +162,7 @@ document.addEventListener('click', async e => {
     else if (d.libro) { ui.foglio = ['libro', d.libro]; $('#foglio').dataset.k = ''; disegnaFoglio(); }
     else if (d.vista) { ui.vista = d.vista === T.io ? null : d.vista; ui.foglio = null; ui.eventi = Infinity; await disegna(); ui.eventi = Math.max(0, ...Object.values(T.S.giocatori).flatMap(x => x.eventi.map(k => k.k))); }
     else if ('chiudi' in d) chiudi();
-    else if ('colpi' in d) { const c = T.S.giocatori[T.io].colpi; ui.colpi = c.n; await disegna(); colpito(c.nome, c.danni); }
+    else if ('colpi' in d) { const c = T.S.giocatori[T.io].colpi; ui.colpi = c.n; await disegna(); if (!c.difesa) colpito(c.nome, c.danni); }
     else if (d.extra) { ui.extra = +d.extra; disegnaFoglio(); }
     else if (d.siesta) { ui.siesta = ui.siesta.includes(d.siesta) ? ui.siesta.filter(x => x !== d.siesta) : [...ui.siesta, d.siesta].slice(-2); disegnaFoglio(); }
     else if (d.musica) { await comandoMusica(d.musica); disegnaFoglio(); }
@@ -171,6 +173,7 @@ document.addEventListener('click', async e => {
     }
     else if ('via' in d) { T.S.attesa = false; diffondi(); }
     else if ('ospita' in d) { T.rete.peer?.destroy(); ospita(); }
+    else if (d.avanti) { await apri(d.avanti); M.capitolo(T.S, T.db); capitolo(); diffondi(); }
     else if ('forza' in d) { M.forzaGiro(T.S, T.db); ui.foglio = null; diffondi(); }
     else if ('esci' in d) { T.rete.peer?.destroy(); T.rete = { ruolo: 'solo', codice: '', peer: null, conn: [], host: null, chiavi: {}, stato: '' }; ui.foglio = ui.vista = null; ingresso(); }
     else if ('entra' in d) { const c = $('#cod').value.trim().toUpperCase(); if (c.length === 5) entra(c, nome()); else avvisa('Il codice ha 5 lettere.'); }
@@ -180,5 +183,5 @@ document.addEventListener('click', async e => {
 });
 
 ui.senzaGuida = mem.get('aka-guida') === false; ui.senzaCambio = mem.get('aka-cambio') === false; ui.segue = mem.get('aka-segue') || '';
-try { avventure = righe(await leggi('avventure/indice.txt')); caricaManuale(await leggi('manuale.md')); await apriMusica(); ingresso(); }
+try { T.avventure = righe(await leggi('avventure/indice.txt')).map(r => { const [file, titolo, testo] = r.split(' | '); return { file, titolo, testo }; }); caricaManuale(await leggi('manuale.md')); await apriMusica(); ingresso(); }
 catch (e) { $('#app').innerHTML = `<main class="casa0"><form><h1>A.K.A.</h1><p>Il gioco non parte: ${esc(e.message)}</p></form></main>`; }

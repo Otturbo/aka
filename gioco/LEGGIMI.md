@@ -1,6 +1,6 @@
 # A.K.A. · Il tavolo
 
-Il tutorial base giocabile dal browser, da soli o fino a 4 giocatori. È una cartella di file, senza compilazione.
+Il tutorial base e quattro tutorial avanzati, giocabili dal browser, da soli o fino a 4 giocatori. È una cartella di file, senza compilazione.
 
 ## Cambiare qualcosa
 
@@ -8,8 +8,8 @@ Il tutorial base giocabile dal browser, da soli o fino a 4 giocatori. È una car
 |---|---|
 | Una carta, un dado, un costo, una casella dell'E20 | i dati del progetto A.K.A., poi «aggiorna i dati» come per la Companion |
 | L'immagine di una carta | esporta il foglio da Forgia, scrivi il suo nome in `scripts/immagini.py` e lancialo. Senza immagine la carta mostra il testo |
-| Testi, Letture, compiti, banner della guida, tiri guidati | `avventure/risveglio.md` |
-| Una nuova avventura | un file come `risveglio.md` in `avventure/`, più il suo nome in `avventure/indice.txt` |
+| Testi, Letture, compiti, banner della guida, tiri guidati | il file dell'avventura in `avventure/` |
+| Una nuova avventura | un file come `risveglio.md` in `avventure/`, più una riga «file, titolo, descrizione» separati da ` | ` in `avventure/indice.txt`. La prima riga è l'avventura proposta all'inizio, le altre si possono anche continuare con lo stesso personaggio |
 | Il manuale dell'app | `manuale.md` |
 | Una regola | `motore.js`, poi `npm test` |
 | Il tavolo e i fogli | `tavolo.js` |
@@ -21,6 +21,7 @@ Il gioco capisce i testi scritti come quelli di oggi: «Subisci X a 2», «Un Tr
 ## Come si scrive un passo
 
 - `Ingresso dal passo: 4`, in testa al file, dice da quale passo di chi ospita altre persone possono unirsi a partita cominciata.
+- Un'avventura avanzata ha in testa anche `Dote: Abilità Presenza | Mossa Botta` (le carte che riceve chi non le ha, cominciando riposato), `Reputazione: 2`, `Luoghi: tutti` (tutti gli ambienti, il Campo Base come Banco) e `Gara: Aspirazione che la apre → piatto da presentare`.
 - `Prendi: Abilità Tremito | Entità Nutrice (sempre) [amb #00]` consegna le carte. Tra parentesi quadre c'è la condizione. Con (sempre) un'Entità rientra a inizio turno.
 - `### Lettura 4 · Il volto [amb #01]` si apre quando la condizione è vera.
 - `### Compiti`: `- condizione = testo`. Sotto, con due spazi e un trattino (`  - Tocca la mappa.`), i passaggi di «Come si fa». Si spuntano da soli e, quando sono completi, comincia il passo dopo.
@@ -30,7 +31,7 @@ Il gioco capisce i testi scritti come quelli di oggi: «Subisci X a 2», «Un Tr
 - `## Aspirazione · Nome` dice come si completa un'Aspirazione, con `Serve a: …` e i compiti scritti come in un passo.
 - «Guidami passo passo» non si scrive: `aiuto.js` ricava dalla condizione del compito la prossima cosa da toccare, e la mostra solo se in questa partita quella meccanica non è ancora stata usata.
 
-Condizioni: amb, zona, edificio, stato (ambiente già visitato), ha, topic, guizzo, repertorio, conosce, ricetta, risorsa, entita, oggetto, fatto, aspira, fase, agito, prova, scelta, colmare, incasso, insegna, fuga, dormito, esausto, condizione, bloccato, ostacolo, energeni, mossa, ostile. Si uniscono con « e », « o », «non ». L'elenco è nella funzione `vero` di `motore.js`. I nomi degli elementi sono i `data-g` di `tavolo.js`.
+Condizioni: amb, zona, edificio, stato (ambiente già visitato), ha, topic, guizzo, repertorio, conosce, ricetta, risorsa, entita, oggetto, fatto, aspira, fase, agito, prova, scelta, colmare, incasso, insegna, fuga, dormito, esausto, condizione, bloccato, ostacolo, energeni, mossa, ostile. Per gli avanzati: esausta, incassato, trattata, difesa, presentato, vittoria, `mossa X`, `sa testo`, `conoscenze X n`, `ciclo Linfa alta`, `famiglia Filo n`, `donato Bottega Legante n`, `rep n`, gara, `oggetto X tier`. Si uniscono con « e », « o », «non ». L'elenco è nella funzione `vero` di `motore.js`. I nomi degli elementi sono i `data-g` di `tavolo.js`.
 
 ## Musica
 

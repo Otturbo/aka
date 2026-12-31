@@ -233,12 +233,12 @@ function entra(S, db, p, nome, dist = 3, ostile = false) {
   if (r.Unica === 'SI' && p.entita.some(e => e.nome === nome)) return;
   if (p.entita.length > 2) { scrivi(S, p, `${nome} non può entrare: ci sono già 3 Entità`); subisci(S, db, p, p, 'Intrappolato'); return; }
   const conf = [...p.guizzo, ...p.repertorio].some(t => t?.t === 'topic' && t.codice === codiceDi(db, nome, 'Entità') && t.con.some(c => c.startsWith('Confidenza')));
-  p.entita.push({ id: 'e' + S.n++, nome, dist, paz: conf ? 8 : 6, ostile, danni: 0, nero: ostile ? facce(r.Dado) : 0, riga: 0, dado: 0, fugge: false, esausta: false, condizioni: [], ultimo: '' });
+  p.entita.push({ id: 'e' + S.n++, nome, dist, paz: conf ? 8 : 6, ostile, danni: p.ferite?.[nome]?.danni || 0, nero: ostile ? facce(r.Dado) : 0, riga: 0, dado: 0, fugge: !!p.ferite?.[nome]?.fugge, esausta: false, condizioni: [], ultimo: '', sfida: /Sfidante/.test(r.Tratti) }); // uno Sfidante resta ferito tra uno scontro e l'altro
   scrivi(S, p, `${nome} entra nell'area`); evento(S, p, { t: 'entra', nome });
 }
-const via = (S, p, e, perche) => { p.entita = p.entita.filter(x => x !== e); if (p.insegna?.id === e.id) p.insegna = null; scrivi(S, p, `${e.nome} lascia l'area${perche ? ': ' + perche : ''}`); evento(S, p, { t: 'via', nome: e.nome, perche: perche || '' }); };
+const via = (S, p, e, perche) => { if (e.sfida && !e.esausta) (p.ferite ||= {})[e.nome] = { danni: e.danni, fugge: e.fugge }; p.entita = p.entita.filter(x => x !== e); if (p.insegna?.id === e.id) p.insegna = null; scrivi(S, p, `${e.nome} lascia l'area${perche ? ': ' + perche : ''}`); evento(S, p, { t: 'via', nome: e.nome, perche: perche || '' }); };
 const allontana = (S, p, e, n = 1, esce = false) => { if (e.dist === 3 && esce) via(S, p, e); else e.dist = Math.min(3, e.dist + n); };
-const diventaOstile = (S, db, p, e) => { if (e.ostile) return; e.ostile = true; e.riga = 0; e.nero = facce(db.trova('Entità', e.nome).Dado); scrivi(S, p, `${e.nome} diventa ostile`); };
+const diventaOstile = (S, db, p, e) => { if (e.ostile) return; e.ostile = true; e.riga = 0; e.nero = e.fugge ? e.danni : facce(db.trova('Entità', e.nome).Dado); scrivi(S, p, `${e.nome} diventa ostile`); };
 function pazienza(S, db, p, e, d) {
   e.paz = lim(e.paz + d, 0, 11);
   if (e.paz === 0 && !e.ostile) e.ultimo === 'KA' ? diventaOstile(S, db, p, e) : via(S, p, e, 'ha finito la Pazienza');
@@ -308,18 +308,25 @@ function applicaTesto(S, db, p, t) {
   if ((m = t.match(/([^.:]+): \+(\d) unità/))) { const a = datiRisorsa(db, codiceDi(db, m[1].trim(), 'Risorsa')); if (a) prendiRisorsa(S, db, p, a.Codice, +m[2]); }
   if (/Aggiungi 1 Nozione a un Topic/.test(t) && p.guizzo.some(x => x?.t === 'topic')) nozioni(p, 1);
 }
+// Un solo lancio di E20 per luogo e per giro: vale per tutti quelli che sono lì. Un tiro guidato del tutorial vale solo per chi lo riceve, se il luogo ha già il suo.
+function tiraLuogo(S, p, dove, voluto) {
+  const T = S.tiri ||= {}, gia = T[dove]?.giro === S.giro ? T[dove] : null; if (gia && !voluto) return gia;
+  const t = { giro: S.giro, chi: p.id, n: voluto || tira(20) }; if (!gia) T[dove] = t; return t;
+}
 function lanciaE20(S, db, p) {
-  const voluto = forza(db, p, 'E20'); let n = +voluto || tira(20), f, da;
+  const voluto = forza(db, p, 'E20'); let n = +voluto || 0, f, da, lato = '', terr = false;
   if (voluto && !+voluto && p.edificio) { const e = db.trova('Edifici', p.edificio), i = [1, 2, 3, 4].find(i => e[`Fascia ${i}`]?.startsWith(voluto)); if (i) n = +e[`Fascia ${i} range`].match(/\d+/)[0]; }
+  const tiro = tiraLuogo(S, p, p.edificio || p.amb, n), b = bioma(db, p); n = tiro.n;
   if (p.edificio) { da = p.edificio; f = fascia(db.trova('Edifici', da), 'Fascia', n); p.fasciaE = f?.testo || ''; }
   else {
-    const lato = p.zona === 'i' ? 'Impervio' : 'Variante'; da = `${bioma(db, p)}, ${lato}`;
-    if (n === 20) { n = tira(20); da = `Territorio, ${lato}`; f = fascia(db.Territorio.find(t => t.Lato.includes(lato)), 'Slot', n); }
-    else f = fascia(db.trova('Biomi', bioma(db, p)), lato, n);
+    lato = p.zona === 'i' ? 'Impervio' : 'Variante'; da = `${b}, ${lato}`;
+    if (n === 20) { n = tiro.altro ||= tira(20); terr = true; da = `Territorio, ${lato}`; f = fascia(db.Territorio.find(t => t.Lato.includes(lato)), 'Slot', n); }
+    else f = fascia(db.trova('Biomi', b), lato, n);
   }
-  p.e20 = { n, da, testo: f?.testo || 'Nessun effetto.' };
-  scrivi(S, p, `lancia l'E20: ${n}. ${p.e20.testo}`);
-  evento(S, p, { t: 'e20', facce: 20, n, titolo: da, testo: p.e20.testo });
+  const di = tiro.chi !== p.id && S.giocatori[tiro.chi]?.nome || ''; // il lancio di un compagno
+  p.e20 = { n, amb: p.amb, bioma: b, lato, terr, i: f?.i || 0, testo: f?.testo || 'Nessun effetto.' };
+  scrivi(S, p, `${di ? `usa l'E20 di ${di}` : 'lancia l\'E20'}: ${n}. ${p.e20.testo}`);
+  evento(S, p, { t: 'e20', facce: 20, n, di, titolo: (di ? `Vale il lancio di ${di} · ` : '') + da, testo: p.e20.testo });
   applicaTesto(S, db, p, p.e20.testo);
 }
 
@@ -376,7 +383,7 @@ function prendiRisorsa(S, db, p, cod, n) {
 // Il trattamento di una risorsa, se il giocatore ne ha la Conoscenza: «al Telaio, con 1 Fluido, si piega. Diventa morbida e Umida.»
 const ESSENZE = ['Calda', 'Fredda', 'Umida', 'Secca', 'Volatile', 'Fissa', 'Soave', 'Aspra'];
 export function trattamento(db, p, r) {
-  const t = !r.tratt && conoscenze(p).find(c => c.startsWith('Trattamento') && db.Rametti.some(k => k.Codice === r.codice && k.Conoscenza === c)), m = t && t.match(/^Trattamento: alla? (\S+?)(?:, con 1 (.+?),)? si .*?Diventa(?:no)? \S+ e (?:resta )?([A-Z]\S+?)[.,]/);
+  const t = !r.tratt && conoscenze(p).find(c => c.startsWith('Trattamento') && db.Rametti.some(k => k.Codice === r.codice && k.Conoscenza === c)), m = t && t.match(/^Trattamento: al(?:la)? (\S+?)(?:, con 1 (.+?),)? si .*?Diventa(?:no)? \S+ e (?:resta )?([A-Z]\S+?)[.,]/);
   return m ? { testo: t, banco: m[1], aiuto: m[2] || '', ess: ESSENZE.find(e => e.slice(0, 3) === m[3].slice(0, 3)) } : null;
 }
 // Perché adesso non si può raccogliere, letto dalla nota della carta: «Orti, solo con Linfa alta», «Da un Biancore Esausto a distanza 1».
@@ -477,6 +484,10 @@ function risolvi(S, db, p) {
     case 'ostacolo': if (es === 'AKA') for (const g of Object.values(S.giocatori)) if (g !== p && g.amb === p.amb && g.zona === p.zona) g.scia = { codice: r.Codice, giro: S.giro };
       arriva(S, db, p, per.amb, 'v', null, es); if (es === 'AKA') scrivi(S, p, 'chi lo segue ha CD+ sull\'ostacolo'); break;
     case 'presenza': evento(S, p, { t: 'aura', nome: ent?.nome || '', verso: per.verso, polo: es });
+      if (per.ent === 'lontane') { // chi è già a distanza 3 lascia l'area: con più Entità si sceglie quali
+        const v = p.entita.filter(e => e.dist === 3); if (v.length > 1) p.scelta = { t: 'congeda', ent: v.map(e => e.id) }; else if (v[0]) via(S, p, v[0]);
+        break;
+      }
       if (per.ent === 'tutte') { // ci si allontana insieme da tutte le Entità ingaggiate
         if (es === 'AKA') p.scelta = { t: 'distanza', ent: 'tutte', tra: [2, 3] };
         else for (const e of p.entita) if (e.dist < 3) e.dist = es === 'KA' ? 3 : e.dist + 1;
@@ -520,7 +531,7 @@ function arriva(S, db, p, amb, zona, edificio = null, polo = 'AKA') {
   if (cambia) p.entita = p.entita.filter(e => { const r = db.trova('Entità', e.nome); return !(r.Unica === 'SI' ? amb !== p.amb : /Radicato/.test(r.Tratti) || (e.dist === 3 && !e.ostile)); });
   if (amb !== p.amb) p.condizioni = p.condizioni.filter(c => !['Assuefatto'].includes(c.nome));
   if (cambia || zona !== p.zona) evento(S, p, { t: 'passi', da: p.edificio || p.zona, a: edificio || (amb !== p.amb ? 'mappa' : zona), polo, dove: edificio || (amb !== p.amb ? db.amb(amb).Nome : '') });
-  Object.assign(p, { amb, zona, edificio, fasciaE: '', e20: null, scelta: null }); if (!p.luoghi.includes(amb)) p.luoghi.push(amb);
+  Object.assign(p, { amb, zona, edificio, fasciaE: '', scelta: null }); if (!p.luoghi.includes(amb)) p.luoghi.push(amb);
   scrivi(S, p, `arriva: ${edificio || db.amb(amb).Nome + ', ' + ZONE[zona]}`);
 }
 const nome1 = (db, ing, p) => p.risorse.filter(r => r.fam === ing.fam && r.n > 0).sort((a, b) => (b.polo === ing.polo) - (a.polo === ing.polo))[0];
@@ -642,11 +653,11 @@ function riposa(S, db, p, a) {
   if (!esausto(p) && p.entita.some(e => e.dist < 3)) return 'Non puoi riposare con un\'Entità ingaggiata. Allontanati a distanza 3.';
   p.edificio = null;
   if (amb.Tipo === 'Angusto' && !esausto(p) && (a.lungo || !ha('Giaciglio'))) return 'Qui serve un Giaciglio, e si può fare solo la Siesta.';
-  if (amb.Tipo === 'Malsano' && !ha('Luce')) return 'Qui serve una Luce.';
+  if (amb.Tipo === 'Malsano' && !esausto(p) && !ha('Luce')) return 'Qui serve una Luce.';
   for (const e of [...p.entita]) via(S, p, e); // chi entra dopo, se il Riposo è interrotto, resta
   let interrotto = false;
   if (amb.Tipo === 'Selvatico' && !ha('Giaciglio')) {
-    const n = tira(20), f = fascia(db.trova('Biomi', biomaDi(db, p.amb, 'Zona Variante')), 'Variante', n); interrotto = f?.i < 3;
+    const { n } = tiraLuogo(S, p, 'riposo ' + p.amb), f = fascia(db.trova('Biomi', biomaDi(db, p.amb, 'Zona Variante')), 'Variante', n); interrotto = f?.i < 3;
     scrivi(S, p, `Riposo, E20: ${n}. ${interrotto ? 'Interrotto. ' + f.testo : 'Tranquillo.'}`); if (interrotto) applicaTesto(S, db, p, f.testo);
   }
   if (a.lungo && !interrotto) {
@@ -708,7 +719,7 @@ const AZIONI = {
   inizia(S, db, p) {
     if (esausto(p)) return 'Sei Esausto: puoi solo riposare.';
     if (p.fase !== 'inizio') return;
-    p.fase = 'azione'; p.doni = {}; p.e20 = null; if (p.difesa?.rende) recupera(p, p.difesa.rende); p.difesa = null; p.guardia = p.incalza = p.bonus = 0; p.doppio = false; p.pianoFatto = false; if (p.piano) applicaPiano(S, p);
+    p.fase = 'azione'; p.doni = {}; if (p.difesa?.rende) recupera(p, p.difesa.rende); p.difesa = null; p.guardia = p.incalza = p.bonus = 0; p.doppio = false; p.pianoFatto = false; if (p.piano) applicaPiano(S, p);
     if (p.aperto) for (const v of db.avventura.passi[p.passo].prendi) if (v.tipo === 'Entità' && v.sempre && vero(db, p, v.se)) accogli(S, db, p, v.nome);
     const l = p.condizioni.find(c => /perdi Energeni pari/.test(db.trova('Condizioni', c.nome).Effetto)); if (l) paga(S, p, l.v);
     if (p.zona !== 's' || p.edificio) lanciaE20(S, db, p);
@@ -733,7 +744,7 @@ const AZIONI = {
     if (a.edificio && (p.zona !== 's' || !edifici(db, p.amb).some(e => e.Nome === a.edificio))) return 'Si entra dalla Zona di Sosta.';
     return conProva(S, db, p, 'Percorrere', { t: 'percorrere', amb: a.amb || p.amb, edificio: a.edificio || null });
   },
-  presenza: (S, db, p, a) => conProva(S, db, p, 'Presenza', { t: 'presenza', ent: a.ent, verso: a.verso < 0 && a.ent !== 'tutte' ? -1 : 1 }),
+  presenza: (S, db, p, a) => a.verso > 0 && p.entita.some(e => e.id === a.ent && e.dist === 3) ? conProva(S, db, p, 'Presenza', { t: 'presenza', ent: 'lontane', verso: 1 }) : conProva(S, db, p, 'Presenza', { t: 'presenza', ent: a.ent, verso: a.verso < 0 && a.ent !== 'tutte' ? -1 : 1 }),
   conversa(S, db, p, a) {
     const e = p.entita.find(x => x.id === a.ent), l = e && tutte(p).find(n => { const r = db.trova('Abilità', n); return r.Tipo === 'Linguaggio' && r.Nome === db.trova('Entità', e.nome).Linguaggio; });
     if (!l) return e ? `Non hai un Linguaggio che ${e.nome} capisca.` : 'L\'Entità non c\'è più.';
@@ -788,7 +799,10 @@ const AZIONI = {
     const s = p.scelta; if (!s) return;
     if (s.t === 'zona') { if (s.zone.includes(a.zona)) arriva(S, db, p, s.amb, a.zona, null, s.es); }
     else if (s.t === 'distanza') { const n = +a.n; if (!(s.tra || [1, 2, 3]).includes(n)) return; for (const e of p.entita) if (s.ent === 'tutte') e.dist = Math.max(e.dist, n); else if (e.id === s.ent) e.dist = n; p.scelta = null; }
-    else if (s.t === 'stile') { if (s.opz[a.n]) { stile(p, s.opz[a.n]); p.scelta = null; } }
+    else if (s.t === 'congeda') {
+      for (const e of p.entita.filter(e => s.ent.includes(e.id) && (a.cosa === 'tutte' || e.id === a.ent))) { via(S, p, e); s.ent = s.ent.filter(x => x !== e.id); }
+      if (a.cosa === 'basta' || !s.ent.length) p.scelta = null;
+    } else if (s.t === 'stile') { if (s.opz[a.n]) { stile(p, s.opz[a.n]); p.scelta = null; } }
     else if (s.t === 'posto') {
       const i = p.risorse.findIndex(r => r.codice === a.via); if (i < 0 && a.cosa !== 'basta') return;
       p.scelta = null; if (i < 0) return scrivi(S, p, `lascia lì ${nomeTopic(db, s.codice)}`);
@@ -899,7 +913,7 @@ function dote(S, db, p) {
 export function capitolo(S, db) {
   S.avventura = db.avventura.file; S.gara = null; const sue = Object.keys(db.avventura.aspirazioni);
   for (const p of Object.values(S.giocatori)) {
-    Object.assign(p, { passo: 0, aperto: false, spunte: [], dati: [], usati: [], visti: [], segni: [], donati: {}, fase: 'inizio', azioni: 0, riposo: 0, svegliato: 0, prova: null, scelta: null, colpi: null, difesa: null, insegna: null, incasso: false, noz: 0, lavoro: null, piano: null, gara: null,
+    Object.assign(p, { passo: 0, aperto: false, spunte: [], dati: [], usati: [], visti: [], segni: [], donati: {}, fase: 'inizio', azioni: 0, riposo: 0, svegliato: 0, ferite: {}, prova: null, scelta: null, colpi: null, difesa: null, insegna: null, incasso: false, noz: 0, lavoro: null, piano: null, gara: null,
       aspir: p.aspir.filter(x => sue.includes(x)), fatte: p.fatte.filter(x => !sue.includes(x)) });
     dote(S, db, p);
   }
@@ -1005,6 +1019,7 @@ function forza(db, p, cosa) {
 }
 // Fa entrare un'Entità dell'avventura anche se l'area è piena.
 function accogli(S, db, p, nome) {
+  for (const e of [...p.entita]) if (e.sfida && e.esausta) via(S, p, e); // lo Sfidante battuto lascia il posto al prossimo
   if (p.entita.some(e => e.nome === nome)) return;
   if (p.entita.length > 2) via(S, p, p.entita.filter(e => !e.ostile).sort((a, b) => b.dist - a.dist)[0] || p.entita[0]);
   entra(S, db, p, nome);

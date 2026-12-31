@@ -32,7 +32,7 @@ const centro = sel => { const r = (typeof sel === 'string' ? document.querySelec
 const in_ = (p, extra = '') => `style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;${extra}"`;
 const SUOLA = '<path d="M20 4C30 3 35 14 33 27C32 36 29 41 28 47H13C12 40 7 34 6 24C5 12 11 5 20 4Z"/><path d="M13 52H28C30 62 28 72 20 73C13 73 11 62 13 52Z"/>';
 // Quello che un codice indica: un volto, un token o un simbolo.
-export const soggetto = (cod, da) => cod[0] === 'E' ? ritratto(da) : cod[0] === 'S' ? foto('condizioni', da, '') : cod[0] === 'R' ? foto('risorse', cod, '') : ic({ L: 'bioma', A: 'dx-banco-da-lavoro', O: 'ostacolo' }[cod[0]] || 'dx-abilita');
+export const soggetto = (cod, da) => cod[0] === 'E' ? ritratto(da) : cod[0] === 'S' ? foto('condizioni', da, '') : cod[0] === 'R' ? foto('risorse', cod, '') : ic({ L: 'bioma', A: 'dx-banco-da-lavoro', O: 'ostacolo', C: 'dx-comunita', K: 'dx-lettura' }[cod[0]] || 'dx-abilita');
 export const nuvola = dentro => `<span class="nuvola"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M52 118C22 122 6 100 18 80C2 62 16 36 42 40C48 12 88 4 106 24C130 4 168 14 168 44C196 48 200 84 176 94C178 118 148 130 128 116C108 134 70 134 52 118Z"/></svg><span>${dentro}</span></span>`;
 const GESTI = {
   // I passi scendono uno dopo l'altro da dove sei a dove vai, e ognuno lascia la sua orma.
@@ -77,13 +77,14 @@ export async function recita(eventi) {
   const box = $('#scena');
   for (const e of eventi) {
     const el = document.querySelector(`[data-e="${CSS.escape(e.nome || '')}"]`), en = document.querySelector('.energia'); let h = '', ms = 1500;
-    if (e.t === 'e20' || e.t === 'dado') { h = `<div class="lancio-e">${dado(e.facce, e.n, 'gira oro grande')}<div class="dopo"><small>${esc(e.titolo)}</small><p>${esc(e.testo)}</p>${T.ui.vista ? '' : '<button class="bt oro">Continua</button>'}</div></div>`; ms = T.ui.vista ? 2000 + e.testo.length * 40 : 0; }
+    if (e.t === 'e20' || e.t === 'dado') { h = `<div class="lancio-e">${dado(e.facce, e.n, e.di ? 'oro grande' : 'gira oro grande')}<div class="dopo"><small>${esc(e.titolo)}</small><p>${esc(e.testo)}</p>${T.ui.vista ? '' : '<button class="bt oro">Continua</button>'}</div></div>`; ms = T.ui.vista ? 2000 + e.testo.length * 40 : 0; }
     else if (e.t === 'ent') {
       anima(el, [{ transform: 'none' }, { transform: 'rotate(-4deg) scale(1.08)' }, { transform: 'rotate(4deg) scale(1.1)' }, { transform: 'rotate(-3deg) scale(1.08)' }, { transform: 'none' }], { duration: DURATA, iterations: 1 });
       h = `<div class="mossa-e ${e.ostile ? 'ostile' : ''}"><div class="busto">${ritratto(e.nome)}</div><b>${esc(e.nome)}</b>${dado(e.facce, e.n, `gira ${e.ostile ? 'nero' : 'avorio'}`)}<p class="dopo">${icCat(e.cat)}${esc(e.testo)}</p></div>`; ms = 1800 + e.testo.length * 40;
     } else if (e.t === 'entra') { h = `<div class="mossa-e entra"><div class="busto">${ritratto(e.nome)}</div><b>${esc(e.nome)}</b><p>entra nella tua area</p></div>`; ms = 1000; }
     else if (e.t === 'via') { anima(el, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-60px) scale(.6)' }], { duration: 500, fill: 'forwards' }); h = `<div class="mossa-e"><b>${esc(e.nome)}</b><p>${ic('fuga')} lascia l'area${e.perche ? '. ' + esc(e.perche[0].toUpperCase() + e.perche.slice(1)) : ''}</p></div>`; ms = 1000; }
     else if (e.t === 'danno') { anima($('.tavolo'), [0, -8, 7, -5, 3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 350 }); anima(en, [{ filter: 'brightness(2) saturate(0)' }, { filter: 'none' }], { duration: 500 }); h = `<div class="botta">−${e.n}</div>`; ms = 650; }
+    else if (e.t === 'para') { h = `<div class="mossa-e entra"><div class="cartona piccola">${foto('mosse', e.mossa)}</div><b>${esc(e.mossa)}</b><p>ferma ${e.n} ${e.n === 1 ? 'danno' : 'danni'}</p></div>`; ms = 1100; }
     else if (e.t === 'risorsa') { h = `<div class="mossa-e entra"><div class="token grande">${foto('risorse', e.codice, e.nome)}</div><b>+${e.n} ${esc(e.nome)}</b></div>`; ms = 1100; }
     else if (e.t === 'riposo') { h = `<div class="notte"><i class="luna"></i>${Array.from({ length: 14 }, (_, i) => `<i class="stella" style="left:${(i * 37) % 100}%;top:${(i * 53) % 90}%;--d:${i % 5 * 180}ms"></i>`).join('')}<p>${esc(e.testo)}</p></div>`; ms = 1900; }
     else if (GESTI[e.t]) { if (calmo()) continue; [h, ms] = GESTI[e.t](e); }

@@ -36,13 +36,15 @@ function energia(p) {
   const fila = (v, nome, cl = '') => `<span class="fila ${cl}"><small>${nome}</small>${v.map(x => `<i class="cr ${x}"></i>`).join('')}</span>`;
   return `<button class="energia ${p.energeni < 3 ? 'poca' : ''}" ${F('energeni')} ${G('energia')} aria-label="Energeni ${p.energeni} su ${M.spazioEn(p)}, Fatica ${p.fatica}, Extra ${p.extra}"><b>Energeni <em>${p.energeni}</em></b>${fila(c.slice(0, 4), '1ª')}${fila(c.slice(4), '2ª')}<span ${G('extra')}>${fila(Array.from({ length: 4 }, (_, i) => i < p.extra ? 'x' : p.maxExtra ? '' : 'chiuso'), 'Extra', 'ex')}</span></button>`;
 }
+// Che cosa farà a fine turno una Reattiva ostile.
+const intento = e => { const c = M.cella(T.db, e); return c.azione.replace(/ \([A-Z]\d\d\)/, '') + (c.val && !/\d/.test(c.azione) ? ' ' + c.val : ''); };
 function entita(p, e, i) {
   const r = T.db.trova('Entità', e.nome), pronta = e.dist < 3, k = (n, cl, icona, a, titolo) => `<button class="fa ${cl} ${pronta ? '' : 'no'}" ${pronta ? a : F('lontana', e.id)} ${G(`${n}-${e.nome}`)} aria-label="${titolo}">${ic(icona)}</button>`;
   return `<div class="ent ${e.ostile ? 'ostile' : ''} ${r.Unica === 'SI' ? 'unica' : ''} ${p.insegna?.id === e.id ? 'insegna' : ''} ${e.esausta ? 'esausta' : ''}" style="--c:${[1, 0, 2][i]};--s:${i ? 1 : 0};--t:${(3 - e.dist) / 2}" data-k="${e.id}" data-e="${e.nome}">
     <button class="busto" ${F('ent', e.id)} ${Z('entita', e.nome)} ${G('ent-' + e.nome)} aria-label="${e.nome}, distanza ${e.dist}${e.ostile ? ', ostile' : ''}">${e.ostile ? '' : `<i class="anello-p" style="--pz:${Math.min(1, e.paz / 11)}"></i>`}${ritratto(e.nome)}${p.insegna?.id === e.id ? `<span class="fumo">${ic('dx-lettura')}</span>` : e.fugge ? `<span class="fumo">${ic('fuga')}</span>` : ''}</button>
     <span class="paz ${e.ostile ? 'no' : e.paz < 3 ? 'poca' : ''}" title="Pazienza">${ic(e.ostile ? 'dx-ostile' : 'dx-neutra')}${e.ostile ? '' : e.paz}</span><span class="vita" title="Resistenza">${ic('danno-contundente')}${vita(e)}</span>
     <b>${e.nome}</b><span class="azioni">${k('conversa', 'parla', 'dx-topic', A({ t: 'conversa', ent: e.id }), `Conversa con ${e.nome}`)}${k('combatti', 'lotta', 'dx-mossa', F('attacco', e.id), `Combatti contro ${e.nome}`)}</span>
-    ${e.condizioni.length ? `<span class="tok-e">${e.condizioni.map(c => `<span class="token" ${giro(c.v)}>${foto('condizioni', c.nome)}</span>`).join('')}</span>` : ''}</div>`;
+    ${e.pronta ? `<small class="intento">Farà: ${esc(intento(e))}</small>` : ''}${e.condizioni.length ? `<span class="tok-e">${e.condizioni.map(c => `<span class="token" ${giro(c.v)}>${foto('condizioni', c.nome)}</span>`).join('')}</span>` : ''}</div>`;
 }
 const miniMappa = p => { const u = M.uscite(T.db, p.amb), n = u.length; return `<button class="mappa" ${F('mappa')} ${G('mappa')} aria-label="Apri la mappa"><svg viewBox="0 0 60 60" aria-hidden="true">${u.map((x, i) => { const a = i / n * 6.283 - 1.57, X = 30 + 21 * Math.cos(a), Y = 30 + 21 * Math.sin(a); return `<path d="M30 30L${X} ${Y}" stroke="${x.ost ? '#e2675a' : '#ffe2a4'}" stroke-width="2.500"/><circle cx="${X}" cy="${Y}" r="5.500" fill="${p.luoghi.includes(x.a) ? '#ffe2a4' : '#5b4a3a'}" stroke="#1e2436"/>`; }).join('')}<circle cx="30" cy="30" r="8.500" fill="#f0a63a" stroke="#fff" stroke-width="2"/></svg><span>Mappa</span></button>`; };
 
@@ -77,7 +79,7 @@ function tavolo() {
     ${T.rete.ruolo === 'ospite' && T.rete.stato !== 'aperta' ? `<button class="tondo rete" data-rete aria-label="Collegamento perso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.8a10 10 0 0 1 13 0M9 16.5a5 5 0 0 1 6 0M12 20h.01M3 3l18 18"/></svg></button>` : ''}${S.ordine.length > 1 ? S.ordine.map(id => { const g = S.giocatori[id]; return `<button class="volto ${['fatto', 'riposa'].includes(g.fase) ? 'fatto' : ''} ${p.id === id ? 'vista' : ''}" style="--c:${g.colore}" data-vista="${id}" aria-label="Tavolo di ${esc(g.nome)}">${ritratto(g.nome + id)}</button>`; }).join('') : ''}
     ${M.aperta(S, db) && S.ordine.length < 4 ? `<button class="tondo" ${F('invita')} ${G('invita')} aria-label="Invita altre persone">${ic('dx-comunita')}</button>` : ''}<button class="tondo" ${F('ricette')} ${G('ricette')} aria-label="Ricette">${ic('dx-banco-da-lavoro')}</button><button class="tondo" data-libro="indice" ${G('libro')} aria-label="Manuale">${ic('dx-lettura')}</button><button class="tondo" ${F('menu')} aria-label="Menu">☰</button><button class="compiti" ${F('passo')} ${G('compiti')}><span class="segna">${fatti}/${comp.length}</span><span>${esc(resta?.testo || 'Compiti completati')}</span></button></header>`,
   `<section class="arena"><button class="suolo" ${F('ambiente')} aria-label="Carta dell'ambiente ${ambN(p.amb)}">${sfondo(p.edificio ? 'edificio' : b, p.amb + (p.edificio || ''))}<span class="lucciole">${'<i></i>'.repeat(7)}</span></button><i class="corsia" style="--t:0">3 lontana</i><i class="corsia" style="--t:.5">2 vicina</i><i class="corsia" style="--t:1">1 contatto</i>
-    <div class="luogo"><b>${p.edificio || ambN(p.amb)} ›</b><span>${ic(p.edificio ? 'dx-comunita' : 'bioma')}${p.edificio ? ambN(p.amb) : b}${mio ? '' : ' · ' + esc(p.nome)}</span></div>${miniMappa(p)}
+    <div class="luogo"><button ${F(p.edificio ? 'edificio' : 'ambiente')}><b>${p.edificio || ambN(p.amb)} ›</b></button><button class="bioma" ${F(p.edificio ? 'ambiente' : 'bioma')}>${ic(p.edificio ? 'dx-comunita' : 'bioma')}${p.edificio ? ambN(p.amb) : b} ›</button>${mio ? '' : `<span>${esc(p.nome)}</span>`}${p.difesa?.resta ? `<span class="scudo">${ic('dx-mossa')}Ferma ${p.difesa.resta}</span>` : ''}</div>${miniMappa(p)}
     <div class="entita">${p.entita.map((e, i) => entita(p, e, i)).join('')}</div>${riposa}${scelta ? '<p class="ordine">Scegli la zona dove arrivi</p>' : ''}</section>`, luogo,
   `<section class="mensola">${mazzo(p, 'repertorio', 'dx-topic')}<div class="guizzo" ${G('guizzo')}>${guizzo}</div>${mazzo(p, 'arsenale', 'dx-mossa')}${slot}</section>`,
   `<section class="eroe">${energia(p)}<button class="bil" ${F('energeni')} ${G('bilancia')} aria-label="Bilancia: AK ${poli(p.ak)}, KA ${poli(p.ka)}">${bilancia(p)}</button><div class="cond ${p.condizioni.length ? 'attive' : ''}" ${G('condizioni')}>${cond}</div><div class="zaino"><span class="ris" ${G('risorse')}>${ris}</span><span class="eq">${equip}</span></div></section>`,
@@ -92,6 +94,7 @@ function tavolo() {
   if (ui.cambio && mio && !ui.foglio && !p.nuove.length && !p.scelta && !p.prova) { ui.cambio = false; if (!ui.senzaCambio && !p.pianoFatto && !p.azioni && p.fase === 'azione' && !M.esausto(p) && p.passo >= db.avventura.ingresso && p.onirux.length + p.repertorio.length + p.arsenale.length) ui.foglio = ['cambio']; }
   // finiti i passi obbligati si chiede una volta sola se si vuole la guida passo passo
   if (!ui.chiesto && mem.get('aka-segue') === null && mio && !ui.foglio && !p.nuove.length && !p.scelta && !p.prova && p.passo >= db.avventura.ingresso) { ui.chiesto = true; mem.set('aka-segue', ''); ui.foglio = ['segui']; }
+  if (mio && ui.finito !== S.avventura && !ui.foglio && !p.nuove.length && !p.scelta && !p.prova && M.finito(db, p)) { ui.finito = S.avventura; ui.foglio = ['passo']; }
   disegnaFoglio();
 }
 
@@ -151,11 +154,28 @@ function donazioni(p, e) {
 }
 const costoCarte = p => p.riordinato ? 'In questo turno cambi le carte senza pagare.' : 'Cambiare le carte costa 1 Energeno in tutto. Cambiare solo l\'ordine è gratis.';
 const dadiColpi = p => Math.min(9, M.secondaFila(p) + p.bonus);
+const quantiExtra = p => { const x = Math.min(T.ui.extra || 0, p.extra); return p.extra ? `<p>Extra ${[0, 1, 2, 3, 4].filter(k => k <= p.extra).map(k => `<button class="bt ${k === x ? '' : 'piano'}" data-extra="${k}" aria-pressed="${k === x}">${k}</button>`).join('')}</p>` : ''; };
+// I pulsanti per usare una Mossa del Guizzo, o il motivo per cui ora non si può.
+function usaMossa(p, i, e) {
+  const nome = p.guizzo[i].nome, r = T.db.trova('Mosse', nome), dif = r.Difensiva === 'SI', extra = Math.min(T.ui.extra || 0, p.extra), no = dadiColpi(p) + extra < 1;
+  if (r.Stile !== 'Istintiva' && !p.slot?.includes(r.Stile)) return `<p class="sub">Serve lo Stile ${r.Stile} nello Slot Abilità.</p>`;
+  if (!dif && r.Categoria === 'Contatto' && e.dist > 1) return '<p class="sub">Serve la distanza 1.</p>';
+  const b = (t, calda, cl) => bt(t, { t: 'attacca', ent: e?.id, i, extra, cinque: -1, calda }, cl, no, calda === null ? '' : 'colpisci').replace('<button', calda === null ? '<button' : `<button data-mossa="${i}"`);
+  if (dif) return b('Difenditi', false, 'oro');
+  return T.db.trova('Entità', e.nome).Armatura && M.scaldato(p) ? b(`Usa ${nome} con il calore`, true, 'ka') + '<p class="sub">Spende 1 carica dell\'Attrezzo e passa l\'Armatura.</p>' + b('Senza calore', null, 'piano') : b('Usa ' + nome, false, 'ka');
+}
+const fasce = (r, pre, on) => [1, 2, 3, 4].filter(i => r[`${pre} ${i} range`]).map(i => `<div class="fascia ${i === on ? 'on' : ''}"><b>${r[`${pre} ${i} range`]}</b><span>${esc(r[`${pre} ${i}`])}</span></div>`).join('');
 
+// Finita un'avventura, gli stessi personaggi ne cominciano un'altra. La sceglie chi ospita.
+function avanti() {
+  const { S, rete } = T, manca = S.ordine.map(id => S.giocatori[id]).filter(g => !M.finito(T.db, g)), altre = T.avventure.filter(a => a.file !== S.avventura && a.file !== 'risveglio.md');
+  return '<h3>Hai finito questa avventura</h3>' + (manca.length ? `<p>Si continua quando finiscono anche ${esc(manca.map(g => g.nome).join(', '))}.</p>` : rete.ruolo === 'ospite' ? `<p>${esc(S.giocatori[S.ordine[0]].nome)} sceglie come continuate.</p>`
+    : `<p>Puoi continuare con ${S.ordine.length > 1 ? 'gli stessi personaggi' : 'il tuo personaggio'}. Tieni tutto quello che hai.</p>${altre.map(a => `<button class="bt oro percorso" data-avanti="${esc(a.file)}">${esc(a.titolo)}<small>${esc(a.testo)}</small></button>`).join('')}`);
+}
 const FOGLI = {
   passo(p) {
     const av = T.db.avventura, P = av.passi[p.passo];
-    return testa(esc(P.titolo.split(' · ')[1] || P.titolo), P.titolo.split(' · ')[0], 'aspirazioni') + segui(p, 'passo') + spunte(M.compiti(T.db, p), true)
+    return testa(esc(P.titolo.split(' · ')[1] || P.titolo), P.titolo.split(' · ')[0], 'aspirazioni') + (M.finito(T.db, p) ? avanti() : segui(p, 'passo')) + (p.gara ? `<p class="cd su">La gara si chiude dopo ${p.gara === 1 ? 'il prossimo avanzamento' : `altri ${p.gara} avanzamenti`} del Ciclo.</p>` : '') + spunte(M.compiti(T.db, p), true)
       + (p.aspir.length ? '<h2>Aspirazioni</h2>' : '') + p.aspir.map(a => { const c = M.compitiAsp(T.db, p, a); return `<h3>${a}</h3><p>${esc(av.serve[a] || '')}</p>${c.length ? segui(p, a) + spunte(c, true) : bt('Riscuoti il premio', { t: 'riscuoti', nome: a }, 'oro')}${carta('aspirazioni', a)}`; }).join('')
       + P.letture.filter((_, i) => p.dati.includes(p.passo + 'l' + i)).map(lettura).join('')
       + `<details><summary>Sei bloccato?</summary><p>Puoi passare al passo seguente. Ricevi le sue carte, ma non i premi che ti mancano.</p>${bt('Salta questo passo', { t: 'passo' }, 'piano', p.passo > av.passi.length - 2)}</details>`;
@@ -168,19 +188,19 @@ const FOGLI = {
       + carta('entita', e.nome) + (e.condizioni.length ? `<p>Condizioni: ${e.condizioni.map(c => c.nome + ' ' + c.v).join(', ')}</p>` : '')
       + mano(pm('Distanza', e.dist, 'dist', id) + (e.ostile ? pm('Danni', e.danni, 'danni', id) + pm('Cubo nero', e.nero, 'nero', id) : pm('Pazienza', e.paz, 'paz', id)) + bt("Togli dall'area", { t: 'ritocca', k: 'via', id }, 'piano'));
   },
-  lontana(p, id) { const e = p.entita.find(x => x.id === id); return e && testa('Non è ingaggiata', '', 'distanza') + `<p>${e.nome} è a distanza 3. Per conversare avvicinati a 2, per le Mosse di Contatto a 1.</p>` + (p.mano.includes('Presenza') || p.slot === 'Presenza' ? bt('Avvicinati con Presenza', { t: 'presenza', ent: id, verso: -1 }, 'oro') : '<p>Ti serve la carta Presenza.</p>'); },
+  lontana(p, id) { const e = p.entita.find(x => x.id === id); return e && testa('Non è ingaggiata', '', 'distanza') + `<p>${e.nome} è a distanza 3. Per conversare avvicinati a 2, per le Mosse di Contatto a 1.</p>` + (p.mano.includes('Presenza') || p.slot === 'Presenza' ? bt('Avvicinati con Presenza', { t: 'presenza', ent: id, verso: -1 }, 'oro') + bt('Mandala via con Presenza', { t: 'presenza', ent: id, verso: 1 }, 'piano') : '<p>Ti serve la carta Presenza.</p>'); },
   attacco(p, id) {
     const e = p.entita.find(x => x.id === id), m = p.guizzo.map((c, i) => [c, i]).filter(([c]) => c?.t === 'mossa'); if (!e) return;
     if (!m.length) return testa('Ti serve una Mossa', '', 'combattere') + `<p>Nel Guizzo non hai una Mossa. ${p.arsenale.length ? 'Prendila dall\'Arsenale.' : 'Non ne conosci ancora.'}</p>${p.arsenale.length ? `<button class="bt oro" ${F('mazzo', 'arsenale')}>Apri l'Arsenale</button>` : ''}`;
     const n = dadiColpi(p), x = Math.min(T.ui.extra || 0, p.extra);
     return testa(`Attacca ${e.nome}`, `${n + x} dadi${n ? '' : '. La seconda fila di Energeni è vuota'}`, 'combattere') + barra('Resistenza', 'danno-contundente', vita(e), e.nero || +T.db.trova('Entità', e.nome).Dado.slice(1), 'rossa')
-      + (p.extra ? `<p>Aggiungi Extra ${[0, 1, 2, 3, 4].filter(k => k <= p.extra).map(k => `<button class="bt ${k === x ? '' : 'piano'}" data-extra="${k}" aria-pressed="${k === x}">${k}</button>`).join('')}</p>` : '')
-      + `<div class="scelte">${m.map(([c, i]) => { const r = T.db.trova('Mosse', c.nome), no = r.Categoria === 'Contatto' && e.dist > 1; return `<div>${carta('mosse', c.nome)}${no ? `<p class="sub">Serve la distanza 1.</p>` : bt('Usa ' + c.nome, { t: 'attacca', ent: id, i, extra: x, cinque: -1 }, 'ka', n + x < 1, 'colpisci')}</div>`; }).join('')}</div>`;
+      + quantiExtra(p)
+      + `<div class="scelte">${m.map(([c, i]) => `<div>${carta('mosse', c.nome)}${usaMossa(p, i, e)}</div>`).join('')}</div>`;
   },
   carta(p, nome) {
     const r = abil(nome); if (!r) return; const q = M.requisiti(T.db, p, nome), ok = q.every(x => x.ok), usa = (t, a, g) => bt(t, a, 'oro', !ok, g); let u = '';
     if (nome === 'Percorrere') u = usa('Cambia zona', { t: 'vai' }, 'usa') + `<button class="bt" ${F('mappa')}>Apri la mappa</button>`;
-    else if (nome === 'Presenza') u = (inFuga(p) ? `<div class="riga-u"><b>Tutte le ingaggiate</b>${tutte(!ok)}</div>` : '') + p.entita.map(e => `<div class="riga-u"><b>${e.nome}</b>${bt('Avvicinati', { t: 'presenza', ent: e.id, verso: -1 }, 'oro', !ok || e.dist < 2, 'avvicina-' + e.nome)}${bt('Allontanati', { t: 'presenza', ent: e.id, verso: 1 }, '', !ok || e.dist > 2)}</div>`).join('');
+    else if (nome === 'Presenza') u = (inFuga(p) ? `<div class="riga-u"><b>Tutte le ingaggiate</b>${tutte(!ok)}</div>` : '') + p.entita.map(e => `<div class="riga-u"><b>${e.nome}</b>${bt('Avvicinati', { t: 'presenza', ent: e.id, verso: -1 }, 'oro', !ok || e.dist < 2, 'avvicina-' + e.nome)}${bt(e.dist > 2 ? 'Mandala via' : 'Allontanati', { t: 'presenza', ent: e.id, verso: 1 }, '', !ok)}</div>`).join('');
     else if (nome === 'Interiorizzare') u = codici(p, ok);
     else if (r.Tipo === 'Linguaggio') u = p.entita.filter(e => e.dist < 3 && T.db.trova('Entità', e.nome).Linguaggio === nome).map(e => usa(`Conversa con ${e.nome}`, { t: 'conversa', ent: e.id })).join('');
     else if (r.Tipo === 'Istinto' && r.Codice[0] === 'S') u = p.condizioni.filter(c => T.db.trova('Condizioni', c.nome).Istinto === r.Codice).map(c => usa(`Usa su ${c.nome}`, { t: 'cura', cond: c.nome }, 'usa')).join('');
@@ -207,7 +227,7 @@ const FOGLI = {
       + mie.map(t => { const o = T.db.trova('Oggetti', t.nome); return `<button class="ric" ${F('topic', t.id)}><span class="fig">${foto('oggetti', t.nome, '')}</span><span><b>${esc(t.nome)}</b><small>${o.Banco} · ${t.ricetta.map(i => `${i.fam} ${i.polo}`.trim()).join(', ')}</small>${ing(t.ricetta)}</span></button>`; }).join('')
       + (altre.length ? '<h3>Da scoprire</h3>' : '') + altre.map(o => { const n = o['Ricetta (Famiglie)'].split(' · ').length, f = fonti(o); return `<details><summary class="ric velata"><span class="fig">${foto('oggetti', o.Nome, '')}</span><span><b>${esc(o.Nome)}</b><small>${n} ingredienti</small>${ing(Array(n).fill(null))}</span></summary><p class="approfondisci">${ic('dx-topic')} <span><b>Devi approfondire questa cosa.</b> ${f.length ? `Ne sa di più chi conosce ${f.map(x => `«${esc(x)}»`).join(' o ')}. Prendi quel Topic, conversa e accumula Nozioni, poi scambiale o fai un Incasso.` : 'Conversa e scambia Nozioni negli edifici.'}</span></p></details>`; }).join('');
   },
-  mossa(p, i) { const c = p.guizzo[i]; if (!c?.nome) return; return testa(c.nome, 'Per usarla tocca le spade sotto un\'Entità', 'combattere') + carta('mosse', c.nome) + `<button class="bt piano" ${F('mazzo', 'arsenale')}>Cambia carta</button>`; },
+  mossa(p, i) { const c = p.guizzo[i]; if (!c?.nome) return; const dif = T.db.trova('Mosse', c.nome).Difensiva === 'SI', n = dadiColpi(p) + Math.min(T.ui.extra || 0, p.extra); return testa(c.nome, dif ? `${n} dadi${n ? '. Coprono le facce della Mossa' : '. La seconda fila di Energeni è vuota'}` : 'Per usarla tocca le spade sotto un\'Entità', dif ? 'difendersi' : 'combattere') + (dif ? quantiExtra(p) + usaMossa(p, i) : '') + carta('mosse', c.nome) + `<button class="bt piano" ${F('mazzo', 'arsenale')}>Cambia carta</button>`; },
   cambio(p) {
     return testa('Vuoi cambiare le carte?', '', 'carte') + spiegaOnirux + `<p>Puoi scambiarle con quelle in mano. ${costoCarte(p)}</p><div class="sino" style="--g:1"><button class="bt oro" ${F('onirux', 'ora')}>SÌ</button><button class="bt piano" data-chiudi>NO</button></div><button class="bt piano" data-cambio>No, e non chiedermelo più</button><p class="sub">Per riaccendere la domanda tocca il mazzo Onirux, accanto alle carte in mano.</p>`;
   },
@@ -228,7 +248,13 @@ const FOGLI = {
     return testa(k === 'repertorio' ? 'Repertorio' : 'Arsenale', v.length ? 'Dalla prima che arriva all\'ultima' : 'Il mazzo è vuoto', 'guizzo') + `<ol class="pila">${v.map((c, n) => `<li><span class="num">${n + 1}ª</span>${c.t === 'topic' ? topicMini(c, F('topic', c.id), '', c.codice) : mini('mosse', c.nome, c.nome, '')}<span>${[0, 1].map(i => bt(p.guizzo[i] ? `Al posto di ${esc(p.guizzo[i].titolo || p.guizzo[i].nome)}` : `Nel Guizzo ${i + 1}`, { t: 'guizzo', i, da: k, k: n }, 'piano')).join('')}</span></li>`).join('')}</ol>${v.length ? `<p class="sub">${costoCarte(p)}</p>` : ''}`;
   },
   oggetto(p, cat) { const o = p.equip[cat]; if (!o) return; const r = T.db.trova('Oggetti', o.nome); return testa(o.nome, `${cat}, Tier ${o.tier}. Cariche ${o.cariche}`) + carta('oggetti', o.nome) + (/carica/.test(r['Effetto 1']) ? bt('Spendi 1 carica', { t: 'carica', cat }, 'oro', !o.cariche) : ''); },
-  risorsa(p, cod) { const r = p.risorse.find(x => x.codice === cod); if (!r) return; return testa(esc(r.nome), `${r.n} unità · ${r.fam} · ${r.rar} · ${r.ess} · polo ${r.polo}`, 'risorse') + carta('risorse', cod) + (r.n > 1 ? bt('Lascia 1 unità', { t: 'lascia', codice: cod, uno: true }) : '') + bt(r.n > 1 ? `Lascia tutte e ${r.n}` : 'Lascia questa risorsa', { t: 'lascia', codice: cod }, 'ka') + mano(pm('Unità', r.n, 'risorsa', cod)); },
+  risorsa(p, cod) { const r = p.risorse.find(x => x.codice === cod); if (!r) return; return testa(esc(r.nome), `${r.n} unità · ${r.fam} · ${r.rar} · ${r.ess} · polo ${r.polo}`, 'risorse') + carta('risorse', cod) + tratta(p, r) + (r.n > 1 ? bt('Lascia 1 unità', { t: 'lascia', codice: cod, uno: true }) : '') + bt(r.n > 1 ? `Lascia tutte e ${r.n}` : 'Lascia questa risorsa', { t: 'lascia', codice: cod }, 'ka') + mano(pm('Unità', r.n, 'risorsa', cod)); },
+  // La tabella dell'E20 del bioma, con la casella dell'ultimo lancio fatto qui.
+  bioma(p) {
+    const u = p.e20?.amb === p.amb && p.e20.bioma && p.e20, nome = u ? u.bioma : M.bioma(T.db, p); if (!nome) return; const r = T.db.trova('Biomi', nome), qui = u ? u.lato : p.zona === 'i' ? 'Impervio' : 'Variante';
+    return testa(nome, u ? `Ultimo E20: ${u.terr ? '20, poi ' : ''}${u.n}` : 'Qui non è ancora uscito un E20', 'zone') + (u?.terr ? `<h3>Territorio, ${qui}</h3>${fasce(T.db.Territorio.find(t => t.Lato.includes(qui)), 'Slot', u.i)}` : '')
+      + [qui, qui === 'Variante' ? 'Impervio' : 'Variante'].map(l => `<h3>${ic(l === 'Variante' ? 'zona-variante' : 'zona-ostacolo')} ${l}</h3>${fasce(r, l, u && !u.terr && l === qui ? u.i : 0)}<div class="fascia ${u?.terr && l === qui ? 'on' : ''}"><b>20</b><span>Si lancia di nuovo sulla carta Territorio.</span></div>`).join('') + `<p class="sub">${esc(r.Descrizione)}</p><button class="bt" ${F('ambiente')}>Carta di ${ambN(p.amb)}</button>`;
+  },
   cond(p, nome) {
     const c = p.condizioni.find(x => x.nome === nome); if (!c) return; const r = T.db.trova('Condizioni', nome), ist = T.db['Abilità'].find(a => a.Tipo === 'Istinto' && a.Codice === r.Istinto), ha = ist && [...p.mano, p.slot].includes(ist.Nome);
     return testa(`${nome} ${c.v}`, `${r.Faccia === 'Nera' ? 'Letale' : 'Lieve'}${r.Freccia ? r.Freccia === '▲' ? ', sale a ogni turno' : ', scende a ogni turno' : ''}`, 'condizioni') + `<div class="aperta">${carta('condizioni', nome)}<div><p>${esc(r.Effetto)}</p><p>${esc(r.Rimozione)}</p><p class="sub">Se la somma delle Condizioni supera il dado più ${r.Faccia === 'Nera' ? 'basso' : 'alto'}, la Prova fallisce.</p></div></div>`
@@ -284,12 +310,13 @@ export function tavoloRete() {
   return `<p>Codice <b class="codice-r">${rete.codice}</b></p><p class="sub">${{ attesa: 'Apro il tavolo in rete…', aperta: 'Il tavolo è aperto. Manda il link, oppure detta il codice.', persa: 'Collegamento perso, riprovo…' }[rete.stato] || ''}</p><button class="bt oro" data-invita>Manda l'invito</button><button class="bt piano" data-copia>Copia il link</button>`;
 }
 // Con 2 o più Entità ingaggiate ci si può allontanare da tutte con una sola Prova.
+const tratta = (p, r) => { const t = M.trattamento(T.db, p, r), qui = t && M.banchiQui(T.db, p).some(b => b.Tipo === t.banco); return r.tratt ? '<p>L\'hai già trattata.</p>' : t ? `<p>${esc(t.testo)}</p>${bt('Tratta', { t: 'tratta', codice: r.codice }, 'oro', !qui)}${qui ? '' : `<p class="sub">Serve un Banco di tipo ${t.banco}.</p>`}` : ''; };
 const inFuga = p => p.entita.filter(e => e.dist < 3).length > 1, tutte = no => bt('Allontanati da tutte', { t: 'presenza', ent: 'tutte' }, '', no, 'allontana-tutte');
 // Le due mosse di Presenza verso un'Entità, con il motivo quando non si può.
 function presenza(p, e) {
   if (![...p.mano, p.slot].includes('Presenza')) return '';
   const no = M.requisiti(T.db, p, 'Presenza').filter(x => !x.ok);
-  return `<div class="riga-u"><b>${ic('movimento')} Presenza</b>${bt('Avvicinati', { t: 'presenza', ent: e.id, verso: -1 }, 'oro', no.length || e.dist < 2, 'avvicina-' + e.nome)}${bt('Allontanati', { t: 'presenza', ent: e.id, verso: 1 }, '', no.length || e.dist > 2)}${e.dist < 3 && inFuga(p) ? tutte(no.length) : ''}</div>${no.length ? `<p class="sub">Per usarla ti manca: ${esc(no.map(x => x.testo).join(', '))}.</p>` : ''}`;
+  return `<div class="riga-u"><b>${ic('movimento')} Presenza</b>${bt('Avvicinati', { t: 'presenza', ent: e.id, verso: -1 }, 'oro', no.length || e.dist < 2, 'avvicina-' + e.nome)}${bt(e.dist > 2 ? 'Mandala via' : 'Allontanati', { t: 'presenza', ent: e.id, verso: 1 }, '', no.length)}${e.dist < 3 && inFuga(p) ? tutte(no.length) : ''}</div>${no.length ? `<p class="sub">Per usarla ti manca: ${esc(no.map(x => x.testo).join(', '))}.</p>` : ''}`;
 }
 function codici(p, ok) {
   return `<h3>Scegli un codice ${lib('interiorizzare')}</h3><p class="sub">Le Nozioni vanno solo sui Topic nel Guizzo.</p><div class="codici">${M.codiciAttivi(T.db, p).map(({ codice: c, da }) => `<button ${A({ t: 'interiorizza', codice: c })} ${G('cod-' + c)} ${ok ? '' : 'disabled'}><span class="fig">${soggetto(c, da)}</span><b>${esc(da)}</b><i>${c}</i></button>`).join('') || '<p>Qui non ci sono codici.</p>'}</div>`;
@@ -297,10 +324,11 @@ function codici(p, ok) {
 
 /* ---------- carta nuova, Prova, scelte ---------- */
 
-export const DOVE = { abilita: ['Mettila in mano', '.mano'], topic: ['Mettilo tra i pensieri', '[data-g="guizzo"]'], mosse: ["Mettila nell'Arsenale", '.mazzo.arsenale'], aspirazioni: ['Prendi il compito', '.compiti'], oggetti: ['Equipaggia', '.eq'], lettura: ['Continua', ''] };
+export const DOVE = { abilita: ['Mettila in mano', '.mano'], topic: ['Mettilo tra i pensieri', '[data-g="guizzo"]'], mosse: ["Mettila nell'Arsenale", '.mazzo.arsenale'], aspirazioni: ['Prendi il compito', '.compiti'], oggetti: ['Equipaggia', '.eq'], lettura: ['Continua', ''], gara: ['Continua', ''] };
 function foglioNuova(p) {
   const x = p.nuove[0]; let testo = DOVE[x.t][0], h;
   if (x.t === 'lettura') h = `<div class="sub">${esc(T.db.avventura.passi[x.n].titolo)}</div>${lettura(T.db.avventura.passi[x.n].letture[x.i])}`;
+  else if (x.t === 'gara') h = `<h2>${x.vince ? 'Hai vinto la gara' : 'La gara è finita'}</h2><table class="conto">${x.righe.map((r, i) => `<tr class="${i ? '' : 'tot'}"><td><b>${esc(r.nome)}</b><br><small>${r.si ? r.voci.map(([n, t]) => `${esc(t)} ${n < 0 ? '−' + -n : '+' + n}`).join(', ') : 'Non ha presentato il piatto agli Orti'}</small></td><td>${r.si ? r.tot : '—'}</td></tr>`).join('')}</table>${x.vince ? '<p>Guadagni 3 Reputazione e la Ricetta del Bulbo al Tepore.</p>' : x.si ? '<p>Guadagni 1 Reputazione.</p>' : ''}`;
   else if (x.t === 'topic') {
     const t = [...p.guizzo, ...p.repertorio].find(k => k?.id === x.id); if (!t) h = '';
     else h = `<h2>Nuovo Topic</h2><div class="aperta">${carta('topic', t)}<div><label for="frase"><b>Con quale frase ne parleresti?</b></label><p class="sub">Scrivi come inizieresti un discorso su ${esc(t.nome)}. Diventa il titolo della carta, e al tavolo la leggi quando conversi. Per esempio «Hai mai appoggiato la mano a una radice che trema?»</p><textarea id="frase" maxlength="70" rows="2" placeholder="La tua frase">${esc(t.titolo || '')}</textarea></div></div>`;
@@ -317,7 +345,7 @@ function dialogo(p, v) {
 }
 function foglioProva(p) {
   const v = p.prova, r = abil(v.carta), nuovo = v.n + '.' + (v.cdp || '') !== T.ui.prova; T.ui.prova = v.n + '.' + (v.cdp || ''); const d = Math.abs(v.ak - v.ka), ok = !v.fallita, imp = v.per.t === 'impara', gira = nuovo ? 'gira' : '';
-  const esito = imp ? (v.esito === 'KA' ? 'Non impari. Riprova quando insegna di nuovo.' : `Impari ${nomeVoce(v.per.voce)}.`) : r['Esito ' + v.esito], costo = imp ? '' : r['Conseguenza ' + v.esito], colma = v.esito !== 'AKA' && p.extra + p.energeni >= d, cx = Math.min(d, p.extra);
+  const esito = imp ? (v.esito === 'KA' ? 'Non impari. Riprova quando insegna di nuovo.' : `Impari ${nomeVoce(v.per.voce)}.`) : v.per.ent === 'lontane' ? 'Le Entità a distanza 3 che scegli lasciano la tua area.' : r['Esito ' + v.esito], costo = imp ? '' : r['Conseguenza ' + v.esito], colma = v.esito !== 'AKA' && p.extra + p.energeni >= d, cx = Math.min(d, p.extra);
   return `<div class="fg lancio ${nuovo ? 'fresco' : ''}" role="dialog" aria-modal="true"><h2>${icCat(r.Categoria)} ${v.carta}</h2>${v.per.t === 'conversa' ? dialogo(p, v) : ''}<div class="dadi"><div class="${v.esito !== 'KA' ? 'vince' : ''}">${dado(+v.dadi[0].slice(1), v.ak, gira + ' ak')}<small>AK</small></div><div class="${v.esito !== 'AK' ? 'vince' : ''}">${dado(+v.dadi[1].slice(1), v.ka, gira + ' ka')}<small>KA</small></div></div>
   <div class="dopo"><p class="esito ${ok ? v.esito : 'male'}">${ok ? `${ic(v.esito.toLowerCase())} ${v.esito}` : 'Non riesce'}</p><p>${esc(ok ? esito : v.fallita + '. Paghi 1 Energeno.')}</p>${ok && costo ? `<p class="costo">Costo <b>${esc(costo)}</b></p>` : ''}${v.cd ? `<p class="cd giu">${ic('cd-meno')} AKA rilanciato</p>` : ''}
   ${v.cdPiu && !v.cdp ? `<div class="cd su brilla">${ic('cd-piu')} <span>${esc(v.cdPiu)}</span>${bt('Rilancia AK', { t: 'rilancia', dado: 'ak' }, 'ak')}${bt('Rilancia KA', { t: 'rilancia', dado: 'ka' }, 'ka')}</div>` : ''}
@@ -326,13 +354,16 @@ function foglioProva(p) {
 function foglioScelta(p) {
   const s = p.scelta; if (s.t === 'distanza') return `<div class="fg lancio" role="dialog" aria-modal="true"><h2>${s.tra?.join() === '1,3' ? 'Vicino o lontano?' : 'A che distanza ti fermi?'}</h2>${(s.tra || [1, 2, 3]).map(n => bt(`${n} · ${LONTANO[n]}`, { t: 'scegli', n })).join('')}</div>`;
   if (s.t === 'posto') return `<div class="fg lancio posto" role="dialog" aria-modal="true"><h2>I posti sono pieni</h2><p>Hai raccolto</p><div class="token grande">${foto('risorse', s.codice, '')}</div><p><b>${esc(T.db.Rametti.find(r => r.Codice === s.codice)?.Topic || s.codice)}</b>, ${s.n} unità</p><p>Quale risorsa lasci per farle posto?</p><div class="cambi">${p.risorse.map(r => `<button ${A({ t: 'scegli', via: r.codice })}><span class="token">${foto('risorse', r.codice, '')}</span><b>${esc(r.nome)}</b><small>${r.n} unità</small></button>`).join('')}</div>${bt('Non la prendo', { t: 'scegli', cosa: 'basta' }, 'piano')}</div>`;
+  if (s.t === 'congeda') return `<div class="fg lancio" role="dialog" aria-modal="true"><h2>Chi lascia l'area?</h2>${p.entita.filter(e => s.ent.includes(e.id)).map(e => bt(esc(e.nome), { t: 'scegli', ent: e.id })).join('')}${bt('Tutte', { t: 'scegli', cosa: 'tutte' }, 'oro')}${bt('Basta così', { t: 'scegli', cosa: 'basta' }, 'piano')}</div>`;
   if (s.t === 'stile') return `<div class="fg lancio" role="dialog" aria-modal="true"><h2>Quale effetto vuoi?</h2>${s.opz.map((o, n) => bt(esc(o), { t: 'scegli', n })).join('')}</div>`;
   if (s.posa) { const t = p.repertorio.find(x => x.id === s.posa); return `<div class="fg lancio" role="dialog" aria-modal="true">${nuvola(soggetto(s.codice, t?.nome || ''))}<h2>Dove metti ${esc(t?.nome || s.codice)}?</h2><p>Il Guizzo è pieno. ${s.n > 0 ? 'Le Nozioni vanno solo sui Topic nel Guizzo: se lo metti lì puoi prendere anche la Nozione.' : 'Nel Guizzo può ricevere Nozioni.'}</p><div class="prese">${[0, 1].map(i => bt(`${ic(p.guizzo[i]?.t === 'mossa' ? 'dx-mossa' : 'dx-topic')}Nel Guizzo, al posto di «${esc(p.guizzo[i]?.titolo || p.guizzo[i]?.nome || '')}»`, { t: 'scegli', cosa: 'guizzo', i }, 'oro')).join('')}${bt('Nel Repertorio', { t: 'scegli', cosa: 'repertorio' }, 'piano')}</div></div>`; }
   const ha = [...p.guizzo, ...p.repertorio].some(t => t?.codice === s.codice), qui = M.nelGuizzo(p, s.codice), ist = T.db['Abilità'].find(a => a.Tipo === 'Istinto' && a.Codice === s.codice);
   return `<div class="fg lancio" role="dialog" aria-modal="true">${nuvola(soggetto(s.codice, M.codiciAttivi(T.db, p).find(c => c.codice === s.codice)?.da || ''))}<h2>${s.codice}: scegli ${s.n > 1 ? s.n + ' cose' : 'una cosa'}</h2><div class="prese">${bt(`${ic('dx-topic')}Il Topic`, { t: 'scegli', cosa: 'topic' }, 'oro', ha || s.fatte.includes('topic'))}${ist ? bt(`${ic('dx-abilita')}Istinto ${ist.Nome}`, { t: 'scegli', cosa: 'istinto' }, 'oro', [...p.mano, p.slot, ...p.onirux].includes(ist.Nome)) : ''}${bt(`${ic('nozione')}1 Nozione`, { t: 'scegli', cosa: 'nozione' }, 'oro', !qui || s.fatte.includes('nozione'))}</div>${ha && !qui ? '<p class="allarme">Il Topic è nel Repertorio. Le Nozioni vanno solo sui Topic nel Guizzo, quindi portalo lì prima di Interiorizzare di nuovo.</p>' : ''}${bt('Basta così', { t: 'scegli', cosa: 'basta' }, 'piano')}</div>`;
 }
 function foglioColpi(c) {
-  return `<div class="fg lancio fresco" role="dialog" aria-modal="true"><h2>${c.mossa} su ${c.nome}</h2><div class="colpi">${c.dadi.map((d, i) => `<span class="${c.esiti[i]}">${dado(6, d, 'gira')}<small>${{ faccia: '+1 danno', fermo: 'fermato', costo: '−1 En.', nero: 'soglia −1', sei: 'effetto' }[c.esiti[i]]}</small></span>`).join('')}</div><div class="dopo"><p class="sub">Fa danno ogni dado che copre una faccia della Mossa: ${esc(c.facce)}. Gli altri da 1 a 4 costano 1 Energeno. Il 5 abbassa di 1 la soglia di fuga, il 6 attiva l'effetto.</p><table class="conto">${(c.conto || []).map(([n, t]) => `<tr><td>${esc(t)}</td><td>${n < 0 ? '−' + -n : '+' + n}</td></tr>`).join('')}<tr class="tot"><td>Danni di questo attacco</td><td>${c.danni}</td></tr></table><p>${c.nome} ha ${c.tot} danni in tutto. La sua soglia di fuga è ${c.nero}.</p>${c.esito ? `<p><b>${esc(c.esito)}</b></p>` : ''}<button class="bt oro" data-colpi>Continua</button></div></div>`;
+  const righe = (c.conto || []).map(([n, t]) => `<tr><td>${esc(t)}</td><td>${n < 0 ? '−' + -n : '+' + n}</td></tr>`).join('');
+  if (c.difesa) return `<div class="fg lancio fresco" role="dialog" aria-modal="true"><h2>Ti difendi con ${c.mossa}</h2><div class="colpi">${c.dadi.map((d, i) => `<span class="${c.esiti[i] === 'para' ? 'faccia' : c.esiti[i] === 'costo' ? 'costo' : 'fermo'}">${dado(6, d, 'gira')}<small>${{ para: 'para', costo: '−1 En.' }[c.esiti[i]] || 'niente'}</small></span>`).join('')}</div><div class="dopo"><p class="sub">Para ogni dado che copre una faccia della Mossa: ${esc(c.facce)}. Gli altri da 1 a 4 costano 1 Energeno.</p><table class="conto">${righe}<tr class="tot"><td>Danni che puoi fermare</td><td>${c.danni}</td></tr></table>${c.completa ? '<p>La Mossa è completa.</p>' : ''}<p>I dadi restano sulla carta fino al tuo prossimo turno.</p><button class="bt oro" data-colpi>Continua</button></div></div>`;
+  return `<div class="fg lancio fresco" role="dialog" aria-modal="true"><h2>${c.mossa} su ${c.nome}</h2><div class="colpi">${c.dadi.map((d, i) => `<span class="${c.esiti[i]}">${dado(6, d, 'gira')}<small>${{ faccia: '+1 danno', fermo: 'fermato', costo: '−1 En.', nero: 'soglia −1', sei: 'effetto' }[c.esiti[i]]}</small></span>`).join('')}</div><div class="dopo"><p class="sub">Fa danno ogni dado che copre una faccia della Mossa: ${esc(c.facce)}. Gli altri da 1 a 4 costano 1 Energeno. Il 5 abbassa di 1 la soglia di fuga, il 6 attiva l'effetto.</p><table class="conto">${righe}<tr class="tot"><td>Danni di questo attacco</td><td>${c.danni}</td></tr></table><p>${c.nome} ha ${c.tot} danni in tutto. La sua soglia di fuga è ${c.nero}.</p>${c.esito ? `<p><b>${esc(c.esito)}</b></p>` : ''}<button class="bt oro" data-colpi>Continua</button></div></div>`;
 }
 let foglioUguale;
 export function disegnaFoglio() {
@@ -390,9 +421,10 @@ function indica(h, dove, foglio) {
   const uno = q => [...dove.querySelectorAll(q)].find(e => !e.disabled), at = (k, v) => `[data-${k}="${CSS.escape(v)}"]`;
   for (const x of h.passi.toReversed()) {
     if (x.tenendo ? x.tenendo !== T.ui.presa : x.presa && T.ui.presa) continue;
-    const el = uno(x.f ? at('f', JSON.stringify(x.f)) : x.a ? at('a', JSON.stringify(x.a)) : x.g ? at('g', x.g) : at('presa', x.presa)); if (el) return { el, testo: x.testo };
+    if (x.conExtra >= 0 && x.conExtra !== (T.ui.extra || 0)) continue;
+    const el = uno(x.f ? at('f', JSON.stringify(x.f)) : x.a ? at('a', JSON.stringify(x.a)) : x.g ? at('g', x.g) : x.mossa >= 0 ? at('mossa', String(x.mossa)) : x.extra ? at('extra', String(x.extra)) : at('presa', x.presa)); if (el) return { el, testo: x.testo };
   }
-  if (!foglio || ['passo', 'segui', 'cambio', 'libro', 'menu', 'musica', 'invita', 'topic', 'frase', 'ambiente'].includes(T.ui.foglio?.[0])) return null;
+  if (!foglio || ['passo', 'segui', 'cambio', 'libro', 'menu', 'musica', 'invita', 'topic', 'frase', 'ambiente', 'bioma', 'ricette'].includes(T.ui.foglio?.[0])) return null;
   const el = uno('[data-colpi]') || uno('[data-chiudi]'); return el && { el, testo: 'colpi' in el.dataset ? 'Tocca «Continua».' : 'Chiudi questa scheda.' };
 }
 export function colloca() {

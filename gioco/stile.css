@@ -254,3 +254,11 @@ textarea{width:100%;border:2px solid var(--viola);border-radius:12px;padding:10p
 .ingr{display:flex;gap:5px}.ingr i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:800 14px var(--testo);background:#e6d9b8;color:#1e2436}.ingr i.AK{background:#cfdcff}.ingr i.KA{background:#ffd3c8}.ingr .ic{width:18px;height:18px}
 .f-ricette details{margin:0}summary.ric{list-style:none;cursor:pointer;box-sizing:border-box}summary.ric::-webkit-details-marker{display:none}summary.ric:before{content:none!important}
 .ric.velata{background:#efe4c8;border-style:dashed}.ric.velata .fig{filter:blur(5px) grayscale(.8);opacity:.45}.ric.velata b,.ric.velata small{opacity:.85}.approfondisci{display:flex;gap:10px;background:#e8dcf6;border-radius:12px;padding:10px 12px;margin:-2px 0 10px}.approfondisci .ic{flex:none;width:26px;height:26px}
+/* luogo e bioma si toccano */
+.luogo{right:74px;display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}.luogo button{pointer-events:auto;color:inherit;text-shadow:inherit;text-align:left;padding:0;background:none;border:0}.luogo .bioma{display:flex;align-items:center;gap:4px;min-height:30px;padding:2px 9px;border-radius:15px;background:#1e2436d9;border:1.5px solid var(--ottone);font:700 12.5px var(--testo);white-space:nowrap}
+.luogo .scudo{display:flex;align-items:center;gap:5px;background:#1e2436f2;border:2px solid #8fb6ff;border-radius:12px;padding:3px 9px;font:700 12.5px var(--testo);color:#dce7ff}
+.intento{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);width:max-content;max-width:150px;background:#fff0c4;color:#1e2436;border-radius:8px;padding:2px 7px;font:700 11.5px/1.2 var(--testo);z-index:3}
+.percorso{display:grid;width:100%;margin:8px 0}.percorso small{font:600 13px var(--testo)}
+.mossa-e .cartona.piccola{width:110px;margin:auto}
+.nuova .conto .tot td{color:#8a4b00}.nuova .conto td{border-color:#0002}
+.casa0 select{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:2px solid #7d5a3a;background:#120d0a;color:#fffaf0;font:600 16px var(--testo)}

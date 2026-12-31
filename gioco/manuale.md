@@ -53,10 +53,12 @@ I cubi rossi sono la **Fatica** e occupano il posto degli Energeni.
 A fine turno puoi recuperare. Lanci un D12, riprendi altrettanti Energeni e metti 1 Fatica. Con 5 Fatiche sei **Esausto** e puoi solo riposare.
 
 ## zone · Le zone
-Parole: Variante, Impervia, Sosta, E20
+Parole: Variante, Impervia, Sosta, E20, bioma
 - :zona-variante: **Variante**: il luogo vive. A inizio turno lanci l'E20 e può entrare qualcuno. Da qui parti per gli altri ambienti.
 - :zona-ostacolo: **Impervia**: il luogo resiste. L'E20 è più duro, ma da qui parti per gli altri ambienti e superi gli ostacoli.
 - :zona-sosta: **Sosta**: il luogo accoglie. Niente E20. Da qui riposi ed entri negli edifici, ma non parti per altri ambienti.
+Tocca il nome del bioma, sotto quello dell'ambiente, per leggere tutte le caselle dell'E20. L'ultima uscita è evidenziata.
+Se più giocatori sono nello stesso ambiente, o nello stesso edificio, il primo che comincia il turno lancia l'E20 e il numero vale per tutti fino alla fine del giro. Ognuno lo legge sulla riga della propria zona.
 
 ## percorrere · Percorrere
 Parole: spostarsi, viaggiare, seguire
@@ -83,6 +85,7 @@ Sul tavolo le Entità a distanza 3 sono in alto, a 2 a metà, a 1 in basso.
 - **2, vicina**: puoi conversare e usare Mosse di Distanza. È la più comoda per conversare a lungo.
 - **3, lontana**: non è ingaggiata.
 Ti sposti con **Presenza**. AK muove di 1. Con KA scegli tra a contatto, distanza 1, e lontano, distanza 3. AKA dove vuoi. Se hai 2 o più Entità ingaggiate puoi allontanarti da tutte con una sola Prova.
+Con un'Entità già a distanza 3 Presenza la fa uscire dalla tua area. Con una sola Prova scegli quante vuoi tra quelle a distanza 3.
 
 ## entita · Le Entità
 Parole: Pazienza, dado, comportamento, neutra, turno delle Entità, vita
@@ -174,6 +177,22 @@ Parole: Ricetta, Banco, Tier, cariche, Morsa, Mano Ferma
 Servono la Ricetta, il suo Banco, l'Abilità di quel Banco e una risorsa per ogni Famiglia. Tocca la Ricetta e poi **Lavora**. A ogni turno fai una Prova e lavori una o due risorse.
 Il **Tier** dipende dalla Rarità delle risorse, dai poli giusti e da almeno un AKA. Dice quante cariche ha l'oggetto.
 
+## trattare · Trattare una risorsa
+Parole: trattamento, Essenza, polo, Banco, Focolare
+Serve la Conoscenza che spiega come trattarla e il Banco giusto. Tocca la risorsa, poi **Tratta**. È un'azione, senza Prova.
+La risorsa passa al polo opposto e cambia Essenza. Alcuni trattamenti consumano 1 unità di un'altra Famiglia.
+
+## gara · La gara di cucina
+Parole: Nespolata, punti, giuria, Orti
+La gara comincia quando tutti hanno completato l'Aspirazione che la apre, e si chiude al terzo avanzamento del Ciclo. Per presentare il piatto devi essere agli Orti in quel momento.
+Un piatto vale 1 punto per ogni Tier, +3 con l'Essenza Soave, +2 con il Polline Dorato, −3 con l'Essenza Calda. A parità vince chi lo ha finito prima.
+Da soli gareggi contro Pollone, che fa 2 punti.
+
+## ciclo · Il Ciclo
+Parole: fase, Linfa, Meteo, avanzare
+Il Ciclo avanza quando hanno riposato tutti: di 1 fase dopo una Siesta, di 2 dopo una Dormita.
+Alcune risorse si raccolgono in una fase sola, e Quercis cambia ambiente a ogni fase. La fase è scritta in alto a sinistra, oppure nel menu.
+
 ## combattere · Combattere
 Parole: Colpi, Mossa, D6, facce, spade, incastro, fuga, Esausta
 Serve una Mossa nel Guizzo. Tocca le spade sotto l'Entità. Le Mosse di Contatto vogliono la distanza 1.
@@ -184,6 +203,26 @@ Lanci un D6 per ogni Energeno nella seconda fila, più gli Extra che aggiungi.
 - **6**: attiva l'effetto della Mossa, se hai coperto almeno una faccia.
 Se copri tutte le facce aggiungi 1 danno per ogni dado lanciato.
 Quando i danni bastano, l'Entità lancia il suo dado. Se non supera i danni, fugge. Una Mossa completa contro chi fugge lo rende Esausto.
+
+## stili · Gli Stili
+Parole: Stile, Istintiva, Rampicante, Slot Abilità
+Ogni Mossa è Istintiva oppure appartiene a uno Stile. Una Mossa Istintiva si usa sempre. Le altre vogliono la carta del loro Stile nello Slot Abilità.
+Usare la carta Stile è una Prova che non spende la tua azione. Mette la carta nello Slot e dà un effetto ai prossimi Colpi. Con AKA scegli tu quale dei due.
+
+## difendersi · Difendersi
+Parole: Mossa difensiva, difesa, parare
+Una Mossa difensiva non ha bersaglio. Tocca la carta nel Guizzo e scegli **Difenditi**.
+I dadi che coprono una faccia restano sulla carta fino al tuo prossimo turno. Ognuno ferma i danni dei tipi scritti sulla Mossa.
+Se copri tutte le facce la Mossa è completa e ferma anche la Condizione che accompagna il danno.
+Con 1 Energeno Extra puoi difenderti e attaccare nello stesso turno.
+
+## sfidanti · Gli Sfidanti
+Parole: Sfidante, Aringo, torneo, Armatura, Reattiva, vacilla
+Uno Sfidante non fugge. Quando i danni bastano vacilla, e una Mossa completa lo rende Esausto.
+Se riposi esce, ma conserva i danni. Lo ritrovi nell'Aringo come lo hai lasciato.
+- **Armatura**: i dadi con quei numeri coprono la faccia ma non fanno danno.
+- **Reattiva**: un'Entità Reattiva ostile mostra a inizio turno che cosa farà. Lo fa a fine turno.
+- **Fulminea**: agisce a inizio turno, prima di te.
 
 ## riposo · Riposare
 Parole: Siesta, Dormita, Ciclo, Ospitale, Selvatico, Angusto, Malsano
