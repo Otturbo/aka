@@ -104,7 +104,7 @@ Fonte unica dei dati delle carte della Nespula: da qui si generano la companion 
 
 | Nome | Categoria | Tratto 1 | Tratto 2 | Effetto 1 | Effetto 2 | Banco | Ricetta (Famiglie) | _Base | _Fonte |
 |---|---|---|---|---|---|---|---|---|---|
-| Bastone da Sentinella | Attrezzo | Bastone | Rigenerante | CD+ a Percorrere. |  | Fucina | Struttura KA · Filo AK · Legante KA | SI | Aspirazione Primaria. Apre la Soglia (Regola Locale 7). / Arma dello Stile della Sentinella: le cariche sono i rilanci dei Colpi. / Con un'Essenza Calda ignora l'Armatura di Ceppo. |
+| Bastone da Sentinella | Attrezzo | Bastone | Riparabile | Spendi 1 carica: CD+ a Percorrere. |  | Fucina | Struttura KA · Filo AK · Legante KA | SI | Aspirazione Primaria. Apre la Soglia (Regola Locale 7). / Arma dello Stile della Sentinella: le cariche sono i rilanci dei Colpi. / Con un'Essenza Calda ignora l'Armatura di Ceppo. |
 | Zuppa di Radicelle | Nutriente |  | Esauribile | Soglia: 2. |  | Focolare | Polpa AK · Fluido · Polvere |  | Primo nutriente. Insegna Digestione e porzioni. Ricetta: Zolla, Coltivatori, Topic «Il Tepore» A03. |
 | Bulbo al Tepore | Nutriente |  | Esauribile | Soglia: 3. | Quando lo consumi: Contuso −1. | Focolare | Polpa AK · Polpa AK · Polvere KA |  | Ricetta: Topic «Il Tepore» A03, Conoscenza 2. |
 | Nespolata | Nutriente | Piatto da gara | Esauribile | Soglia: 4. | Quando la consumi: Avvilito −1. | Focolare | Polpa AK · Legante AK · Polvere AK |  | È il piatto della gara di cucina: punteggio più sotto. / Palato Fine con KA lavora, ma toglie 1 Tier, una volta sola. |
@@ -195,5 +195,6 @@ Fonte unica dei dati delle carte della Nespula: da qui si generano la companion 
 | 2026-12-29 | Set di dadi | Abilità, Rametti, Ciclo | Una sola conseguenza per esito: colonne Conseguenza AK e Conseguenza KA al posto di Gratis. Confidenza alza la Pazienza iniziale di 2. |
 | 2026-12-30 | Gioco web | Condizioni · Appiccicoso e Sopraffatto; Entità · Tritumo; Biomi · Radice Profonda e Humus; Territorio | Appiccicoso parte da 2. Sopraffatto scende di 1 a ogni turno. Il Tritumo neutrale con 3 si allontana. Entrano meno Tritumi. |
 | 2026-12-31 | Gioco web | Abilità · Presenza | Con KA si sceglie tra distanza 1 e distanza 3, qualunque sia la direzione dichiarata. |
-| 2026-12-31 | Gioco web | Oggetti · Bastone da Sentinella | Dà CD+ a Percorrere, senza spendere cariche. |
+| 2026-12-31 | Gioco web | Oggetti · Bastone da Sentinella | 1 carica dà CD+ a Percorrere. Da Rigenerante a Riparabile: si ricarica con la Resina di Gemma. |
 | 2026-12-31 | Gioco web | Aspirazioni · Stretto è il passaggio | Vale in tutto il Capillare: i Tritumi entrano in Zona Variante (Humus), non in Zona Impervia (Coltura). |
+| 2026-12-31 | Gioco web | Rametti · Bastone da Sentinella | Nuova Conoscenza libera (1 Nozione): si ricarica con la Resina di Gemma. |

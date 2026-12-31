@@ -44,7 +44,7 @@ Dopo il lancio puoi pagare tanti Energeni quanta è la differenza fra i due dadi
 Parole: rilancio, vantaggio, svantaggio
 - :cd-piu: **CD+**: dopo il lancio puoi rilanciare uno dei due dadi.
 - :cd-meno: **CD−**: se esce AKA, un dado si rilancia.
-Quando li hai tutti e due si annullano. Un CD+ arriva per esempio da un'Entità nella tua area che aiuta la raccolta, dal Bastone da Sentinella quando usi Percorrere, o da un compagno che ha superato un ostacolo con AKA. Un CD− arriva da alcune Condizioni.
+Quando li hai tutti e due si annullano. Un CD+ arriva per esempio da un'Entità nella tua area che aiuta la raccolta, da un oggetto che spende 1 carica, come il Bastone da Sentinella con Percorrere, o da un compagno che ha superato un ostacolo con AKA. Un CD− arriva da alcune Condizioni.
 
 ## energeni · Energeni, Extra e Fatica
 Parole: cubi, recuperare, D12, seconda fila, Esausto
@@ -178,6 +178,7 @@ Sulla fascia **Donazione** puoi donare tutte le risorse che vuoi, in ogni edific
 Parole: Ricetta, Banco, Tier, cariche, Morsa, Mano Ferma
 Servono la Ricetta, il suo Banco, l'Abilità di quel Banco e una risorsa per ogni Famiglia. Tocca la Ricetta e poi **Lavora**. A ogni turno fai una Prova e lavori una o due risorse.
 Il **Tier** dipende dalla Rarità delle risorse, dai poli giusti e da almeno un AKA. Dice quante cariche ha l'oggetto.
+Le cariche si spendono per l'effetto scritto sulla carta. Il **Bastone da Sentinella** ne spende 1 per rilanciare un dado di Percorrere. Si ricarica con la Resina di Gemma, dopo aver preso la Conoscenza che lo spiega dal suo Topic. Tocca l'oggetto per farlo, ovunque ti trovi e senza spendere l'azione.
 
 ## trattare · Trattare una risorsa
 Parole: trattamento, Essenza, polo, Banco, Focolare
@@ -230,7 +231,7 @@ Se riposi esce, ma conserva i danni. Lo ritrovi nell'Aringo come lo hai lasciato
 Parole: Siesta, Dormita, Ciclo, Ospitale, Selvatico, Angusto, Malsano
 Si riposa in Zona di Sosta. Da Esausto puoi farlo ovunque.
 Con un'Entità ingaggiata, a distanza 1 o 2, non puoi riposare. Prima allontanati. Se sei Esausto riposi comunque. Quando riposi tutte le Entità lasciano la tua area.
-- **Siesta**: scegli 2 cose tra togliere 4 Fatiche, curare 1 Condizione e ricaricare un oggetto.
+- **Siesta**: scegli 2 cose tra togliere 4 Fatiche, curare 1 Condizione e ricaricare un oggetto Rigenerante.
 - **Dormita**: toglie tutte le Fatiche, riempie gli Energeni, toglie le Lievi e stabilizza le Letali.
 Tocca lo sfondo dell'ambiente per aprire la sua carta e leggere come si riposa. In un ambiente Selvatico un E20 può interrompere il Riposo. In uno Angusto serve un Giaciglio, in uno Malsano una Luce.
 Il Ciclo avanza quando hanno riposato tutti. Se non vuoi aspettare gli altri tocca **Svegliati**: torni a giocare dal giro dopo e il tuo Riposo conta lo stesso per il Ciclo.

@@ -131,7 +131,7 @@ function ingresso() {
 }
 const chiudi = () => { ui.foglio = null; disegnaFoglio(); };
 // Azioni che lasciano aperto il foglio da cui partono.
-const RESTA = ['ritocca', 'passo', 'nozione', 'piano', 'riscuoti', 'scegli', 'guida', 'lascia', 'dona'];
+const RESTA = ['ritocca', 'passo', 'nozione', 'piano', 'riscuoti', 'scegli', 'guida', 'lascia', 'dona', 'ricarica'];
 document.addEventListener('submit', e => e.preventDefault());
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && T.S) chiudi(); });
 document.addEventListener('input', e => {

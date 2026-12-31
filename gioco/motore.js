@@ -435,9 +435,12 @@ function valuta(db, p, v) {
 // Da dove arriva un CD+ su questa Abilità, se c'è: un'Entità che aiuta la raccolta, o un compagno che ha passato l'ostacolo con AKA.
 export function vantaggio(S, db, p, r) {
   const e = r.Tipo === 'Raccolta' && p.entita.find(e => db.trova('Entità', e.nome).Tratti.match(/Raccolta ([^·]+?) CD\+/)?.[1].includes(r.Famiglia));
-  const o = Object.values(p.equip).find(o => o && o.danni < Math.max(1, o.tier) && db.trova('Oggetti', o.nome)['Effetto 1'].includes(`CD+ a ${r.Nome}.`));
-  return e || o ? `${(e || o).nome} ti aiuta` : p.scia?.codice === r.Codice && S.giro <= p.scia.giro + 1 ? 'Segui chi è già passato' : '';
+  return e ? `${e.nome} ti aiuta` : p.scia?.codice === r.Codice && S.giro <= p.scia.giro + 1 ? 'Segui chi è già passato' : '';
 }
+// L'oggetto che con 1 carica dà CD+ a questa Abilità. La carica si spende solo se si rilancia.
+export const spinta = (db, p, r) => Object.values(p.equip).find(o => o?.cariche > 0 && o.danni < Math.max(1, o.tier) && db.trova('Oggetti', o.nome)['Effetto 1'] === `Spendi 1 carica: CD+ a ${r.Nome}.`);
+// Con che cosa si ricarica un oggetto, se lo si è scoperto: lo dice una Conoscenza del suo Topic.
+export const ricaricaCon = (db, p, o) => { const c = db.Rametti.find(k => k.Topic === o.nome && /^Ricarica: /.test(k.Conoscenza)); return c && { cod: c.Codice, risorsa: c.Conoscenza.match(/1 unità di (.+?) aggiunge/)[1], sa: conoscenze(p).includes(c.Conoscenza) }; };
 function prova(S, db, p, carta, per) {
   const r = db.trova('Abilità', carta), blocco = effettoSu(db, p, new RegExp('Non puoi usare ' + r.Categoria));
   if (blocco && r.Tipo !== 'Istinto') return `${blocco.nome}: non puoi usare ${r.Categoria}.`;
@@ -447,6 +450,7 @@ function prova(S, db, p, carta, per) {
   }
   const v = { carta, per, ak: tira(facce(POLI[p.ak])), ka: tira(facce(POLI[p.ka])), dadi: [POLI[p.ak], POLI[p.ka]], colmata: false, cd: '' };
   const piu = vantaggio(S, db, p, r); if (piu && !effettoSu(db, p, new RegExp('CD− a ' + r.Categoria))) v.cdPiu = piu;
+  else if (!piu && !effettoSu(db, p, new RegExp('CD− a ' + r.Categoria)) && spinta(db, p, r)) { v.oggetto = spinta(db, p, r).nome; v.cdPiu = `${v.oggetto}: rilanci con 1 carica`; }
   const voluto = forza(db, p, carta), A = facce(v.dadi[0]), K = facce(v.dadi[1]), m = Math.min(A, K);
   if (voluto === 'AK') { v.ak = A; v.ka = lim(v.ka, 1, A - 1); } else if (voluto === 'KA') { v.ka = K; v.ak = lim(v.ak, 1, K - 1); }
   else if (voluto === 'AKA') v.ak = v.ka = tira(m);
@@ -797,7 +801,7 @@ const AZIONI = {
     const x = Math.min(p.extra, d); p.extra -= x; p.energeni -= d - x; // prima gli Extra, poi i normali
     v.colmata = true; valuta(db, p, v);
   },
-  rilancia(S, db, p, a) { const v = p.prova; if (!v || v.cdp) return; v.colmata = false; const k = a.dado === 'ka' ? 'ka' : 'ak'; v[k] = tira(facce(v.dadi[k === 'ak' ? 0 : 1])); v.cdp = true; valuta(db, p, v); },
+  rilancia(S, db, p, a) { const v = p.prova; if (!v || v.cdp) return; const o = v.oggetto && Object.values(p.equip).find(o => o?.nome === v.oggetto); if (o) { o.cariche--; scrivi(S, p, `spende 1 carica di ${o.nome}`); } v.colmata = false; const k = a.dado === 'ka' ? 'ka' : 'ak'; v[k] = tira(facce(v.dadi[k === 'ak' ? 0 : 1])); v.cdp = true; valuta(db, p, v); },
   accetta(S, db, p) { if (p.prova) risolvi(S, db, p); },
   scegli(S, db, p, a) {
     const s = p.scelta; if (!s) return;
@@ -875,6 +879,11 @@ const AZIONI = {
     const v = pianoDi(p); if (v.mano.join() === p.mano.join()) p.piano = null;
   },
   carica(S, db, p, a) { const o = p.equip[a.cat]; if (!o || o.cariche < 1) return; o.cariche--; scrivi(S, p, `spende 1 carica di ${o.nome}`); },
+  ricarica(S, db, p, a) {
+    const o = p.equip[a.cat], c = o && ricaricaCon(db, p, o), r = c && p.risorse.find(r => r.nome === c.risorsa); if (p.fase !== 'azione') return 'Si ricarica nel tuo turno.';
+    if (!c?.sa) return 'Non sai ancora come ricaricarlo.'; if (!r) return `Serve 1 unità di ${c.risorsa}.`; if (o.cariche >= o.tier - o.danni) return 'Ha già tutte le cariche.';
+    o.cariche++; r.n--; p.risorse = p.risorse.filter(r => r.n > 0); scrivi(S, p, `ricarica ${o.nome} con 1 ${r.nome}`); evento(S, p, { t: 'scambio', codice: r.codice, n: 1 });
+  },
   lascia(S, db, p, a) { const r = p.risorse.find(r => r.codice === a.codice); if (a.uno && r?.n > 1) { r.n--; return; } p.risorse = p.risorse.filter(r => r.codice !== a.codice); },
   // Regola del cartone: ogni numero si può correggere a mano. Lo legge tutto il tavolo nel diario.
   ritocca(S, db, p, a) {

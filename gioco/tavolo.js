@@ -207,7 +207,7 @@ const FOGLI = {
     else if (r.Tipo === 'Istinto') u = M.uscite(T.db, p.amb).filter(x => x.ost?.codice === r.Codice).map(x => usa(`Supera l'ostacolo verso ${ambN(x.a)}`, { t: 'vai', amb: x.a }, 'usa')).join('');
     else if (r.Tipo === 'Banco') u = [...p.guizzo, ...p.repertorio].filter(t => t?.ricetta).map(t => usa(`Lavora ${t.nome}`, { t: 'lavora', topic: t.id }, 'usa')).join('');
     else u = usa(r.Tipo === 'Raccolta' ? 'Raccogli' : 'Usa', { t: 'gioca', nome }, 'usa');
-    const cd = r.Tipo && M.vantaggio(T.S, T.db, p, r);
+    const o = r.Tipo && M.spinta(T.db, p, r), cd = r.Tipo && M.vantaggio(T.S, T.db, p, r) || (o ? `Dopo il lancio puoi rilanciare un dado con 1 carica di ${o.nome}. Ne ha ${o.cariche}.` : '');
     return `<button class="chiudi" data-chiudi aria-label="Chiudi">×</button><div class="aperta">${carta('abilita', nome)}<div><ul class="requisiti">${q.map(x => `<li class="${x.ok ? 'si' : 'no'}">${esc(x.testo)}</li>`).join('')}</ul>${cd ? `<p class="cd su">${ic('cd-piu')} ${esc(cd)}</p>` : ''}${u}</div></div>${p.mano.includes(nome) ? `<button class="bt piano" ${F('onirux')}>Apri l'Onirux</button>` : ''}`;
   },
   topic(p, id) {
@@ -247,7 +247,7 @@ const FOGLI = {
     const v = p[k];
     return testa(k === 'repertorio' ? 'Repertorio' : 'Arsenale', v.length ? 'Dalla prima che arriva all\'ultima' : 'Il mazzo è vuoto', 'guizzo') + `<ol class="pila">${v.map((c, n) => `<li><span class="num">${n + 1}ª</span>${c.t === 'topic' ? topicMini(c, F('topic', c.id), '', c.codice) : mini('mosse', c.nome, c.nome, '')}<span>${[0, 1].map(i => bt(p.guizzo[i] ? `Al posto di ${esc(p.guizzo[i].titolo || p.guizzo[i].nome)}` : `Nel Guizzo ${i + 1}`, { t: 'guizzo', i, da: k, k: n }, 'piano')).join('')}</span></li>`).join('')}</ol>${v.length ? `<p class="sub">${costoCarte(p, 'guizzo')}</p>` : ''}`;
   },
-  oggetto(p, cat) { const o = p.equip[cat]; if (!o) return; const r = T.db.trova('Oggetti', o.nome); return testa(o.nome, `${cat}, Tier ${o.tier}. Cariche ${o.cariche}`) + carta('oggetti', o.nome) + `<p>${esc(r['Effetto 1'])}</p>` + (/carica/.test(r['Effetto 1']) ? bt('Spendi 1 carica', { t: 'carica', cat }, 'oro', !o.cariche) : ''); },
+  oggetto(p, cat) { const o = p.equip[cat]; if (!o) return; const r = T.db.trova('Oggetti', o.nome); return testa(o.nome, `${cat}, Tier ${o.tier}. Cariche ${o.cariche}`) + carta('oggetti', o.nome) + `<p>${esc(r['Effetto 1'])}</p>` + (/CD\+ a/.test(r['Effetto 1']) ? '<p class="sub">La carica si spende dopo il lancio, se scegli di rilanciare.</p>' : /carica/.test(r['Effetto 1']) ? bt('Spendi 1 carica', { t: 'carica', cat }, 'oro', !o.cariche) : '') + ricarica(p, o, cat); },
   risorsa(p, cod) { const r = p.risorse.find(x => x.codice === cod); if (!r) return; return testa(esc(r.nome), `${r.n} unità · ${r.fam} · ${r.rar} · ${r.ess} · polo ${r.polo}`, 'risorse') + carta('risorse', cod) + tratta(p, r) + (r.n > 1 ? bt('Lascia 1 unità', { t: 'lascia', codice: cod, uno: true }) : '') + bt(r.n > 1 ? `Lascia tutte e ${r.n}` : 'Lascia questa risorsa', { t: 'lascia', codice: cod }, 'ka') + mano(pm('Unità', r.n, 'risorsa', cod)); },
   // La tabella dell'E20 del bioma, con la casella dell'ultimo lancio fatto qui.
   bioma(p) {
@@ -280,7 +280,7 @@ const FOGLI = {
   },
   riposo(p) {
     const s = T.ui.siesta ||= ['fatica'], o = (k, t) => `<button class="bt ${s.includes(k) ? '' : 'piano'}" data-siesta="${k}" aria-pressed="${s.includes(k)}">${t}</button>`;
-    return testa('Riposo', `${ambN(p.amb)} è un ambiente ${T.db.amb(p.amb).Tipo}. ${esc(T.db.amb(p.amb)['Campo Base'])}`, 'riposo') + (!M.esausto(p) && p.entita.some(e => e.dist < 3) ? `<p class="allarme">Con un'Entità ingaggiata non puoi riposare. Allontanati a distanza 3.</p><button class="bt oro" ${F('carta', 'Presenza')}>Usa Presenza</button>` : p.entita.length ? '<p>Le Entità nella tua area se ne andranno.</p>' : '') + `<h3>Dormita</h3><p>Togli tutte le Fatiche, riempi gli Energeni, togli le Lievi e stabilizza le Letali.</p>${bt('Dormi', { t: 'riposa', lungo: true }, 'oro')}<h3>Siesta, scegli 2 cose</h3>${o('fatica', 'Togli 4 Fatiche')}${o('condizione', 'Cura 1 Condizione')}${o('oggetto', "Ricarica l'oggetto")}<p>${bt('Fai la Siesta', { t: 'riposa', opz: s }, '', !s.length)}</p>`;
+    return testa('Riposo', `${ambN(p.amb)} è un ambiente ${T.db.amb(p.amb).Tipo}. ${esc(T.db.amb(p.amb)['Campo Base'])}`, 'riposo') + (!M.esausto(p) && p.entita.some(e => e.dist < 3) ? `<p class="allarme">Con un'Entità ingaggiata non puoi riposare. Allontanati a distanza 3.</p><button class="bt oro" ${F('carta', 'Presenza')}>Usa Presenza</button>` : p.entita.length ? '<p>Le Entità nella tua area se ne andranno.</p>' : '') + `<h3>Dormita</h3><p>Togli tutte le Fatiche, riempi gli Energeni, togli le Lievi e stabilizza le Letali.</p>${bt('Dormi', { t: 'riposa', lungo: true }, 'oro')}<h3>Siesta, scegli 2 cose</h3>${o('fatica', 'Togli 4 Fatiche')}${o('condizione', 'Cura 1 Condizione')}${Object.values(p.equip).some(x => x && Object.values(T.db.trova('Oggetti', x.nome)).includes('Rigenerante')) ? o('oggetto', "Ricarica l'oggetto") : ''}<p>${bt('Fai la Siesta', { t: 'riposa', opz: s }, '', !s.length)}</p>`;
   },
   // Meno Energeni restano, più il SÌ cresce e il NO si riduce. Se la prossima Fatica rende Esausti, i due restano uguali e un avviso lo dice.
   fine(p) {
@@ -311,6 +311,10 @@ export function tavoloRete() {
 }
 // Con 2 o più Entità ingaggiate ci si può allontanare da tutte con una sola Prova.
 const tratta = (p, r) => { const t = M.trattamento(T.db, p, r), qui = t && M.banchiQui(T.db, p).some(b => b.Tipo === t.banco); return r.tratt ? '<p>L\'hai già trattata.</p>' : t ? `<p>${esc(t.testo)}</p>${bt('Tratta', { t: 'tratta', codice: r.codice }, 'oro', !qui)}${qui ? '' : `<p class="sub">Serve un Banco di tipo ${t.banco}.</p>`}` : ''; };
+function ricarica(p, o, cat) {
+  const c = M.ricaricaCon(T.db, p, o); if (!c) return ''; const n = p.risorse.find(r => r.nome === c.risorsa)?.n || 0, pieno = o.cariche >= o.tier - o.danni;
+  return `<h3>Ricaricare</h3>` + (c.sa ? bt(`Ricarica con 1 ${c.risorsa}`, { t: 'ricarica', cat }, 'oro', pieno || !n || p.fase !== 'azione') + `<p class="sub">${pieno ? 'Ha già tutte le cariche.' : `Ne hai ${n}. Aggiunge 1 carica e non spende la tua azione.`}</p>` : `<p>Non sai ancora come si fa. Lo dice una Conoscenza del Topic ${esc(o.nome)}, ${c.cod}.</p>`);
+}
 const inFuga = p => p.entita.filter(e => e.dist < 3).length > 1, tutte = no => bt('Allontanati da tutte', { t: 'presenza', ent: 'tutte' }, '', no, 'allontana-tutte');
 // Le due mosse di Presenza verso un'Entità, con il motivo quando non si può.
 function presenza(p, e) {

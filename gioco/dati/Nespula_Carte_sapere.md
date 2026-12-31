@@ -150,6 +150,7 @@ Continua claude/Nespula_Carte_dati.md, dove stanno le regole per modificarlo, la
 | Bastone da Sentinella | Arte | n. 1 | Ricetta · Fucina. Struttura KA · Filo AK · Legante KA. |  | 2 |  |  |  |  | A07 |
 | Bastone da Sentinella | Arte | n. 2 | Il Bastone prende l'Essenza di ogni ingrediente. La Resina di Gemma non trattata lo rende Caldo. | n. 1 | 2 |  |  |  |  | A07 |
 | Bastone da Sentinella | Arte | n. 3 | Un Bastone con un'Essenza Calda passa la Corteccia Vecchia di Ceppo. | n. 2 | 2 | Ceppo |  |  |  | A07 |
+| Bastone da Sentinella | Arte | libera | Ricarica: 1 unità di Resina di Gemma aggiunge 1 carica al Bastone, ovunque ti trovi. |  | 1 |  |  |  |  | A07 |
 | Bastone da Sentinella | Arte | libera | Legno Cuore, Ambra e un Filo: il Bastone che Innesto vuole vedere. |  | 3 | Innesto | 1 |  |  | A07 |
 | Zuppa di Radicelle | Arte | n. 1 | Ricetta · Focolare. Polpa AK · Fluido · Polvere. |  | 1 |  |  |  |  | A08 |
 | Zuppa di Radicelle | Arte | n. 2 | Gemma la gradisce: offrendogliene una porzione scegli la riga che esegue nel suo prossimo turno. | n. 1 | 1 | Gemma |  |  |  | A08 |
