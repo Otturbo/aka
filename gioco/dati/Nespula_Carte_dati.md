@@ -104,7 +104,7 @@ Fonte unica dei dati delle carte della Nespula: da qui si generano la companion 
 
 | Nome | Categoria | Tratto 1 | Tratto 2 | Effetto 1 | Effetto 2 | Banco | Ricetta (Famiglie) | _Base | _Fonte |
 |---|---|---|---|---|---|---|---|---|---|
-| Bastone da Sentinella | Attrezzo | Bastone | Rigenerante | Spendi 1 carica: Percorrere non costa Energeni. |  | Fucina | Struttura KA · Filo AK · Legante KA | SI | Aspirazione Primaria. Apre la Soglia (Regola Locale 7). / Arma dello Stile della Sentinella: le cariche sono i rilanci dei Colpi. / Con un'Essenza Calda ignora l'Armatura di Ceppo. |
+| Bastone da Sentinella | Attrezzo | Bastone | Rigenerante | CD+ a Percorrere. |  | Fucina | Struttura KA · Filo AK · Legante KA | SI | Aspirazione Primaria. Apre la Soglia (Regola Locale 7). / Arma dello Stile della Sentinella: le cariche sono i rilanci dei Colpi. / Con un'Essenza Calda ignora l'Armatura di Ceppo. |
 | Zuppa di Radicelle | Nutriente |  | Esauribile | Soglia: 2. |  | Focolare | Polpa AK · Fluido · Polvere |  | Primo nutriente. Insegna Digestione e porzioni. Ricetta: Zolla, Coltivatori, Topic «Il Tepore» A03. |
 | Bulbo al Tepore | Nutriente |  | Esauribile | Soglia: 3. | Quando lo consumi: Contuso −1. | Focolare | Polpa AK · Polpa AK · Polvere KA |  | Ricetta: Topic «Il Tepore» A03, Conoscenza 2. |
 | Nespolata | Nutriente | Piatto da gara | Esauribile | Soglia: 4. | Quando la consumi: Avvilito −1. | Focolare | Polpa AK · Legante AK · Polvere AK |  | È il piatto della gara di cucina: punteggio più sotto. / Palato Fine con KA lavora, ma toglie 1 Tier, una volta sola. |
@@ -151,7 +151,7 @@ Fonte unica dei dati delle carte della Nespula: da qui si generano la companion 
 | Primi passi | Secondaria | Muoviti. Raggiungi chi ti sta guardando. | n. 2 | Sei nella Zona di Sosta della Culla con una Nutrice nell'area. | A · Presenza | Livello | Base | SI | Prima Aspirazione: si completa con il solo Percorrere. |
 | Il Bastone da Sentinella | Primaria | Crea un Bastone da Sentinella e impugnalo. | n. 4 | Il Bastone da Sentinella è nel tuo slot Attrezzo. | Altro · La Soglia si apre | Livello, nel Cuore | Base | SI | Catena: Topic Arte «Morsa di Radice» A01 → Ricetta → tre risorse (Scarti, Orti, Culla) → Creare alla Morsa. |
 | Mani di resina | Secondaria | Raccogli la resina delle gemme, come fanno le Nutrici. | n. 3 | Hai 2 unità di Resina di Gemma. | A · Arrampicata | Gemma o una Nutrice | Base | SI | Insegna la raccolta e dà una delle due chiavi per uscire dal fondo. La Resina serve poi al Bastone. |
-| Stretto è il passaggio | Secondaria | Scendi nel Capillare e guarda come passano i Tritumi. | n. 6 | Sei nella Zona Impervia del Capillare con un Tritumo nell'area. | A · Contorsione | Livello | Base | SI | L'altra chiave per uscire dal fondo. |
+| Stretto è il passaggio | Secondaria | Scendi nel Capillare e guarda come passano i Tritumi. | n. 6 | Sei nel Capillare con un Tritumo nell'area. | A · Contorsione | Livello | Base | SI | L'altra chiave per uscire dal fondo. |
 | La prima spina | Secondaria | Metti in fuga un Biancore. | n. 9 | Un Biancore fugge per i tuoi danni. | A · Stile Rampicante | Spina | Base | SI | Primo combattimento. Il livello consegna prima Botta e Spintone. |
 | Una mano alla Dispensa | Secondaria | Porta a Bulbo ciò che manca sugli scaffali. | n. 13 | Hai donato Polpa di valore 3 all'Amporio. | O · Otre di Guscio (Tier 1) | Gilda o Bulbo | Base, facoltativa |  | Insegna donazione e Reputazione (+1 con la Conoscenza «Doni graditi»). |
 | La parete che cede | Secondaria | Aiuta Innesto a chiudere una crepa. | n. 14 | Hai donato Legante di valore 2 alla Bottega. | A · Schiudere le Fronde | Innesto o Gilda (Reputazione +1) | Tutti |  | Apre i tre varchi di Parete Viva: Nocciolo, Radici Infette, scorciatoia del Dormitorio. |
@@ -195,3 +195,5 @@ Fonte unica dei dati delle carte della Nespula: da qui si generano la companion 
 | 2026-12-29 | Set di dadi | Abilità, Rametti, Ciclo | Una sola conseguenza per esito: colonne Conseguenza AK e Conseguenza KA al posto di Gratis. Confidenza alza la Pazienza iniziale di 2. |
 | 2026-12-30 | Gioco web | Condizioni · Appiccicoso e Sopraffatto; Entità · Tritumo; Biomi · Radice Profonda e Humus; Territorio | Appiccicoso parte da 2. Sopraffatto scende di 1 a ogni turno. Il Tritumo neutrale con 3 si allontana. Entrano meno Tritumi. |
 | 2026-12-31 | Gioco web | Abilità · Presenza | Con KA si sceglie tra distanza 1 e distanza 3, qualunque sia la direzione dichiarata. |
+| 2026-12-31 | Gioco web | Oggetti · Bastone da Sentinella | Dà CD+ a Percorrere, senza spendere cariche. |
+| 2026-12-31 | Gioco web | Aspirazioni · Stretto è il passaggio | Vale in tutto il Capillare: i Tritumi entrano in Zona Variante (Humus), non in Zona Impervia (Coltura). |

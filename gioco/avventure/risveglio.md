@@ -45,10 +45,11 @@ Serve a: Il Bastone apre la Soglia, l'uscita dalla Nespula.
 
 ## Aspirazione · Stretto è il passaggio
 Serve a: Ottieni Contorsione, la carta per passare dal Capillare agli Orti.
-- amb #04 e zona i = Vai nella Zona Impervia del Capillare
+- amb #04 = Vai nel Capillare
   - Dagli Scarti apri la mappa e tocca Capillare.
-  - Quando sei nel Capillare, tocca la Zona Impervia.
-- amb #04 e zona i e entita Tritumo = Aspetta un Tritumo senza cambiare zona
+  - Tocca «Vai qui».
+- amb #04 e entita Tritumo = Aspetta un Tritumo in Zona Variante
+  - Se sei in un'altra zona, tocca la Zona Variante. I Tritumi passano solo di lì.
   - Tocca «Fine turno», poi «Comincia». A ogni inizio turno può entrarne uno.
 
 ## Aspirazione · La prima spina
@@ -62,7 +63,7 @@ Serve a: Ottieni lo Stile Rampicante, che rafforza i tuoi attacchi.
   - Ripeti nei turni dopo, finché fugge.
 
 ## Aspirazione · Conosci la tua casa
-Serve a: Visiti tutti i biomi della Nespula.
+Serve a: Visiti i biomi della Nespula. Alle Radici Infette, il sesto, si arriva solo nei tutorial avanzati: qui ne bastano cinque.
 - topic L01 = Prendi il Topic Radice Profonda
   - Vai nella Culla, nel Cuore o nel Pozzo.
   - Tocca la carta Interiorizzare, poi il codice L01 e «Il Topic».
@@ -75,6 +76,9 @@ Serve a: Visiti tutti i biomi della Nespula.
 - topic L04 = Prendi il Topic Humus
   - Vai agli Scarti o nel Capillare.
   - Tocca la carta Interiorizzare, poi il codice L04 e «Il Topic».
+- topic L06 = Prendi il Topic Colletto
+  - Resta nella Soglia.
+  - Tocca la carta Interiorizzare, poi il codice L06 e «Il Topic».
 
 ## Passo 1 · Nascita
 Prendi: Abilità Percorrere | Aspirazione Primi passi | Abilità Interiorizzare [condizione]

@@ -75,7 +75,7 @@ const GESTI = {
 // Fa vedere gli eventi uno alla volta sul tavolo com'era prima dell'azione. Un tocco passa al successivo.
 export async function recita(eventi) {
   const box = $('#scena');
-  for (const e of eventi) {
+  try { for (const e of eventi) {
     const el = document.querySelector(`[data-e="${CSS.escape(e.nome || '')}"]`), en = document.querySelector('.energia'); let h = '', ms = 1500;
     if (e.t === 'e20' || e.t === 'dado') { h = `<div class="lancio-e">${dado(e.facce, e.n, e.di ? 'oro grande' : 'gira oro grande')}<div class="dopo"><small>${esc(e.titolo)}</small><p>${esc(e.testo)}</p>${T.ui.vista ? '' : '<button class="bt oro">Continua</button>'}</div></div>`; ms = T.ui.vista ? 2000 + e.testo.length * 40 : 0; }
     else if (e.t === 'ent') {
@@ -89,8 +89,7 @@ export async function recita(eventi) {
     else if (e.t === 'riposo') { h = `<div class="notte"><i class="luna"></i>${Array.from({ length: 14 }, (_, i) => `<i class="stella" style="left:${(i * 37) % 100}%;top:${(i * 53) % 90}%;--d:${i % 5 * 180}ms"></i>`).join('')}<p>${esc(e.testo)}</p></div>`; ms = 1900; }
     else if (GESTI[e.t]) { if (calmo()) continue; [h, ms] = GESTI[e.t](e); }
     box.className = GESTI[e.t] ? 'leggera' : ''; box.innerHTML = h; rotola(box); if (e.t === 'risorsa') setTimeout(() => vola(box.querySelector('.token'), '.ris'), 650); await (ms ? pausa(ms) : letto());
-  }
-  box.innerHTML = '';
+  } } finally { box.innerHTML = box.className = ''; } // vuota e senza classi, altrimenti resta sopra il tavolo e ferma i tocchi
 }
 $('#scena').addEventListener('click', () => salta?.());
 

@@ -151,7 +151,7 @@ document.addEventListener('click', async e => {
     if ('zitto' in d) { ui.zitto = true; if (!mem.get('aka-zitto')) { mem.set('aka-zitto', true); avvisa('Va bene. Per riattivare la domanda tocca la bilancia.'); } }
     if (d.a) { const a = JSON.parse(d.a); if (!RESTA.includes(a.t)) ui.foglio = null; manda(a); }
     else if (d.f) { const f = JSON.parse(d.f); ui.foglio = f; ui.presa = null; if (f[0] === 'riposo') ui.siesta = ['fatica']; if (['attacco', 'mossa'].includes(f[0])) ui.extra = 0; disegnaFoglio(); }
-    else if ('visto' in d) { const x = T.S.giocatori[T.io].nuove[0], frase = $('#frase')?.value; vola(b.closest('.fg').querySelector('.cartona'), DOVE[x.t][1]); manda({ t: 'visto', titolo: frase }); }
+    else if ('visto' in d) { const x = T.S.giocatori[T.io].nuove[0], frase = $('#frase')?.value; vola(b.closest('.fg').querySelector('.cartona'), DOVE[x.t][1]); if (d.poi) ui.foglio = JSON.parse(d.poi); manda({ t: 'visto', titolo: frase }); }
     else if ('cambio' in d) { ui.senzaCambio = !ui.senzaCambio; mem.set('aka-cambio', !ui.senzaCambio); if (ui.foglio?.[0] === 'cambio') { ui.foglio = null; avvisa('Non te lo chiedo più. Per cambiare le carte o riaccendere la domanda tocca Onirux, il mazzo verde accanto alle carte in mano.'); } disegna(); }
     else if ('chiedi' in d) { ui.zitto = false; disegna(); }
     else if ('segui' in d) { ui.segue = d.segui; mem.set('aka-segue', d.segui); if (d.segui) chiudi(); else { avvisa('Guida passo passo spenta. La riaccendi toccando il compito, in alto.'); ui.foglio ? disegnaFoglio() : guida(); } }

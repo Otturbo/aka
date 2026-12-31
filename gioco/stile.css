@@ -229,7 +229,7 @@ textarea{width:100%;border:2px solid var(--viola);border-radius:12px;padding:10p
 /* posti pieni */
 .posto .token.grande{width:112px;margin:6px auto;animation:scopri .5s ease-out}.cambi{display:flex;justify-content:center;gap:7px;margin:8px 0}.cambi button{flex:1 1 0;min-width:0;max-width:98px;overflow-wrap:anywhere;padding:9px 4px;border-radius:14px;border:2px solid var(--ottone);background:#0005;display:grid;justify-items:center;gap:3px;font-size:13px;line-height:1.15}.cambi .token{width:min(62px,90%)}.cambi small{color:#e3c59b}
 /* gesti */
-#scena.leggera{background:none;display:block}.gesto{position:fixed;inset:0;pointer-events:none;--c:#e2b5ff}.gesto.AK{--c:#8fb6ff}.gesto.KA{--c:#ff8a6a}.gesto>*{position:absolute}.sopra{z-index:13}
+#scena.leggera{background:none}#scena.leggera:not(:empty){display:block}.gesto{position:fixed;inset:0;pointer-events:none;--c:#e2b5ff}.gesto.AK{--c:#8fb6ff}.gesto.KA{--c:#ff8a6a}.gesto>*{position:absolute}.sopra{z-index:13}
 .passo{width:24px;height:45px;margin:-22px -12px;transform:rotate(var(--a)) scaleX(var(--v))}.passo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.piede{fill:#fff6de;stroke:#5a3823;stroke-width:3;opacity:0;animation:piede .42s var(--d) ease-in both}.orma{fill:var(--c);opacity:0;filter:drop-shadow(0 0 5px var(--c));animation:orma 1.5s calc(var(--d) + .22s) both}
 @keyframes piede{0%{opacity:0;transform:translateY(18px) scale(2)}45%{opacity:1;transform:none}60%{opacity:1;transform:scale(1.08,.92)}100%{opacity:0;transform:scale(.96)}}@keyframes orma{0%{opacity:0;transform:scale(1.15)}18%{opacity:.95;transform:none}60%{opacity:.7}100%{opacity:0}}
 .arrivo{left:0;right:0;top:32%;text-align:center;font:700 38px var(--titolo);color:#fffaf0;text-shadow:0 2px 0 #5a3823,0 0 26px #000,0 0 12px #000;animation:arrivo 1.2s var(--d) both}@keyframes arrivo{0%{opacity:0;transform:scale(1.5);letter-spacing:.3em}30%,75%{opacity:1;transform:none;letter-spacing:0}100%{opacity:0}}
@@ -262,3 +262,5 @@ textarea{width:100%;border:2px solid var(--viola);border-radius:12px;padding:10p
 .mossa-e .cartona.piccola{width:110px;margin:auto}
 .nuova .conto .tot td{color:#8a4b00}.nuova .conto td{border-color:#0002}
 .casa0 select{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:2px solid #7d5a3a;background:#120d0a;color:#fffaf0;font:600 16px var(--testo)}
+.contesto{background:#1e24360f;border-left:4px solid var(--ottone);border-radius:0 10px 10px 0;padding:8px 12px;margin:0 0 10px;text-align:left}
+@media (max-width:899px){.nuova.t-topic .cartona{width:min(44vw,25vh)}}

@@ -89,7 +89,7 @@ export function fascia(riga, pre, n) {
   for (let i = 1; i <= 4; i++) if (riga[`${pre} ${i} range`] && nelRange(riga[`${pre} ${i} range`], n)) return { i, testo: riga[`${pre} ${i}`] };
   return null;
 }
-const biomaDi = (db, amb, zona) => db.amb(amb)[zona].match(/E20 su ([^,]+),/)?.[1];
+export const biomaDi = (db, amb, zona) => db.amb(amb)[zona].match(/E20 su ([^,]+),/)?.[1];
 export const bioma = (db, p) => p.edificio ? null : biomaDi(db, p.amb, p.zona === 'i' ? 'Zona Impervia' : 'Zona Variante');
 
 export function uscite(db, amb) {
@@ -335,10 +335,12 @@ function lanciaE20(S, db, p) {
 function rivela(p) {
   for (const i of [0, 1]) if (!p.guizzo[i]) p.guizzo[i] = p.repertorio.shift() || p.arsenale.shift() || null;
 }
+// Chi prende una carta sistema gratis i suoi mazzi fino alla fine del turno: un'Abilità apre mano e Onirux, un Topic o una Mossa il Guizzo.
+const libera = (p, k) => { (p.liberi ||= {})[k] = true; };
 function daiAbilita(S, db, p, nome) {
   if (!db.trova('Abilità', nome)) { scrivi(S, p, `«${nome}» non è tra le carte di questa avventura`); return; }
   if (tutte(p).includes(nome) || p.onirux.includes(nome)) return;
-  const dove = p.mano.length < 7 ? 'mano' : 'onirux'; p[dove].push(nome); scrivi(S, p, `prende ${nome}`); nuova(p, { t: 'abilita', nome, dove });
+  const dove = p.mano.length < 7 ? 'mano' : 'onirux'; p[dove].push(nome); libera(p, 'conscio'); scrivi(S, p, `prende ${nome}`); nuova(p, { t: 'abilita', nome, dove });
 }
 export const nelGuizzo = (p, cod) => p.guizzo.find(t => t?.t === 'topic' && t.codice === cod); // le Nozioni si mettono solo qui
 const topicDi = (p, cod) => [...p.guizzo, ...p.repertorio].find(t => t?.t === 'topic' && t.codice === cod);
@@ -346,7 +348,7 @@ function daiTopic(S, db, p, cod, nome) {
   let t = topicDi(p, cod); if (t && t.con.length < 3) return t;
   t = { t: 'topic', id: 't' + S.n++, codice: cod, nome: nome || nomeTopic(db, cod), noz: 0, con: [] };
   const v = p.guizzo.indexOf(null); if (v >= 0) p.guizzo[v] = t; else p.repertorio.push(t);
-  scrivi(S, p, `crea il Topic ${t.nome} ${cod}`); nuova(p, { t: 'topic', id: t.id }); return t;
+  libera(p, 'guizzo');  scrivi(S, p, `crea il Topic ${t.nome} ${cod}`); nuova(p, { t: 'topic', id: t.id }); return t;
 }
 function prendi(S, db, p, v) {
   if (v.tipo === 'Abilità') daiAbilita(S, db, p, v.nome);
@@ -354,7 +356,7 @@ function prendi(S, db, p, v) {
   else if (v.tipo === 'Entità') { if (!db.trova('Entità', v.nome)) return; if (p.entita.length > 2) return 'La tua area è piena. Cambia ambiente, oppure tocca un\'Entità e toglila a mano.'; entra(S, db, p, v.nome); }
   else if (v.tipo === 'Mossa') {
     if (!db.trova('Mosse', v.nome) || [...p.guizzo, ...p.arsenale].some(c => c?.nome === v.nome) || p.arsenale.length > 7) return;
-    p.arsenale.push({ t: 'mossa', id: 'm' + S.n++, nome: v.nome }); rivela(p); scrivi(S, p, `prende la Mossa ${v.nome}`); nuova(p, { t: 'mosse', nome: v.nome });
+    p.arsenale.push({ t: 'mossa', id: 'm' + S.n++, nome: v.nome }); rivela(p); libera(p, 'guizzo'); scrivi(S, p, `prende la Mossa ${v.nome}`); nuova(p, { t: 'mosse', nome: v.nome });
   } else if (v.tipo === 'Aspirazione') {
     const r = db.trova('Aspirazioni', v.nome), prim = r?.Tipo === 'Primaria';
     if (!r || p.aspir.includes(v.nome) || p.fatte.includes(v.nome)) return;
@@ -433,7 +435,8 @@ function valuta(db, p, v) {
 // Da dove arriva un CD+ su questa Abilità, se c'è: un'Entità che aiuta la raccolta, o un compagno che ha passato l'ostacolo con AKA.
 export function vantaggio(S, db, p, r) {
   const e = r.Tipo === 'Raccolta' && p.entita.find(e => db.trova('Entità', e.nome).Tratti.match(/Raccolta ([^·]+?) CD\+/)?.[1].includes(r.Famiglia));
-  return e ? `${e.nome} ti aiuta` : p.scia?.codice === r.Codice && S.giro <= p.scia.giro + 1 ? 'Segui chi è già passato' : '';
+  const o = Object.values(p.equip).find(o => o && o.danni < Math.max(1, o.tier) && db.trova('Oggetti', o.nome)['Effetto 1'].includes(`CD+ a ${r.Nome}.`));
+  return e || o ? `${(e || o).nome} ti aiuta` : p.scia?.codice === r.Codice && S.giro <= p.scia.giro + 1 ? 'Segui chi è già passato' : '';
 }
 function prova(S, db, p, carta, per) {
   const r = db.trova('Abilità', carta), blocco = effettoSu(db, p, new RegExp('Non puoi usare ' + r.Categoria));
@@ -473,8 +476,7 @@ function risolvi(S, db, p) {
   scrivi(S, p, `${v.carta}: ${v.ak} e ${v.ka}, ${v.fallita ? 'non riesce' : es}`);
   if (v.fallita) return paga(S, p);
   if (es === 'AKA') { p.ak = Math.max(0, p.ak - 1); p.ka = Math.max(0, p.ka - 1); }
-  else if (per.t !== 'impara' && !(v.carta === 'Percorrere' && p.gratis)) conseguenza(S, db, p, r['Conseguenza ' + es], es.toLowerCase(), per.t === 'conversa' ? null : ent);
-  if (v.carta === 'Percorrere') p.gratis = false;
+  else if (per.t !== 'impara') conseguenza(S, db, p, r['Conseguenza ' + es], es.toLowerCase(), per.t === 'conversa' ? null : ent);
   switch (per.t) {
     case 'percorrere': {
       let zone = es === 'AK' ? ['v', 's'] : es === 'KA' ? ['v', 'i'] : ['v', 'i', 's'];
@@ -674,6 +676,7 @@ function riposa(S, db, p, a) {
 function fineTurno(S, db, p, a) {
   if (p.fase !== 'azione') return 'Prima comincia il turno.';
   if (p.prova || p.scelta) return 'Finisci prima la Prova in corso.';
+  p.liberi = {}; // le carte prese da qui in poi, dalle azioni delle Entità, valgono per il turno dopo
   for (const e of [...p.entita]) if (!e.ostile && e.dist === 1) pazienza(S, db, p, e, -1);
   if (a.recupero) { const n = tira(12); recupera(p, n); evento(S, p, { t: 'dado', facce: 12, n, titolo: 'Recupero', testo: `Riprendi fino a ${n} Energeni e metti 1 Fatica.` }); scrivi(S, p, `recupera: D12 fa ${n}, 1 Fatica`); affatica(S, p); p.recuperato = n; }
   frecce(S, db, p, p);
@@ -686,7 +689,8 @@ function fineTurno(S, db, p, a) {
 
 const titola = (t, x) => { if (typeof x === 'string') t.titolo = x.trim().slice(0, 70); };
 // Cambiare le carte costa 1 Energeno per turno, qualunque sia il numero di carte. Dopo un Riposo è gratis.
-const riordina = (S, p) => {
+const riordina = (S, p, k) => {
+  if (p.liberi?.[k]) return;
   if (!['inizio', 'azione'].includes(p.fase)) return 'Le carte si cambiano nel tuo turno.';
   if (p.riordinato) return;
   if (p.energeni + p.extra < 1) return 'Per cambiare le carte serve 1 Energeno.';
@@ -699,7 +703,7 @@ export function pianoDi(p) {
   return { mano, onirux, scambi: mano.some(n => !p.mano.includes(n)) || onirux.some(n => !p.onirux.includes(n)) };
 }
 function applicaPiano(S, p) {
-  const v = pianoDi(p), no = v.scambi && riordina(S, p); if (no) return no; // senza Energeni il piano aspetta. Cambiare solo l'ordine è gratis
+  const v = pianoDi(p), no = v.scambi && riordina(S, p, 'conscio'); if (no) return no; // senza Energeni il piano aspetta. Cambiare solo l'ordine è gratis
   p.mano = v.mano; p.onirux = v.onirux; p.piano = null; p.pianoFatto = v.scambi;
 }
 // Mette una carta in un posto del Guizzo: quella che c'era torna nel suo mazzo.
@@ -861,16 +865,16 @@ const AZIONI = {
   sveglia(S, db, p) { if (p.fase !== 'riposa' || !p.riposo) return; p.svegliato = p.riposo; p.riposo = 0; scrivi(S, p, 'si sveglia senza aspettare gli altri'); },
   guizzo(S, db, p, a) {
     const da = a.da === 'arsenale' ? p.arsenale : p.repertorio, c = da[a.k]; if (!c || ![0, 1].includes(a.i)) return;
-    const no = p.guizzo[a.i] && riordina(S, p); if (no) return no; // riempire un posto vuoto è gratis
+    const no = p.guizzo[a.i] && riordina(S, p, 'guizzo'); if (no) return no; // riempire un posto vuoto è gratis
     da.splice(a.k, 1); metti(db, p, a.i, c);
   },
   // La mano come la si vuole: vale dal prossimo «Comincia», oppure subito se si risponde alla domanda di inizio turno.
   piano(S, db, p, a) {
-    const nomi = v => (Array.isArray(v) ? v : []).filter(n => typeof n === 'string').slice(0, 60); if (a.ora && (p.fase !== 'azione' || p.azioni)) return 'Le carte si cambiano a inizio turno.';
+    const nomi = v => (Array.isArray(v) ? v : []).filter(n => typeof n === 'string').slice(0, 60); if (a.ora && !p.liberi?.conscio && (p.fase !== 'azione' || p.azioni)) return 'Le carte si cambiano a inizio turno.';
     p.piano = { mano: [...new Set(nomi(a.mano))].slice(0, 7), via: nomi(a.via) }; if (a.ora) { const no = applicaPiano(S, p); if (no) p.piano = null; return no; }
     const v = pianoDi(p); if (v.mano.join() === p.mano.join()) p.piano = null;
   },
-  carica(S, db, p, a) { const o = p.equip[a.cat]; if (!o || o.cariche < 1) return; o.cariche--; if (/Percorrere non costa/.test(db.trova('Oggetti', o.nome)['Effetto 1'])) p.gratis = true; scrivi(S, p, `spende 1 carica di ${o.nome}`); },
+  carica(S, db, p, a) { const o = p.equip[a.cat]; if (!o || o.cariche < 1) return; o.cariche--; scrivi(S, p, `spende 1 carica di ${o.nome}`); },
   lascia(S, db, p, a) { const r = p.risorse.find(r => r.codice === a.codice); if (a.uno && r?.n > 1) { r.n--; return; } p.risorse = p.risorse.filter(r => r.codice !== a.codice); },
   // Regola del cartone: ogni numero si può correggere a mano. Lo legge tutto il tavolo nel diario.
   ritocca(S, db, p, a) {
@@ -907,7 +911,7 @@ function dote(S, db, p) {
   Object.assign(p, { amb: a.partenza, zona: 's', edificio: null, energeni: 8, extra: 4, maxExtra: 4, fatica: 0, sfinito: false, condizioni: [], entita: [], dormito: true, rep: Math.max(p.rep || 0, a.rep), luoghi: [...new Set([...p.luoghi, a.partenza, ...db.Ambienti.filter(x => x._Base === 'SI').map(x => x.Numero)])] });
   for (const v of a.dote) if (v.tipo !== 'Oggetto' || !p.equip[db.trova('Oggetti', v.nome).Categoria]) prendi(S, db, p, v);
   if (p.equip.Attrezzo && !p.equip.Attrezzo.essenze?.length) p.equip.Attrezzo.essenze = ['Secca', 'Volatile', 'Calda']; // il Bastone del tutorial base
-  p.nuove = []; p.riordinato = false;
+  p.nuove = []; p.riordinato = false; p.liberi = {};
 }
 // Stessi personaggi, avventura nuova. Il db è già quello dell'avventura nuova.
 export function capitolo(S, db) {

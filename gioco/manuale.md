@@ -13,6 +13,7 @@ La tua mano è il **Conscio** e tiene fino a 7 Abilità. Toccane una per usarla.
 - **Bordo dorato che pulsa**: risolve ciò che ti blocca.
 Sotto la carta aperta leggi le condizioni per usarla, con un segno su quelle che hai già.
 La carta usata va nello **Slot Abilità** e ci resta finché ne usi un'altra. Le carte che non entrano in mano vanno nell'**Onirux**, il mazzo verde accanto alla mano. A inizio turno il gioco ti chiede se vuoi cambiare le carte: spendi 1 Energeno e sposti quelle che vuoi tra mano, Onirux e Guizzo. Dopo un Riposo è gratis. Nell'Onirux accendi o spegni la domanda. Puoi anche toccare l'Onirux quando vuoi, pure mentre aspetti gli altri: scambi le carte e cambi l'ordine della mano, e tutto vale dal tuo prossimo turno. Cambiare solo l'ordine è gratis.
+Quando prendi un'Abilità sistemi gratis mano e Onirux fino alla fine del turno, e i cambi valgono subito.
 Ogni carta ha una categoria.
 - :interiore: Interiore
 - :movimento: Movimento
@@ -43,7 +44,7 @@ Dopo il lancio puoi pagare tanti Energeni quanta è la differenza fra i due dadi
 Parole: rilancio, vantaggio, svantaggio
 - :cd-piu: **CD+**: dopo il lancio puoi rilanciare uno dei due dadi.
 - :cd-meno: **CD−**: se esce AKA, un dado si rilancia.
-Quando li hai tutti e due si annullano. Un CD+ arriva per esempio da un'Entità nella tua area che aiuta la raccolta, o da un compagno che ha superato un ostacolo con AKA. Un CD− arriva da alcune Condizioni.
+Quando li hai tutti e due si annullano. Un CD+ arriva per esempio da un'Entità nella tua area che aiuta la raccolta, dal Bastone da Sentinella quando usi Percorrere, o da un compagno che ha superato un ostacolo con AKA. Un CD− arriva da alcune Condizioni.
 
 ## energeni · Energeni, Extra e Fatica
 Parole: cubi, recuperare, D12, seconda fila, Esausto
@@ -131,6 +132,7 @@ Ogni Topic ha un rametto di Conoscenze. Accanto a ognuna leggi quante Nozioni co
 Parole: mazzi, ordine, riordinare, cambiare carta
 Il Guizzo sono le due carte pronte. A sinistra c'è il **Repertorio**, il mazzo dei Topic. A destra c'è l'**Arsenale**, il mazzo delle Mosse. Tocca un mazzo per vedere le carte nell'ordine in cui arrivano.
 Una Mossa usata torna in fondo all'Arsenale. Cambiare le carte costa 1 Energeno per turno, anche se ne cambi più di una.
+Quando prendi un Topic o una Mossa sistemi gratis Repertorio, Arsenale e Guizzo, fino alla fine del turno.
 Le Nozioni vanno solo sui Topic nel Guizzo. Un Topic nel Repertorio non ne riceve.
 
 ## interiorizzare · Interiorizzare

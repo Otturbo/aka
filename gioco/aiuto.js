@@ -26,7 +26,7 @@ function conCarta(db, p, n, poi) {
   const v = M.pianoDi(p); if (v.mano.includes(n)) return attendi(p, `Tocca «Fine turno». Dal prossimo turno avrai ${n} in mano.`);
   const peso = c => { const r = db.trova('Abilità', c); return r.Tipo === 'Base' ? 9 : r.Tipo === 'Raccolta' && p.risorse.some(x => x.codice === r.Codice) ? 0 : /^S/.test(r.Codice) ? 1 : r.Tipo === 'Linguaggio' ? 2 : 3; };
   const via = v.mano.length > 6 ? [...v.mano].sort((a, b) => peso(a) - peso(b))[0] : '';
-  return s({ t: 'piano', mano: via ? v.mano.map(c => c === via ? n : c) : [...v.mano, n], via: [...v.onirux.filter(c => c !== n), ...(via ? [via] : [])] },
+  return s({ t: 'piano', mano: via ? v.mano.map(c => c === via ? n : c) : [...v.mano, n], via: [...v.onirux.filter(c => c !== n), ...(via ? [via] : [])], ora: !!p.liberi?.conscio },
     apri(['onirux'], `${n} è nell'Onirux. Tocca il mazzo verde accanto alla mano.`), { presa: n, testo: `Tocca ${n}.` }, { presa: via || '+mano', tenendo: n, testo: via ? `Ora tocca ${via}, così si scambiano.` : 'Tocca «Sposta qui», sotto la mano.' });
 }
 const interiorizza = (db, p, codice, da) => conCarta(db, p, 'Interiorizzare', () => s({ t: 'interiorizza', codice }, carta('Interiorizzare'), tocca({ t: 'interiorizza', codice }, `Scegli il codice ${codice}, ${da || M.codiciAttivi(db, p).find(c => c.codice === codice)?.da}.`)));
@@ -105,7 +105,7 @@ function parla(db, p, codice, serve = manchevole(db, p, codice)) {
 function nelGuizzo(p, c) {
   if (p.guizzo.includes(c)) return null;
   const da = c.t === 'mossa' ? 'arsenale' : 'repertorio', k = p[da].indexOf(c), vuoto = p.guizzo.indexOf(null), i = vuoto >= 0 ? vuoto : c.t === 'mossa' ? 1 : 0, a = { t: 'guizzo', i, da, k };
-  if (vuoto < 0 && !p.riordinato && p.energeni + p.extra < 1) return attendi(p);
+  if (vuoto < 0 && !p.riordinato && !p.liberi?.guizzo && p.energeni + p.extra < 1) return attendi(p);
   if (!['inizio', 'azione'].includes(p.fase)) return attendi(p);
   return s(a, apri(['mazzo', da], `Tocca ${da === 'arsenale' ? "l'Arsenale" : 'il Repertorio'}.`), tocca(a, `Porta ${c.nome} nel Guizzo.`));
 }
