@@ -12,7 +12,7 @@ Serve a: Ottieni Schiudere le Fronde, la carta che apre la Parete Viva.
 - donato Bottega Legante 2 = Dona 2 unità di Resina di Gemma alla Bottega
   - Raccogli 2 unità di Resina nella Culla.
   - Torna al Laboratorio ed entra nella Bottega.
-  - Quando l'E20 cade su Donazione tocca la Bottega, poi «Dona 1» due volte.
+  - Tocca la Bottega, poi «Dona 1» due volte.
 
 ## Aspirazione · Legno che ricorda
 Serve a: Innesto ti accompagna al Nocciolo e ottieni il Topic Arcano «La Prima Linfa».
@@ -43,14 +43,11 @@ Le fronde della parete si allargano piano e lasciano un passaggio. Dopo un momen
 ### Compiti
 - fatto La parete che cede = Dona 2 unità di Resina alla Bottega
   - Raccogli 2 unità di Resina di Gemma nella Culla.
-  - Torna nella Bottega e resta lì finché l'E20 cade su Donazione.
+  - Torna nella Bottega.
   - Tocca la Bottega, poi «Dona 1» due volte nello stesso turno.
 
-### Dadi
-- E20: Donazione | edificio Bottega e famiglia Legante 2
-
 ### Guida
-- [edificio Bottega] {=edificio} Sulla fascia Donazione puoi dare risorse alla Colonia. Non spende la tua azione. §edifici
+- [edificio Bottega] {=edificio} In ogni edificio puoi donare risorse alla Colonia. Non spende la tua azione. §edifici
 
 ## Passo 2 · Innesto
 Prendi: Entità Innesto (sempre) [amb #06 e non sa Raccolta · Legno Cuore] | Topic Innesto E10

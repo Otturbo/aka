@@ -58,12 +58,13 @@ Parole: Variante, Impervia, Sosta, E20, bioma
 - :zona-variante: **Variante**: il luogo vive. A inizio turno lanci l'E20 e può entrare qualcuno. Da qui parti per gli altri ambienti.
 - :zona-ostacolo: **Impervia**: il luogo resiste. L'E20 è più duro, ma da qui parti per gli altri ambienti e superi gli ostacoli.
 - :zona-sosta: **Sosta**: il luogo accoglie. Niente E20. Da qui riposi ed entri negli edifici, ma non parti per altri ambienti.
+Una volta per turno cambi zona, entri in un edificio o ne esci. È gratis: non serve una Prova e non spende l'azione. Tocca la zona o l'edificio. Una Condizione che blocca il Movimento te lo impedisce.
 Tocca il nome del bioma, sotto quello dell'ambiente, per leggere tutte le caselle dell'E20. L'ultima uscita è evidenziata.
 Se più giocatori sono nello stesso ambiente, o nello stesso edificio, il primo che comincia il turno lancia l'E20 e il numero vale per tutti fino alla fine del giro. Ognuno lo legge sulla riga della propria zona.
 
 ## percorrere · Percorrere
 Parole: spostarsi, viaggiare, seguire
-Tocca una zona, oppure un ambiente sulla mappa. L'esito dice dove puoi arrivare.
+Ti porta in un altro ambiente. Apri la mappa e tocca dove vuoi andare. L'esito dice in quale zona puoi arrivare.
 - **AK**: Variante o Sosta.
 - **KA**: Variante o Impervia.
 - **AKA**: la zona che vuoi.
@@ -171,8 +172,11 @@ Porti 2 token, con al massimo 3 unità ciascuno. Un Contenitore apre altri posti
 
 ## edifici · Gli edifici
 Parole: Scambio, Teca, Bottega, Gilda, Nozioni
-Si entra dalla Zona di Sosta con AK o AKA, toccando l'icona dell'edificio accanto alle zone. A inizio turno l'E20 cade in una fascia, che dice che cosa puoi fare. Sulla fascia **Scambio** spendi le Nozioni di un Topic nel Guizzo e prendi il premio.
-Sulla fascia **Donazione** puoi donare tutte le risorse che vuoi, in ogni edificio, senza spendere l'azione. Un'unità vale 1 se è Comune, 3 se è Rara, 5 se è Pregiata. La Reputazione sale solo se una tua Conoscenza dice che quel dono è gradito lì.
+Si entra dalla Zona di Sosta toccando l'icona dell'edificio accanto alle zone. È un cambio di zona, quindi è gratis.
+**Scambiare** è un'azione e si può fare in ogni turno. Spendi le Nozioni di un Topic nel Guizzo e prendi il premio.
+**Donare** non spende l'azione. Puoi donare tutte le risorse che vuoi, in ogni edificio.
+L'E20 di inizio turno non decide che cosa puoi fare: porta solo un evento, quando c'è.
+Un'unità vale 1 se è Comune, 3 se è Rara, 5 se è Pregiata. La Reputazione sale solo se una tua Conoscenza dice che quel dono è gradito lì.
 
 ## creare · Creare un oggetto
 Parole: Ricetta, Banco, Tier, cariche, Morsa, Mano Ferma
@@ -192,9 +196,15 @@ Un piatto vale 1 punto per ogni Tier, +3 con l'Essenza Soave, +2 con il Polline 
 Da soli gareggi contro Pollone, che fa 2 punti.
 
 ## ciclo · Il Ciclo
-Parole: fase, Linfa, Meteo, avanzare
+Parole: fase, Linfa, Meteo, avanzare, Foschia, Corrente, Condensa, Brivido
 Il Ciclo avanza quando hanno riposato tutti: di 1 fase dopo una Siesta, di 2 dopo una Dormita.
-Alcune risorse si raccolgono in una fase sola, e Quercis cambia ambiente a ogni fase. La fase è scritta in alto a sinistra, oppure nel menu.
+Alcune risorse si raccolgono in una fase sola, e Quercis cambia ambiente a ogni fase. La fase è scritta in alto a sinistra, oppure nel menu. Ogni fase ha un effetto sulla raccolta.
+Quando il Ciclo avanza si lancia un D20 per il **Meteo**. Da 1 a 10 non succede niente. Da 11 in su arriva il tempo di quella fase.
+- **Linfa che sale, Brivido**: ogni personaggio lancia subito l'E20 sulla carta Territorio.
+- **Linfa alta, Foschia**: le Entità entrano nell'area a distanza 2. Puoi conversare subito, ma non riposare finché sono vicine.
+- **Linfa che scende, Corrente**: CD+ a Percorrere.
+- **Linfa bassa, Condensa**: CD+ a raccogliere.
+Il Meteo dura fino al prossimo avanzamento del Ciclo.
 
 ## combattere · Combattere
 Parole: Colpi, Mossa, D6, facce, spade, incastro, fuga, Esausta

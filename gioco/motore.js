@@ -232,6 +232,7 @@ function entra(S, db, p, nome, dist = 3, ostile = false) {
   if (!r) return;
   if (r.Unica === 'SI' && p.entita.some(e => e.nome === nome)) return;
   if (p.entita.length > 2) { scrivi(S, p, `${nome} non può entrare: ci sono già 3 Entità`); subisci(S, db, p, p, 'Intrappolato'); return; }
+  if (dist > 2 && /Entità entrano nell'area a distanza 2/.test(S.meteo)) dist = 2;
   const conf = [...p.guizzo, ...p.repertorio].some(t => t?.t === 'topic' && t.codice === codiceDi(db, nome, 'Entità') && t.con.some(c => c.startsWith('Confidenza')));
   p.entita.push({ id: 'e' + S.n++, nome, dist, paz: conf ? 8 : 6, ostile, danni: p.ferite?.[nome]?.danni || 0, nero: ostile ? facce(r.Dado) : 0, riga: 0, dado: 0, fugge: !!p.ferite?.[nome]?.fugge, esausta: false, condizioni: [], ultimo: '', sfida: /Sfidante/.test(r.Tratti) }); // uno Sfidante resta ferito tra uno scontro e l'altro
   scrivi(S, p, `${nome} entra nell'area`); evento(S, p, { t: 'entra', nome });
@@ -315,7 +316,6 @@ function tiraLuogo(S, p, dove, voluto) {
 }
 function lanciaE20(S, db, p) {
   const voluto = forza(db, p, 'E20'); let n = +voluto || 0, f, da, lato = '', terr = false;
-  if (voluto && !+voluto && p.edificio) { const e = db.trova('Edifici', p.edificio), i = [1, 2, 3, 4].find(i => e[`Fascia ${i}`]?.startsWith(voluto)); if (i) n = +e[`Fascia ${i} range`].match(/\d+/)[0]; }
   const tiro = tiraLuogo(S, p, p.edificio || p.amb, n), b = bioma(db, p); n = tiro.n;
   if (p.edificio) { da = p.edificio; f = fascia(db.trova('Edifici', da), 'Fascia', n); p.fasciaE = f?.testo || ''; }
   else {
@@ -435,9 +435,14 @@ function valuta(db, p, v) {
 // Da dove arriva un CD+ su questa Abilità, se c'è: un'Entità che aiuta la raccolta, o un compagno che ha passato l'ostacolo con AKA.
 export function vantaggio(S, db, p, r) {
   const e = r.Tipo === 'Raccolta' && p.entita.find(e => db.trova('Entità', e.nome).Tratti.match(/Raccolta ([^·]+?) CD\+/)?.[1].includes(r.Famiglia));
-  return e ? `${e.nome} ti aiuta` : p.scia?.codice === r.Codice && S.giro <= p.scia.giro + 1 ? 'Segui chi è già passato' : '';
+  return e ? `${e.nome} ti aiuta` : p.scia?.codice === r.Codice && S.giro <= p.scia.giro + 1 ? 'Segui chi è già passato' : tempo(S, db, r) > 0 ? 'Il Ciclo ti aiuta' : '';
 }
 // L'oggetto che con 1 carica dà CD+ a questa Abilità. La carica si spende solo se si rilancia.
+// Che cosa dicono la fase del Ciclo e il meteo su questa Abilità: 1 con CD+, −1 con CD−, 0 se niente o se si annullano.
+export const tempo = (S, db, r) => [db.Ciclo[S.fase]['Effetto di fase'], S.meteo].reduce((n, t) => {
+  const [, segno, che, fam] = t.match(/CD([+−]) a (raccogliere|Percorrere)([^.]*)/) || [];
+  return n + ((che === 'raccogliere' ? r.Tipo === 'Raccolta' && (!fam || fam.includes(r.Famiglia)) : r.Nome === che) ? (segno === '+' ? 1 : -1) : 0);
+}, 0);
 export const spinta = (db, p, r) => Object.values(p.equip).find(o => o?.cariche > 0 && o.danni < Math.max(1, o.tier) && db.trova('Oggetti', o.nome)['Effetto 1'] === `Spendi 1 carica: CD+ a ${r.Nome}.`);
 // Con che cosa si ricarica un oggetto, se lo si è scoperto: lo dice una Conoscenza del suo Topic.
 export const ricaricaCon = (db, p, o) => { const c = db.Rametti.find(k => k.Topic === o.nome && /^Ricarica: /.test(k.Conoscenza)); return c && { cod: c.Codice, risorsa: c.Conoscenza.match(/1 unità di (.+?) aggiunge/)[1], sa: conoscenze(p).includes(c.Conoscenza) }; };
@@ -449,13 +454,13 @@ function prova(S, db, p, carta, per) {
     p.mano.splice(i, 1); if (p.slot) p.mano.push(p.slot); p.slot = carta;
   }
   const v = { carta, per, ak: tira(facce(POLI[p.ak])), ka: tira(facce(POLI[p.ka])), dadi: [POLI[p.ak], POLI[p.ka]], colmata: false, cd: '' };
-  const piu = vantaggio(S, db, p, r); if (piu && !effettoSu(db, p, new RegExp('CD− a ' + r.Categoria))) v.cdPiu = piu;
-  else if (!piu && !effettoSu(db, p, new RegExp('CD− a ' + r.Categoria)) && spinta(db, p, r)) { v.oggetto = spinta(db, p, r).nome; v.cdPiu = `${v.oggetto}: rilanci con 1 carica`; }
+  const piu = vantaggio(S, db, p, r), meno = effettoSu(db, p, new RegExp('CD− a ' + r.Categoria)) || tempo(S, db, r) < 0; if (piu && !meno) v.cdPiu = piu;
+  else if (!piu && !meno && spinta(db, p, r)) { v.oggetto = spinta(db, p, r).nome; v.cdPiu = `${v.oggetto}: rilanci con 1 carica`; }
   const voluto = forza(db, p, carta), A = facce(v.dadi[0]), K = facce(v.dadi[1]), m = Math.min(A, K);
   if (voluto === 'AK') { v.ak = A; v.ka = lim(v.ka, 1, A - 1); } else if (voluto === 'KA') { v.ka = K; v.ak = lim(v.ak, 1, K - 1); }
   else if (voluto === 'AKA') v.ak = v.ka = tira(m);
   else if (voluto === 'scarto 1') { v.ak = 1 + tira(m - 1); v.ka = v.ak - 1; }
-  else if (v.ak === v.ka && !piu && effettoSu(db, p, new RegExp('CD− a ' + r.Categoria))) { v.cd = 'CD−: AKA rilanciato'; v.ak = tira(facce(POLI[p.ak])); }
+  else if (v.ak === v.ka && !piu && meno) { v.cd = 'CD−: AKA rilanciato'; v.ak = tira(facce(POLI[p.ak])); }
   valuta(db, p, v); p.prova = v; S.lanci = (S.lanci || 0) + 1; v.n = S.lanci;
 }
 function conseguenza(S, db, p, testo, polo, ent) {
@@ -484,8 +489,7 @@ function risolvi(S, db, p) {
   switch (per.t) {
     case 'percorrere': {
       let zone = es === 'AK' ? ['v', 's'] : es === 'KA' ? ['v', 'i'] : ['v', 'i', 's'];
-      if (per.edificio && zone.includes('s')) return arriva(S, db, p, p.amb, 's', per.edificio, es);
-      p.scelta = { t: 'zona', amb: per.edificio ? p.amb : per.amb, zone, es }; break;
+      p.scelta = { t: 'zona', amb: per.amb, zone, es }; break;
     }
     case 'ostacolo': if (es === 'AKA') for (const g of Object.values(S.giocatori)) if (g !== p && g.amb === p.amb && g.zona === p.zona) g.scia = { codice: r.Codice, giro: S.giro };
       arriva(S, db, p, per.amb, 'v', null, es); if (es === 'AKA') scrivi(S, p, 'chi lo segue ha CD+ sull\'ostacolo'); break;
@@ -727,7 +731,7 @@ const AZIONI = {
   inizia(S, db, p) {
     if (esausto(p)) return 'Sei Esausto: puoi solo riposare.';
     if (p.fase !== 'inizio') return;
-    p.fase = 'azione'; p.doni = {}; if (p.difesa?.rende) recupera(p, p.difesa.rende); p.difesa = null; p.guardia = p.incalza = p.bonus = 0; p.doppio = false; p.pianoFatto = false; if (p.piano) applicaPiano(S, p);
+    p.fase = 'azione'; p.cambiata = false; p.doni = {}; if (p.difesa?.rende) recupera(p, p.difesa.rende); p.difesa = null; p.guardia = p.incalza = p.bonus = 0; p.doppio = false; p.pianoFatto = false; if (p.piano) applicaPiano(S, p);
     if (p.aperto) for (const v of db.avventura.passi[p.passo].prendi) if (v.tipo === 'Entità' && v.sempre && vero(db, p, v.se)) accogli(S, db, p, v.nome);
     const l = p.condizioni.find(c => /perdi Energeni pari/.test(db.trova('Condizioni', c.nome).Effetto)); if (l) paga(S, p, l.v);
     if (p.zona !== 's' || p.edificio) lanciaE20(S, db, p);
@@ -736,7 +740,7 @@ const AZIONI = {
     for (const e of p.entita) { const r = db.trova('Entità', e.nome); if (r.Ordine === 'Reattiva' && e.ostile && !e.esausta) { lanciaDado(db, p, e, r); e.riga = fasciaEnt(r, e.dado); e.pronta = true; } }
   },
   fine: fineTurno, riposa,
-  vai(S, db, p, a) { // Percorrere, o l'ostacolo
+  vai(S, db, p, a) { // cambiare zona, che è gratis una volta per turno; Percorrere; o l'ostacolo
     if (a.amb && a.amb !== p.amb && !a.edificio) {
       const u = uscite(db, p.amb).find(x => x.a === a.amb); if (!u) return 'Da qui non si va lì.';
       if (u.ost) {
@@ -749,8 +753,17 @@ const AZIONI = {
       if (p.edificio) return 'Prima esci dall\'edificio.';
       if (p.zona === 's') return 'Dalla Zona di Sosta non si parte. Vai prima in Zona Variante o Impervia.';
     }
-    if (a.edificio && (p.zona !== 's' || !edifici(db, p.amb).some(e => e.Nome === a.edificio))) return 'Si entra dalla Zona di Sosta.';
-    return conProva(S, db, p, 'Percorrere', { t: 'percorrere', amb: a.amb || p.amb, edificio: a.edificio || null });
+    if (a.amb && a.amb !== p.amb && !a.edificio) return conProva(S, db, p, 'Percorrere', { t: 'percorrere', amb: a.amb });
+    if (p.fase !== 'azione') return p.fase === 'inizio' ? 'Prima comincia il turno.' : 'Il tuo turno è finito.';
+    if (esausto(p)) return 'Sei Esausto: puoi solo riposare.';
+    if (p.prova || p.scelta) return 'Prima finisci quello che stai facendo.';
+    const ferma = effettoSu(db, p, /Non puoi usare Movimento/); if (ferma) return `${ferma.nome}: non puoi usare Movimento.`;
+    if (!a.edificio && !p.edificio && (!Object.hasOwn(ZONE, a.zona) || a.zona === p.zona)) return;
+    if (a.edificio && (p.edificio || p.zona !== 's' || !edifici(db, p.amb).some(e => e.Nome === a.edificio))) return 'Si entra dalla Zona di Sosta.';
+    if (p.cambiata) return 'Hai già cambiato zona in questo turno. Potrai farlo di nuovo nel prossimo.';
+    p.cambiata = true;
+    if (p.edificio) { p.scelta = { t: 'zona', amb: p.amb, zone: ['v', 'i', 's'], es: 'AKA' }; return; } // uscendo si sceglie la zona
+    arriva(S, db, p, p.amb, a.edificio ? 's' : a.zona, a.edificio || null);
   },
   presenza: (S, db, p, a) => a.verso > 0 && p.entita.some(e => e.id === a.ent && e.dist === 3) ? conProva(S, db, p, 'Presenza', { t: 'presenza', ent: 'lontane', verso: 1 }) : conProva(S, db, p, 'Presenza', { t: 'presenza', ent: a.ent, verso: a.verso < 0 && a.ent !== 'tutte' ? -1 : 1 }),
   conversa(S, db, p, a) {
@@ -836,7 +849,7 @@ const AZIONI = {
     p.incasso = false; impara(S, db, p, t, r.testo, r.noz);
   },
   scambia(S, db, p, a) {
-    const x = db.Scambi.filter(s => s.Edificio === p.edificio)[a.i]; if (!x || !/^Scambio/.test(p.fasciaE)) return 'Lo scambio si fa quando l\'E20 cade sulla fascia Scambio.';
+    const x = db.Scambi.filter(s => s.Edificio === p.edificio)[a.i]; if (!x) return;
     const t = p.guizzo.find(k => k?.t === 'topic' && (k.codice === x.Topic || x.Topic === 'qualsiasi') && k.noz >= +x.Nozioni); if (!t) return `Servono ${x.Nozioni} Nozioni su ${x.Topic}, nel Guizzo.`;
     if ((p.rep || 0) < num(x['Reputazione'] || 0)) return `Serve Reputazione ${x['Reputazione']}.`;
     const no = usaAzione(p); if (no) return no; let m; evento(S, p, { t: 'scambio', icona: 'nozione', n: +x.Nozioni });
@@ -847,9 +860,9 @@ const AZIONI = {
     else if (db.trova('Mosse', x.Premio.split(' (')[0])) { t.noz -= +x.Nozioni; prendi(S, db, p, { tipo: 'Mossa', nome: x.Premio.split(' (')[0] }); }
     else { p.azioni--; p.eventi.pop(); return db.trova('Aspirazioni', x.Premio.split(' (')[0]) ? 'Questa Aspirazione fa parte di un altro tutorial.' : 'Questo scambio si fa a mano.'; }
   },
-  // Sulla fascia Donazione ogni edificio accetta ogni risorsa, 1 unità alla volta e senza spendere l'azione.
+  // Ogni edificio accetta ogni risorsa, 1 unità alla volta e senza spendere l'azione.
   dona(S, db, p, a) {
-    if (!p.edificio || !/^Donazione/.test(p.fasciaE)) return 'Si dona in un edificio, quando l\'E20 cade sulla fascia Donazione.';
+    if (!p.edificio) return 'Si dona in un edificio.';
     if (p.fase !== 'azione') return 'Si dona nel tuo turno.';
     const r = p.risorse.find(x => x.codice === a.codice && x.n > 0); if (!r) return;
     const prima = (p.doni ||= {})[r.fam] || 0, ora = p.doni[r.fam] = prima + valore(p, r), k = `${p.edificio} ${r.fam}`; (p.donati ||= {})[k] = (p.donati[k] || 0) + valore(p, r); r.n--; p.risorse = p.risorse.filter(x => x.n > 0);

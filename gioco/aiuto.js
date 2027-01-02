@@ -47,8 +47,9 @@ function strada(db, p, va) {
   }
   return null;
 }
-const zona = (p, z) => p.edificio ? s({ t: 'vai' }, tocca({ t: 'vai' }, `Tocca «Esci». Torni nelle zone dell'ambiente.`)) : s({ t: 'vai' }, { g: 'zona-' + z, testo: `Tocca la ${NOMI[z]}. Usi Percorrere per arrivarci.` });
-const spostati = (db, p, z) => conCarta(db, p, 'Percorrere', () => ({ ...zona(p, z), zona: z }));
+// Cambiare zona è gratis, una volta per turno.
+const domani = (p, poi) => p.cambiata ? attendi(p, 'Tocca «Fine turno». Hai già cambiato zona, lo rifarai nel prossimo turno.') : poi();
+const spostati = (db, p, z) => domani(p, () => ({ ...(p.edificio ? s({ t: 'vai' }, tocca({ t: 'vai' }, `Tocca «Esci». Torni nelle zone dell'ambiente.`)) : s({ t: 'vai', zona: z }, { g: 'zona-' + z, testo: `Tocca la ${NOMI[z]}. È gratis, una volta per turno.` })), zona: z }));
 // Porta in un ambiente e in una zona. Restituisce null quando ci sei già.
 function vai(db, p, va, z) {
   if (typeof va === 'string') { const n = va; va = x => x === n; }
@@ -66,7 +67,7 @@ function vai(db, p, va, z) {
 function entra(db, p, nome) {
   if (p.edificio === nome) return null;
   const amb = db.trova('Edifici', nome).Ambiente.match(/#\d\d/)[0];
-  return vai(db, p, amb, 's') || conCarta(db, p, 'Percorrere', () => s({ t: 'vai', edificio: nome }, tocca({ t: 'vai', edificio: nome }, `Tocca ${nome}, accanto alle zone.`)));
+  return vai(db, p, amb, 's') || domani(p, () => s({ t: 'vai', edificio: nome }, tocca({ t: 'vai', edificio: nome }, `Tocca ${nome}, accanto alle zone.`)));
 }
 
 /* ---------- ottenere le cose ---------- */
@@ -124,7 +125,7 @@ function prendiTopic(db, p, codice, n) {
 function scambio(db, p, x) {
   const n = +x.Nozioni, t = topic(p, x.Topic), i = db.Scambi.filter(k => k.Edificio === x.Edificio).indexOf(x), a = { t: 'scambia', i };
   if (!t || t.noz < n) return prendiTopic(db, p, x.Topic, n);
-  return entra(db, p, x.Edificio) || nelGuizzo(p, t) || (/^Scambio/.test(p.fasciaE) && p.fase === 'azione' ? s(a, apri(['edificio'], `Tocca ${x.Edificio}. L'E20 è caduto su Scambio.`), tocca(a, `Tocca «Scambia» accanto a ${x.Premio.replace(/^Raccolta · | \(.*| A\d\d$/g, '')}.`)) : attendi(p, 'Tocca «Fine turno». Gli scambi si aprono quando l\'E20 cade su Scambio.'));
+  return entra(db, p, x.Edificio) || nelGuizzo(p, t) || s(a, apri(['edificio'], `Tocca ${x.Edificio}.`), tocca(a, `Tocca «Scambia» accanto a ${x.Premio.replace(/^Raccolta · | \(.*| A\d\d$/g, '')}.`));
 }
 // Fra le Conoscenze che danno la stessa cosa, prima quella di un Topic che si ha già, poi la meno costosa.
 // La Conoscenza cercata adesso su un Topic: la prima che manca lungo la catena.
@@ -177,10 +178,10 @@ function tratta(db, p, cod) {
   const t = M.trattamento(db, p, r), a = { t: 'tratta', codice: cod }; if (!t) return parla(db, p, cod);
   return alBanco(db, p, t.banco) || s(a, apri(['risorsa', cod], `Tocca ${r.nome}, tra le risorse.`), tocca(a, 'Tocca «Tratta».'));
 }
-// Donare: prima si porta il valore che serve, poi si aspetta la fascia Donazione.
+// Donare: prima si porta il valore che serve, poi si va nell'edificio.
 function dona(db, p, ed, fam, val) {
-  const r = p.risorse.find(x => x.fam === fam && x.n * M.valore(p, x) + (/^Donazione/.test(p.fasciaE) ? p.doni?.[fam] || 0 : 0) >= val), a = r && { t: 'dona', codice: r.codice }; if (!r) return raccogli(db, p, p.risorse.find(x => x.fam === fam)?.codice || dellaFamiglia(db, p, fam));
-  return entra(db, p, ed) || (/^Donazione/.test(p.fasciaE) && p.fase === 'azione' ? s(a, apri(['edificio'], `Tocca ${ed}. L'E20 è caduto su Donazione.`), tocca(a, `Tocca «Dona 1» accanto a ${r.nome}.`)) : attendi(p, "Tocca «Fine turno». Si dona quando l'E20 cade su Donazione."));
+  const r = p.risorse.find(x => x.fam === fam && x.n * M.valore(p, x) + (p.edificio === ed ? p.doni?.[fam] || 0 : 0) >= val), a = r && { t: 'dona', codice: r.codice }; if (!r) return raccogli(db, p, p.risorse.find(x => x.fam === fam)?.codice || dellaFamiglia(db, p, fam));
+  return entra(db, p, ed) || s(a, apri(['edificio'], `Tocca ${ed}.`), tocca(a, `Tocca «Dona 1» accanto a ${r.nome}.`));
 }
 function parlaCon(db, p, nome) {
   const e = p.entita.find(x => x.nome === nome && !x.ostile), l = db.trova('Entità', nome).Linguaggio; if (!e) return cerca(db, p, nome);
@@ -293,11 +294,11 @@ export function prossimo(db, p, segue) {
 }
 function mossa(db, p, c) {
   punta = mira(db, p, c.se);
-  const da = x => ({ ...p, prova: null, scelta: null, azioni: 0, fase: 'azione', ...x }); // la stessa situazione a turno libero, per sapere che cosa servirà dopo
+  const da = x => ({ ...p, prova: null, scelta: null, azioni: 0, cambiata: false, fase: 'azione', ...x }); // la stessa situazione a turno libero, per sapere che cosa servirà dopo
   if (p.prova) {
     const v = p.prova, es = v.esito, d = Math.abs(v.ak - v.ka), t = v.per.t, r = db.trova('Abilità', v.carta), a = { t: 'accetta' };
-    const z = t === 'percorrere' && (v.per.edificio ? 's' : libero(db, da({ amb: v.per.amb, zona: '', edificio: null }), c).zona || 's');
-    const male = v.fallita || (t === 'percorrere' ? (z === 's' && es === 'KA') || (z === 'i' && es === 'AK') : t === 'conversa' ? es !== 'AKA' : t === 'impara' ? es === 'KA' : /^(Niente|Non lavori)/.test(r['Esito ' + es]));
+    const z = t === 'percorrere' && (libero(db, da({ amb: v.per.amb, zona: '', edificio: null }), c).zona || 's');
+    const male = v.fallita || (t === 'percorrere' ? p.cambiata && (z === 's' && es === 'KA') || (z === 'i' && es === 'AK') : t === 'conversa' ? es !== 'AKA' : t === 'impara' ? es === 'KA' : /^(Niente|Non lavori)/.test(r['Esito ' + es]));
     if (male && es !== 'AKA' && d < 4 && p.extra + p.energeni > d) return s({ t: 'colmare' }, tocca({ t: 'colmare' }, `Tocca «Colma». Con ${d} Energen${d > 1 ? 'i' : 'o'} ottieni l'esito migliore.`));
     return s(a, tocca(a, 'Leggi che cosa ottieni, poi tocca «Continua».'));
   }
@@ -320,8 +321,8 @@ function mossa(db, p, c) {
   if (M.esausto(p)) return dormi(db, p);
   if (p.incasso) for (const t of p.guizzo) if (t?.t === 'topic') { const i = M.rametto(db, p, t).findIndex(r => !r.presa && !r.manca.length && (!punta || punta.some(k => k.Conoscenza === r.testo))), a = { t: 'conoscenza', topic: t.id, i }; if (i >= 0) return s(a, apri(['topic', t.id], `Hai un Incasso. Tocca il Topic ${t.nome}.`), tocca(a, 'Tocca «Prendi» accanto alla Conoscenza.')); }
   if (p.noz) { const v = p.guizzo.filter(t => t?.t === 'topic'), t = v.find(k => c.se.includes(k.codice)) || v.find(k => punta?.[0].Codice === k.codice) || v[0], a = t && { t: 'nozione', i: p.guizzo.indexOf(t) }; if (t) return s(a, apri(['topic', t.id], `Hai ${p.noz} Nozioni da assegnare. Tocca il Topic ${t.nome}.`), tocca(a, 'Tocca «Mettine 1 qui».')); }
-  const h = libero(db, p, c), gratis = ['piano', 'guizzo'].includes(h.a.t);
+  const h = libero(db, p, c), gratis = ['piano', 'guizzo'].includes(h.a.t), libera = h.a.t === 'dona' || (h.a.t === 'vai' && !h.a.amb); // queste non spendono l'azione
   if (gratis || h.a.t === 'riposa') return h;
   if (p.fase === 'inizio') return attendi(p);
-  return p.azioni ? fine(p, 'Hai già agito. Tocca «Fine turno».') : h;
+  return p.azioni && !libera ? fine(p, 'Hai già agito. Tocca «Fine turno».') : h;
 }

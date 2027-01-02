@@ -44,7 +44,7 @@ Serve a: Ottieni il Topic Arcano «La Prima Linfa».
   - Prendi il Topic La Colonia interiorizzando C01 dentro un edificio.
   - Con quel Topic nel Guizzo conversa. Con 2 Nozioni e un Incasso prendi la Conoscenza «Altri doni».
 - rep 3 = Arriva a Reputazione +3 con la Colonia
-  - Dona 2 unità di Resina di Gemma alla Bottega nello stesso turno, sulla fascia Donazione.
+  - Dona 2 unità di Resina di Gemma alla Bottega nello stesso turno.
 - topic E01 3 = Porta il Topic Quercis a 3 Nozioni
   - Con il Topic Quercis nel Guizzo conversa, oppure interiorizza Quercis quando è vicino.
 
@@ -132,7 +132,6 @@ Quando nomina la Nespula dice sempre «questa».
 ### Dadi
 - Tremito: AKA | non sa Altri doni
 - Tremito: AKA | rep 3 e non topic E01 3
-- E20: Donazione | edificio Bottega e famiglia Legante 2
 
 ### Guida
 - [edificio] {carta-Interiorizzare} Ogni edificio porta il codice della sua comunità, C01. Interiorizzalo per avere il Topic La Colonia. §interiorizzare

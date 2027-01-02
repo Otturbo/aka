@@ -85,13 +85,13 @@ Ogni Abilità appartiene a una sola categoria, indicata da un'icona accanto al n
 Per un personaggio, una CD su una categoria si applica alla Prova delle Abilità di quella categoria; una CD sui Colpi si applica ai dadi dei Colpi. Per un'Entità, si applica al lancio del suo Dado (vedi Comportamento).
 | Categoria | Cosa raccoglie | Personaggi | Entità |
 | Interiore | Agire su di sé: pensieri, ricordi, postura | Interiorizzare | si difende |
-| Movimento | Spostarsi, avvicinarsi o allontanarsi, superare passaggi | Percorrere, Presenza, superare ostacoli | si avvicina, si allontana |
+| Movimento | Spostarsi, avvicinarsi o allontanarsi, superare passaggi | Cambiare zona, Percorrere, Presenza, superare ostacoli | si avvicina, si allontana |
 | Manualità | Mettere le mani su qualcosa: materia, risorse, oggetti, pareti | raccolta, Crafting, Campo Base, aprire un passaggio | ripara, raccoglie, ricarica |
 | Contatto | Agire su qualcuno toccandolo | Mosse in mischia, curare, innestare | danno o Condizione da vicino |
 | Distanza | Agire su qualcuno senza toccarlo | conversare, linguaggi e gesti, Mosse a distanza | insegna, conversa, danno o richiamo da lontano |
 
 ### Carte Topic
-I Topic servono alle conversazioni con le Entità e raccolgono ciò che il personaggio impara. Formano il mazzo del Repertorio, fino a 12 carte. Ogni Topic ha una categoria — Luogo, Entità, Ostacolo, Arte, Comunità o Arcano —, il codice del suo soggetto e un nome scelto dal giocatore. Ogni carta ha spazio per 3 Conoscenze: raggiunto il limite non se ne scrivono altre e non se ne sostituisce nessuna. Per continuare si crea una seconda carta dello stesso Topic (vedi Progressione — Topic).
+I Topic servono alle conversazioni con le Entità e raccolgono ciò che il personaggio impara. Formano il mazzo del Repertorio, fino a 12 carte. Ogni Topic ha una categoria — Luogo, Entità, Ostacolo, Arte, Comunità o Arcano —, il codice del suo soggetto e un titolo scritto dal giocatore: la frase con cui inizierebbe un discorso su quell'argomento. Il titolo si può cambiare quando si vuole. Ogni carta ha spazio per 3 Conoscenze: raggiunto il limite non se ne scrivono altre e non se ne sostituisce nessuna. Per continuare si crea una seconda carta dello stesso Topic (vedi Progressione — Topic).
 
 ### Carte Mosse
 L'Arsenale è il mazzo del combattimento: fino a 8 Mosse. Ogni Mossa ha: nome, requisito, facce, effetto e incastro.
@@ -103,11 +103,14 @@ Ogni personaggio parte con le due Mosse istintive. Le altre si imparano solo dop
 Il Guizzo sono i due slot carta dell'Area Personale: il flusso dei pensieri del personaggio. Accanto ci sono due mazzi, il Repertorio (Topic) e l'Arsenale (Mosse). Nel Guizzo ci sono sempre due carte scoperte, prese dalla cima di questi mazzi. Le carte che ci entrano non costano Energeni.
 Quando almeno un'Entità è ingaggiata puoi usare le carte nel Guizzo: un Topic per conversare, una Mossa per combattere. Nel Guizzo possono stare un Topic e una Mossa insieme: puoi passare dalla conversazione allo scontro, o tentare di calmare un'Entità a metà combattimento, senza cambiare modalità.
 Una Mossa usata torna in fondo all'Arsenale. Un Topic resta nel Guizzo finché conversi su di lui: lo sostituisci quando vuoi, o quando un effetto te lo impone, e torna in fondo al Repertorio. Al posto di una carta che esce riveli la prima carta di un mazzo a tua scelta.
-All'inizio del tuo turno puoi spendere 1 Energeno per riordinare: sposti le carte che vuoi tra Repertorio, Arsenale, Guizzo, Conscio e Onirux, e scegli l'ordine dei mazzi. Durante il Crafting la carta Topic con la ricetta occupa entrambi gli slot del Guizzo.
+Le Nozioni si mettono solo sui Topic nel Guizzo. Un Topic nel Repertorio tiene quelle che ha già.
+All'inizio del tuo turno puoi spendere 1 Energeno per riordinare: sposti le carte che vuoi tra Repertorio, Arsenale, Guizzo, Conscio e Onirux, e scegli l'ordine dei mazzi. Cambiare solo l'ordine è gratis.
+Carta nuova — quando prendi un Topic o una Mossa puoi riordinare gratis Repertorio, Arsenale e Guizzo fino alla fine del turno. Quando prendi un'Abilità puoi riordinare gratis Conscio e Onirux.
+ Durante il Crafting la carta Topic con la ricetta occupa entrambi gli slot del Guizzo.
 
 ### Onirux
 Sul tavolo tieni ciò che usi: fino a 7 Abilità nel Conscio, una nello Slot Abilità, fino a 12 Topic nel Repertorio e fino a 8 Mosse nell'Arsenale. Tutto il resto che possiedi va nell'Onirux, un mazzo a parte che puoi consultare quando vuoi. Anche le carte scartate e i nutrienti finiti vanno nell'Onirux.
-Dopo un Riposo puoi scambiare liberamente carte tra il tavolo e l'Onirux. Lo stesso puoi fare a inizio turno, quando riordini. Un Topic che torna nell'Onirux perde le Nozioni accumulate su quella carta.
+Dopo un Riposo puoi scambiare liberamente carte tra il tavolo e l'Onirux. Lo stesso puoi fare a inizio turno, quando riordini. Puoi anche preparare gli scambi tra Conscio e Onirux in ogni momento, pure nel turno degli altri: valgono dal tuo prossimo turno e si pagano allora. Un Topic che torna nell'Onirux perde le Nozioni accumulate su quella carta.
 
 ## Simboli
 
@@ -201,7 +204,7 @@ Lanciare la bilancia — la posizione degli indicatori non si sceglie: si lancia
 | Indicatore sul | D4 | D6 | D8 | D10 | D12 |
 Se anche il secondo polo fa 11–12, il D12 resta al primo e il secondo va sul D10. La bilancia si lancia a inizio partita e alla fine di ogni Riposo (vedi Riposo).
 Nutrienti e Condizioni possono spostare l'indicatore. Un indicatore che dovrebbe salire e non può, perché è già sul D12 o perché il D12 è occupato, torna sul D4.
-Colmare — la bilancia non si aggiusta prima del lancio: dopo il lancio puoi pagare Energeni Extra per trasformare l'esito in AKA (vedi Prove).
+Colmare — la bilancia non si aggiusta prima del lancio: dopo il lancio puoi pagare Energeni per trasformare l'esito in AKA (vedi Prove).
 
 ## Specie
 Identifica le abilità e le mosse esclusive della sua specie; alcune prove richiedono una specie precisa.
@@ -226,15 +229,15 @@ Rigenerante, Riparabile, Esauribile — dicono come tornano le cariche di un ogg
 ## Energeni
 Gli Energeni sono la capacità d'azione del personaggio. La griglia ha tre file da quattro caselle: le prime due contengono gli Energeni normali, la terza gli Energeni Extra (EX).
 Prima e seconda fila: Energeni normali — Terza fila: Energeni Extra. La Fatica occupa le caselle partendo dalla prima casella della prima fila.
-Energeni normali — pagano le conseguenze con il simbolo Energeno, le Prove fallite, i dadi dei Colpi fuori dalla Mossa, le Azioni Bonus e le Risposte.
-Energeni Extra — si guadagnano con il Riposo o con effetti speciali. Si spendono come gli Energeni normali e sono i soli che pagano la seconda azione del turno, Colmare, i dadi in più nei Colpi e il secondo lancio.
+Energeni normali — pagano le conseguenze con il simbolo Energeno, le Prove fallite, i dadi dei Colpi fuori dalla Mossa, le Azioni Bonus e le Risposte. Pagano anche Colmare, quando gli Extra non bastano.
+Energeni Extra — si guadagnano con il Riposo o con effetti speciali. Si spendono come gli Energeni normali e sono i soli che pagano la seconda azione del turno, i dadi in più nei Colpi e il secondo lancio.
 Gli Energeni si spendono dalla fila più alta disponibile, da destra verso sinistra.
 
 ### Risposte
 Le Risposte sono le Azioni Bonus usate fuori dal proprio turno, durante il turno di un altro personaggio o di un'Entità. Costano un Energeno.
 
 ### Condizione Esausto
-Diventi Esausto quando la Fatica raggiunge la seconda fila, quando arriva una terza Condizione Letale o quando una Letale supera il 6. Da Esausto il personaggio può eseguire solo Risposte, non turni normali. Le Entità ingaggiate passano a distanza 3. Si smette di essere Esausti solo con il Riposo. Da Esausto puoi comunque fare la Siesta; se dopo ti restano Fatiche nella seconda fila, resti Esausto.
+Diventi Esausto quando la Fatica raggiunge la seconda fila, quando arriva una terza Condizione Letale o quando una Letale supera il 6. Da Esausto il personaggio può eseguire solo Risposte, non turni normali. Le Entità ingaggiate passano a distanza 3. Si smette di essere Esausti solo con il Riposo, che da Esausto si fa ovunque ti trovi, anche con un'Entità vicina. Da Esausto puoi comunque fare la Siesta; se dopo ti restano Fatiche nella seconda fila, resti Esausto.
 
 ## Recupero e fatica
 Gli Energeni si recuperano in tre modi.
@@ -277,7 +280,7 @@ AK e KA hanno una sola conseguenza, indicata dal simbolo sul sigillo accanto all
 Se una conseguenza non si può applicare, paghi 1 Energeno.
 
 ### Colmare
-Dopo il lancio puoi pagare tanti Energeni Extra quanta è la differenza fra i due dadi: la Prova vale come AKA, anche per la bilancia, quindi scendono entrambi gli indicatori. Così un esito sfavorevole diventa il migliore, se hai abbastanza Extra.
+Dopo il lancio puoi pagare tanti Energeni quanta è la differenza fra i due dadi. Spendi prima gli Extra, poi quelli normali. La Prova vale come AKA, anche per la bilancia, quindi scendono entrambi gli indicatori. Così un esito sfavorevole diventa il migliore, se hai abbastanza Energeni.
 
 ### CD nelle Prove
 Nelle Prove la CD funziona in modo proprio, perché i dadi sono due e gli esiti tre:
@@ -300,7 +303,7 @@ Riepilogo — Prove
 ▸ Prevale AK → esito AK e la sua conseguenza.
 ▸ Prevale KA → esito KA e la sua conseguenza.
 ▸ Pareggio → AKA: esito centrale, entrambi gli indicatori −1, nessuna conseguenza.
-▸ Colmare: Energeni Extra pari alla differenza fra i dadi → vale AKA.
+▸ Colmare: Energeni pari alla differenza fra i dadi, prima gli Extra → vale AKA.
 ▸ CD+: rilanci un dado a scelta. CD−: se esce AKA, rilanci un dado a scelta.
 ▸ Si fallisce solo per una limitazione, dell'Abilità o delle Condizioni: 1 Energeno e nessun effetto.
 ▸ Condizioni: la Prova fallisce se la loro somma supera il dado più alto, o il più basso se una è Letale.
@@ -317,8 +320,9 @@ Un gruppo si forma quando i personaggi sono nello stesso ambiente e decidono di 
 
 ## Turno del personaggio
 Nel proprio turno, ogni personaggio segue questa sequenza:
-• Se ti trovi in Zona Variante, in Zona Impervia o in un Edificio, lancia l'E20, anche se hai Entità ingaggiate. È l'unico momento del turno in cui si lancia per la zona.
+• Se ti trovi in Zona Variante, in Zona Impervia o in un Edificio, lancia l'E20, anche se hai Entità ingaggiate. È l'unico momento del turno in cui si lancia per la zona. Se più personaggi sono nello stesso ambiente, lancia solo il primo che comincia il turno e il numero vale per tutti fino alla fine del giro. Ognuno lo legge sulla riga della propria zona e applica l'effetto alla propria area. Un Edificio conta come un luogo a parte.
 • Se vuoi, spendi 1 Energeno per riordinare carte e mazzi.
+• Una volta per turno, quando vuoi, cambia zona (vedi Cambiare zona). È gratis e non spende l'azione.
 • Fai un'azione: conversare, attaccare, creare, raccogliere o usare un'altra Abilità. Puoi farne una seconda spendendo 1 Energeno Extra. Le Azioni Bonus si aggiungono e costano 1 Energeno ciascuna.
 • Alla fine, se vuoi, recupera Energeni con il D12 mettendo 1 Fatica. Poi cambiano i numeri delle Condizioni che hanno una freccia.
 
@@ -326,14 +330,16 @@ Nel proprio turno, ogni personaggio segue questa sequenza:
 Ogni personaggio le possiede sempre e contano nel limite del Conscio. Alcune Abilità acquisite possono sostituirne una.
 | Abilità | Categoria | Clessidra | Cosa fa |
 | Presenza | Movimento | Piena | Ti avvicini a un'Entità o te ne allontani |
-| Percorrere | Movimento | Vuota | Sposta il personaggio tra zone, ambienti ed edifici |
+| Percorrere | Movimento | Vuota | Ti porta in un altro ambiente |
 | Interiorizzare | Interiore | Vuota | Prende il Topic di un codice, il suo Istinto o una Nozione |
 
 ### Presenza
 Serve ad avvicinarti a un'Entità nella tua area o ad allontanartene. Prima del lancio dici se ti avvicini o ti allontani.
 ▸ Prevale AK — ti sposti di 1.
-▸ Prevale KA — vai fino in fondo: a 1 se ti avvicini, a 3 se ti allontani.
+▸ Prevale KA — scegli tra distanza 1 e distanza 3.
 ▸ AKA — vai dove vuoi.
+Allontanarsi da tutte — con 2 o più Entità ingaggiate puoi allontanarti da tutte con una sola Prova. Con AK ognuna si allontana di 1. Con KA vanno tutte a 3. Con AKA scegli 2 o 3 per tutte.
+Mandare via — con una sola Prova fai uscire dall'area le Entità a distanza 3 che scegli, anche ostili. Riesce con ogni esito.
 
 ### Distanza
 Sotto ogni spazio Entità c'è una griglia da 1 a 3. Il cubo viola segna quanto sei lontano da quell'Entità.
@@ -352,8 +358,11 @@ Più personaggi possono ingaggiare la stessa Entità, se sono nella stessa zona 
 Chi affianca usa Presenza e mette il D10 delle decine del proprio colore sotto quella carta, sulla plancia di chi l'ha ingaggiata per primo. La casella dice a che distanza è, il numero in alto è la sua Pazienza, quindi 60 vuol dire 6. Il dado è uno, quindi si affianca una sola Entità alla volta.
 Per conversare insieme serve lo stesso Topic. I danni sono in comune e si segnano sulla traccia della carta. Quando l'Entità attacca, se la riga non specifica altrimenti, colpisce solo chi ha la carta.
 
+### Cambiare zona
+Una volta per turno, nel tuo turno, puoi passare da una zona all'altra dello stesso ambiente, entrare in un Edificio dalla Zona di Sosta o uscirne. Uscendo scegli in quale zona vai. Non serve una Prova e non spende l'azione. Una Condizione che blocca il Movimento te lo impedisce.
+
 ### Percorrere
-Prova per spostarsi tra le zone della carta Ambiente, verso un altro ambiente o in un Edificio. L'esito dice in quale zona puoi arrivare, anche in un nuovo ambiente.
+Prova per andare in un altro ambiente. Si parte dalla Zona Variante o dalla Zona Impervia, mai dalla Sosta. L'esito dice in quale zona del nuovo ambiente puoi arrivare.
 ▸ Prevale AK — in Zona Variante o di Sosta.
 ▸ Prevale KA — in Zona Variante o Impervia.
 ▸ AKA — in una zona qualsiasi.
@@ -365,11 +374,11 @@ Si usa davanti a una carta con un codice che si trova nella tua plancia: la cart
 Da un codice puoi prendere tre cose.
 ▸ Topic — la carta Topic del soggetto. Se la tua è già piena (3 Conoscenze) ne crei una seconda.
 ▸ Istinto — l'Abilità che porta quel codice. C'è solo per gli ostacoli e le Condizioni.
-▸ 1 Nozione — sul Topic di quel codice, se lo possiedi.
+▸ 1 Nozione — sul Topic di quel codice, se è nel Guizzo.
 ▸ Prevale AK — ne prendi due. La conseguenza è 1 Fatica.
 ▸ Prevale KA — ne prendi una.
 ▸ AKA — ne prendi due.
-Quando ne prendi due puoi scegliere anche due Nozioni.
+Quando ne prendi due puoi scegliere anche due Nozioni. Un Topic appena creato può entrare subito nel Guizzo, al posto di una carta che torna nel suo mazzo. Lo scambio è gratis, e il Topic può ricevere la Nozione.
 ⚠ OCCHIO!
 I Topic Arcano fanno eccezione: nessuna carta porta un codice K, quindi si ottengono al Crocchio, dalle Entità Uniche o dalle Aspirazioni, senza Interiorizzare.
 
@@ -394,13 +403,13 @@ Ogni volta che il ciclo avanza si cambia la carta Ciclo, e ogni cambio è anche 
 | Tipo di Riposo | Avanzamento del Ciclo |
 | Siesta | +1 ciclo |
 | Dormita | +2 cicli |
-Quando cambia la carta Ciclo si lancia il D20: il risultato indica le condizioni atmosferiche per il periodo seguente. Il ciclo può modificare le tabelle E20, la disponibilità di risorse e altri elementi dell'Arcante specificati nell'Ecosistema.
+Quando cambia la carta Ciclo si lancia il D20 per il meteo. Ogni carta Ciclo ha il suo: con un numero basso non succede niente, con uno alto arriva il tempo di quella fase, scritto sulla carta. Vale fino al prossimo avanzamento del Ciclo. Il ciclo può modificare le tabelle E20, la disponibilità di risorse e altri elementi dell'Arcante specificati nell'Ecosistema.
 ⚠ OCCHIO!
-Il ciclo avanza solo quando tutti i personaggi hanno riposato. Se un gruppo fa Dormita e un altro Siesta, il gruppo della Siesta continua a giocare mentre quello della Dormita è fermo e non partecipa.
+Il ciclo avanza solo quando tutti i personaggi hanno riposato, anche in momenti diversi. Chi ha già riposato può aspettare gli altri oppure tornare a giocare dal giro dopo: tiene gli effetti del Riposo, e il suo Riposo conta lo stesso per il ciclo. Se riposa di nuovo prima che il ciclo avanzi, conta solo l'ultimo Riposo.
 
 ## Ambiente
 Ogni Ambiente ha un carattere, risorse e pericoli propri. Ogni giocatore tiene nella propria plancia la carta Ambiente dell'ambiente in cui si trova il suo personaggio, girata in orizzontale, con accanto la carta Bioma attiva.
-La Prova di Percorrere si fa quando ci si sposta tra zone e quando si cambia ambiente dalla Zona di Sosta.
+Tra le zone ci si sposta gratis, una volta per turno. Per cambiare ambiente si fa la Prova di Percorrere, dalla Zona Variante o Impervia.
 
 ### Tipo di ambiente
 Ogni ambiente ha una parola e un simbolo, stampati sul fronte della carta accanto alla Zona di Sosta e sul Campo Base. Dicono come si riposa in quel luogo.
@@ -425,7 +434,7 @@ Il risultato 20 dell'E20 è sempre a parte: non si legge la carta Bioma, ma si l
 Alcune Conoscenze e Aspirazioni permettono di influenzare il lancio dell'E20. Se la carta Topic corrispondente è in gioco a faccia in su, prima del lancio il giocatore può decidere di aggiungere il dado indicato dalla carta. Se il risultato di quel dado è superiore a quello dell'E20, accade quanto specificato dalla Conoscenza o dall'Aspirazione. Salvo diversa indicazione, l'effetto sostituisce il risultato dell'E20; alcune carte specificano invece che si aggiunge.
 
 ### Zona Variante
-Puoi incontrare chi abita l'ambiente, trovare qualcosa o ricevere un piccolo disturbo.
+Puoi incontrare chi abita l'ambiente, trovare qualcosa o ricevere un piccolo disturbo. Da qui puoi partire per un altro ambiente.
 Se ti trovi qui all'inizio del tuo turno, lancia l'E20 e confronta il risultato con i range indicati sul lato Variante della carta Bioma attiva. Il risultato indica quale slot si attiva: l'Entità o l'effetto descritto entra in gioco nell'area del personaggio.
 Risultato 20: consulta la carta territorio Tra le opzioni possibili: lancio su tabella E20 di un bioma specifico, evento unico, Entità o ostacolo specifico, o altro.
 I range specifici sono indicati su ogni carta Bioma. CD+ e CD− si applicano normalmente al lancio.
@@ -433,19 +442,19 @@ I range specifici sono indicati su ogni carta Bioma. CD+ e CD− si applicano no
 Il ciclo attivo può modificare le probabilità; alcune risorse compaiono solo con certe condizioni atmosferiche. Il comportamento di ogni Entità incontrata dipende dai suoi tratti, non dalla categoria dell'incontro.
 
 ### Zona Impervia
-È la parte più difficile dell'ambiente. Da qui si superano gli ostacoli.
+È la parte più difficile dell'ambiente. Da qui si superano gli ostacoli e si può partire per un altro ambiente.
 Se ti trovi qui all'inizio del tuo turno, lancia l'E20 e confronta il risultato con i range del lato Impervio della carta Bioma attiva.
 Gli Ostacoli non hanno una carta propria. L'uscita che sbarrano ne riporta il nome e il codice O, che si trova anche negli slot del lato Impervio della carta Bioma. Finché sei in quella Zona Impervia puoi Interiorizzarli.
-Per spostarsi verso un altro ambiente o edificio, con ostacoli, serve trovarsi qui e superare la prova dell'Abilità specifica di quell’Ostacolo.
+Per spostarsi verso un altro ambiente con un ostacolo serve trovarsi qui e superare la prova dell'Abilità specifica di quell’Ostacolo.
 Anche in Zona Impervia il risultato 20 è speciale: non si legge la carta Bioma ma si consulta la carta territorio, come in Zona Variante.
 Passaggi segreti — non compaiono sulle carte Ambiente: li conosce solo chi possiede la Conoscenza che li descrive, scritta con la doppia freccia (per esempio «La vena cava: #12 ↔ #08»). Un passaggio scoperto con una Conoscenza vale nei due sensi.
 
 ### Zona di Sosta
-Puoi riposare al Campo Base, entrare negli Edifici e ripartire. Negli ambienti più difficili il riposo è meno sicuro.
-Per spostarsi verso un altro ambiente o Edificio senza ostacoli serve trovarsi qui e usare Percorrere.
+Puoi riposare al Campo Base ed entrare negli Edifici. Negli ambienti più difficili il riposo è meno sicuro.
+Da qui non si parte per un altro ambiente: prima si va in Zona Variante o Impervia.
 
 ## Edifici
-Gli edifici sono carte Bioma speciali, accessibili dalla Zona di Sosta tramite la parola chiave "edificio". Si entra con Percorrere: con AK o AKA la carta edificio prende il posto delle carte Bioma dell'ambiente per chi entra e si colloca nello stesso slot, accanto alla carta Ambiente. Anche spostarsi tra edifici nello stesso ambiente richiede Percorrere. Un Edificio è considerato Zona di Sosta, ma non puoi allestirci il Campo Base.
+Gli edifici sono carte Bioma speciali, accessibili dalla Zona di Sosta tramite la parola chiave "edificio". Entrare e uscire sono cambi di zona, quindi sono gratis, una volta per turno. La carta edificio prende il posto delle carte Bioma dell'ambiente per chi entra e si colloca nello stesso slot, accanto alla carta Ambiente. Un Edificio è considerato Zona di Sosta, ma non puoi allestirci il Campo Base.
 Ogni edificio è un luogo di scambio e interazione, specializzato in un tipo di premio:
 | Edificio | Cosa offre |
 | Amporio | oggetti (nutrienti inclusi) |
@@ -454,9 +463,11 @@ Ogni edificio è un luogo di scambio e interazione, specializzato in un tipo di 
 | Aringo | mosse e stili |
 | Bottega | ricette e Banchi da Lavoro |
 | Gilda | aspirazioni |
-Dentro un edificio si tira l'E20 come nelle altre zone: il risultato cade in una fascia che indica cosa si può fare quel turno. Le fasce cambiano da edificio a edificio (sono nell'Ecosistema): in genere una abilita lo scambio (prendere un premio dell'edificio), una abilita la donazione alla comunità, le altre sono effetti propri dell'edificio.
-Ogni premio è elencato nella tabella scambi dell'Ecosistema: ciò che si ottiene (oggetto, conoscenza, topic, mossa, ricetta o aspirazione) e il suo sblocco, scritto con gli stessi segni dei rametti delle Conoscenze (vedi Progressione — Comprensione). Qui ogni Topic è indicato con il suo codice o la sua categoria, perché non c'è un Topic di partenza: per esempio «C01 ◆ 3 · volto +2 della Colonia». I Topic nominati devono essere nel Guizzo. Sulla fascia di scambio, se si soddisfa lo sblocco si prende il premio, senza tiro (scambio deterministico): le Nozioni impiegate si consumano, la Reputazione resta. La Reputazione si accresce donando, sulla fascia di donazione, quando una Conoscenza indica che quella donazione la fa guadagnare.
-L'edificio è a tutti gli effetti una zona dell'ambiente: le regole di Percorrere e dell'E20 valgono anche lì.
+In un edificio puoi scambiare e donare in ogni tuo turno.
+Scambiare — è un'azione: soddisfi lo sblocco di un premio e lo prendi.
+Donare — non spende l'azione. Ogni edificio accetta ogni risorsa, 1 unità alla volta, quante ne vuoi.
+E20 — si lancia a inizio turno come nelle altre zone, ma porta solo un evento, diverso da edificio a edificio. Nella fascia più ampia non succede niente.
+Ogni premio è elencato nella tabella scambi dell'Ecosistema: ciò che si ottiene (oggetto, conoscenza, topic, mossa, ricetta o aspirazione) e il suo sblocco, scritto con gli stessi segni dei rametti delle Conoscenze (vedi Progressione — Comprensione). Qui ogni Topic è indicato con il suo codice o la sua categoria, perché non c'è un Topic di partenza: per esempio «C01 ◆ 3 · volto +2 della Colonia». I Topic nominati devono essere nel Guizzo. Se si soddisfa lo sblocco si prende il premio, senza tiro: le Nozioni impiegate si consumano, la Reputazione resta. La Reputazione sale di 1 quando doni, nello stesso turno, il valore che una tua Conoscenza indica come gradito in quell'edificio. Succede al massimo una volta per turno per ogni Famiglia. Gli altri doni non danno niente in cambio.
 
 ### Amporio
 L'Amporio offre oggetti (nutrienti inclusi). Oltre allo scambio, mette a disposizione oggetti per soglia di Reputazione: ogni soglia sulla traccia -5/+5 della carta Topic della comunità sblocca un insieme di oggetti. Alcuni richiedono anche Nozioni sul Topic di un'Entità Unica: lo sblocco si scrive come negli scambi.
@@ -496,7 +507,8 @@ Dove e come si può allestire lo dice il tipo di ambiente (vedi Tipo di ambiente
 Il ciclo avanza nel momento in cui tutti i personaggi riposano nel Campo Base — non alla fine del riposo stesso. Se il riposo viene interrotto, il ciclo è già avanzato.
 
 ## Riposo
-Due tipi, con effetti e avanzamento del ciclo diversi.
+Con un'Entità a distanza 1 o 2 non si può riposare, salvo da Esausto. Quando riposi, tutte le Entità lasciano la tua area, anche le ostili e le Uniche. Se un E20 interrompe il Riposo, chi entra con quel lancio resta.
+Ci sono due tipi di Riposo, con effetti e avanzamento del ciclo diversi.
 Siesta (+1 ciclo) — al termine si scelgono 2 opzioni tra:
 • Togliere 4 Fatiche, partendo dall'ultima messa.
 • Rimuovere 1 Condizione dalla faccia chiara, oppure stabilizzare 1 Letale.
@@ -733,6 +745,7 @@ Se l'Essenza della risorsa è tra quelle gradite a chi la riceve — lo dicono l
 ## Raccolta di risorse
 Ogni carta di raccolta riguarda una sola risorsa e dice tutto: dove o da chi si prende, a quale condizione, i dati da copiare sul token e quante unità prendi con AK, AKA e KA. Porta il codice R della risorsa.
 Raccogliere — è un'azione. Con la carta nello Slot Abilità, nel posto giusto, fai la Prova, poi gira il token sul nuovo numero di unità. Se la carta indica un dado, lancialo per sapere quante unità trovi. Quelle oltre il massimo si perdono, quindi un Contenitore fa rendere di più la stessa carta.
+Posti pieni — raccogli lo stesso, poi scegli quale risorsa lasciare. Puoi anche rinunciare a quella nuova. Quella che lasci si perde. Vale anche per le risorse trovate con l'E20.
 AKA rende sempre di più. Tra AK e KA una via è quella giusta e l'altra rende meno o niente. Ognuna ha la sua conseguenza.
 Raccogliere da un'Entità Esausta funziona allo stesso modo, con la carta di quella risorsa.
 
@@ -793,12 +806,13 @@ Gira il token sull'altra faccia: tutte le unità passano all'altro polo. La Cono
 Spendi 1 unità di una Famiglia presente nella ricetta dell'oggetto e scegli:
 ▸ togli un cubo danno dall'oggetto;
 ▸ oppure, se l'oggetto è Riparabile, aggiungi un cubo carica, senza superare il suo Tier.
+Una Conoscenza può dare a un oggetto un altro modo di ricaricarsi. Per esempio il Bastone da Sentinella si ricarica con la Resina di Gemma, anche lontano da un Banco.
 
 # Progressione
 In A.K.A. non si sale di livello. Si acquisiscono carte. Ogni tipo ha il proprio percorso.
 
 ## Topic
-Un Topic è un argomento che il personaggio conosce: serve a conversare e raccoglie ciò che impara. Per crearne uno usa Interiorizzare davanti al suo soggetto, cioè una carta con un codice che si trova nella tua plancia: prendi una carta Topic, scrivi il codice del soggetto. Il nome lo scegli tu.
+Un Topic è un argomento che il personaggio conosce: serve a conversare e raccoglie ciò che impara. Per crearne uno usa Interiorizzare davanti al suo soggetto, cioè una carta con un codice che si trova nella tua plancia: prendi una carta Topic, scrivi il codice del soggetto. Come titolo scrivi la frase con cui inizieresti un discorso su quell'argomento.
 Il codice è alfanumerico e si trova sulla carta del soggetto e nell'Ecosistema: la lettera indica la categoria, il numero il soggetto. Per esempio E04 è l'Entità numero 4 dell'Ecosistema. Il codice dice quale carta in gioco corrisponde al Topic e dove trovare nell'Ecosistema il suo rametto delle Conoscenze.
 | Lettera | Categoria |
 | L | Luogo |
@@ -811,7 +825,7 @@ Il codice è alfanumerico e si trova sulla carta del soggetto e nell'Ecosistema:
 | Categoria | Il soggetto è… | Conoscenze che può contenere |
 | Luogo | il bioma attivo nell'ambiente in cui ti trovi | le carte di raccolta delle sue risorse; passaggi verso altri ambienti; Entità, Eventi e Banchi da Lavoro del bioma; Abilità per Percorrere in quel bioma |
 | Entità | un'Entità ingaggiata, comune o Unica | le carte di raccolta delle sue risorse; i suoi Topic di interesse; i nutrienti che può consumare; a cosa reagisce; per un'Entità Unica, dove trovarla (rimanda alla sua tabella Routine) |
-| Ostacolo | un Ostacolo della carta Bioma, quando l'E20 attiva il suo slot | le Abilità per superarlo |
+| Ostacolo | un Ostacolo, finché sei nella Zona Impervia da cui si supera | le Abilità per superarlo |
 | Arte | il Banco da Lavoro a cui ti trovi, oppure un oggetto | le ricette che vengono da quel Banco o da quell'oggetto |
 | Comunità | la comunità dell'edificio in cui ti trovi | come guadagnare Reputazione; le Essenze che gradisce. La carta porta anche la traccia di Reputazione |
 | Arcano | nessuno: si ottiene al Crocchio, dalle Entità Uniche o dalle Aspirazioni | le Abilità dell'Arcante e come ottenerle |
@@ -886,7 +900,7 @@ Le Condizioni di un'Entità stanno sulla colonna che non sta usando
 ## Rimozione delle condizioni
 Una Condizione si rimuove con il suo Istinto, con ciò che è scritto sulla targa, con il Riposo o quando il valore scende sotto l'1. Oggetti, Abilità e risultati E20 possono abbassarne il numero.
 ▸ Avvilito si toglie anche quando cambi il Topic nel Guizzo.
-▸ Secromone e Sopraffatto scendono di 1 invece di salire, se nell'area non ci sono Entità Chemosegno.
+▸ Secromone scende di 1 invece di salire, se nell'area non ci sono Entità Chemosegno.
 
 ## Limite condizioni
 Personaggi ed Entità hanno due posti per le Condizioni. Sulla plancia sono sopra la bilancia, su un'Entità sono sulla colonna della carta che non sta usando.
@@ -896,11 +910,11 @@ Quando i posti sono pieni e arriva un'altra Condizione:
 ▸ Se hai già due Letali, diventi Esausto. Un'Entità diventa Esausta.
 | Lieve | Letale | Effetto | Si rimuove con |
 | Intrappolato | Stritolato ▲ | Non puoi usare Movimento | Svincolo S01 |
-| Appiccicoso ▼, parte da 5 | Invischiato | Non puoi usare Manualità | Strappo S02 |
+| Appiccicoso ▼, parte da 2 | Invischiato | Non puoi usare Manualità | Strappo S02 |
 | Contuso | Fratturato | Quando subisci danni, ne subisci 1 in più | Impacco S03 |
 | Mente Annebbiata ▼ | Delirante | CD− a Interiore | Lucidità S05 |
 | Avvilito | Disperato | CD− a Distanza, conversazione compresa | Coraggio S06 |
-| Secromone ▲ | Sopraffatto ▲ | Nessun altro effetto | Spurgo S07 |
+| Secromone ▲ | Sopraffatto ▼ | Nessun altro effetto | Spurgo S07 |
 | Sbilanciato ▼ | Travolto ▼ | CD− a Movimento e ai Colpi | Scende da sola |
 | Afflosciato ▼ | Svuotato ▼ | CD− ai Colpi di Contatto | Scende da sola, o consumando un nutriente |
 Due Condizioni partono dalla faccia Letale.

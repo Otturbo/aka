@@ -64,11 +64,10 @@ Spina aspetta al bordo del cerchio. Indica due segni nella corteccia, uno per ch
   - Ripeti quello che hai fatto per Frustata e scegli Arrotolarsi.
 
 ### Dadi
-- Percorrere: AK | una volta, amb #10 e zona s
 - Spina: Insegna | non mossa Arrotolarsi
 
 ### Guida
-- [edificio Aringo] {=edificio} Nell'Aringo si combatte senza perdere Reputazione. Sulla fascia Scambio puoi anche prendere altre Mosse, con le Nozioni sul Topic Custodi. §edifici
+- [edificio Aringo] {=edificio} Nell'Aringo si combatte senza perdere Reputazione. Puoi anche scambiare e prendere altre Mosse, con le Nozioni sul Topic Custodi. §edifici
 - [mossa Frustata] Frustata e Arrotolarsi sono Mosse Rampicante. Si usano solo con lo Stile Rampicante nello Slot Abilità. §stili
 
 ## Passo 2 · Germoglio
