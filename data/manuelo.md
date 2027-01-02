@@ -106,7 +106,7 @@ Una Mossa usata torna in fondo all'Arsenale. Un Topic resta nel Guizzo finché c
 Le Nozioni si mettono solo sui Topic nel Guizzo. Un Topic nel Repertorio tiene quelle che ha già.
 All'inizio del tuo turno puoi spendere 1 Energeno per riordinare: sposti le carte che vuoi tra Repertorio, Arsenale, Guizzo, Conscio e Onirux, e scegli l'ordine dei mazzi. Cambiare solo l'ordine è gratis.
 Carta nuova — quando prendi un Topic o una Mossa puoi riordinare gratis Repertorio, Arsenale e Guizzo fino alla fine del turno. Quando prendi un'Abilità puoi riordinare gratis Conscio e Onirux.
- Durante il Crafting la carta Topic con la ricetta occupa entrambi gli slot del Guizzo.
+Durante il Crafting la carta Topic con la ricetta occupa entrambi gli slot del Guizzo.
 
 ### Onirux
 Sul tavolo tieni ciò che usi: fino a 7 Abilità nel Conscio, una nello Slot Abilità, fino a 12 Topic nel Repertorio e fino a 8 Mosse nell'Arsenale. Tutto il resto che possiedi va nell'Onirux, un mazzo a parte che puoi consultare quando vuoi. Anche le carte scartate e i nutrienti finiti vanno nell'Onirux.
@@ -348,7 +348,7 @@ Sotto ogni spazio Entità c'è una griglia da 1 a 3. Il cubo viola segna quanto 
 | 2 · Vicina | Mosse e Abilità di Distanza, conversare compreso |
 | 3 · Lontana | L'Entità è nella tua area, ma non è ingaggiata |
 A distanza 1 o 2 l'Entità è ingaggiata.
-▸ Un'Entità che entra nell'area sta a distanza 3, salvo che il risultato del bioma, un suo tratto o l'Abilità usata dicano altro.
+▸ Un'Entità che entra nell'area sta a distanza 3, salvo che il risultato del bioma, il meteo, un suo tratto o l'Abilità usata dicano altro.
 ▸ Un'Entità neutra a distanza 1 perde 1 Pazienza alla fine di ogni tuo turno.
 ▸ Un'Entità ostile usa le azioni di Contatto solo a distanza 1. Se è più lontana, si avvicina di 1.
 ▸ Allontanare di N sposta la distanza di N caselle. Un'Entità che si allontana si sposta di 1; da 3 lascia l'area.
