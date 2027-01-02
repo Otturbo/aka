@@ -666,7 +666,8 @@ Ogni faccia scritta sulla Mossa accetta un dado con quel valore. Se le copri tut
 
 ### Secondo lancio e incastri
 Nello stesso attacco puoi lanciare di nuovo i Colpi con l'altra Mossa del Guizzo: costa 1 Energeno Extra.
-Incastro — se la prima Mossa indica la seconda e hai coperto almeno una faccia, il secondo lancio non costa l'Extra. Vale una volta per turno; dopo una Mossa difensiva vale nel turno seguente.
+Incastro — se la prima Mossa indica la seconda e hai coperto almeno una faccia, il secondo lancio non costa l'Extra. Vale una volta per turno.
+Contrattacco — alcune Mosse difensive indicano una Mossa «nel turno dopo». Se ti sei difeso coprendo almeno una faccia, nel tuo prossimo turno quella Mossa non spende l'azione. Vale una volta e solo per la Mossa indicata, che deve essere nel Guizzo. Poi puoi fare la tua azione, anche un altro attacco.
 
 ### Innesco
 Ogni 6 attiva una volta l'effetto della Mossa, solo se hai coperto almeno una sua faccia. Se l'effetto applica una Condizione, ogni 6 in più alza il suo valore di 1.

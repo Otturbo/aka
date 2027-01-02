@@ -223,11 +223,12 @@ Ogni Mossa è Istintiva oppure appartiene a uno Stile. Una Mossa Istintiva si us
 Usare la carta Stile è una Prova che non spende la tua azione. Mette la carta nello Slot e dà un effetto ai prossimi Colpi. Con AKA scegli tu quale dei due.
 
 ## difendersi · Difendersi
-Parole: Mossa difensiva, difesa, parare
+Parole: Mossa difensiva, difesa, parare, contrattacco, Parata, Puntellarsi
 Una Mossa difensiva non ha bersaglio. Tocca la carta nel Guizzo e scegli **Difenditi**.
 I dadi che coprono una faccia restano sulla carta fino al tuo prossimo turno. Ognuno ferma i danni dei tipi scritti sulla Mossa.
 Se copri tutte le facce la Mossa è completa e ferma anche la Condizione che accompagna il danno.
 Con 1 Energeno Extra puoi difenderti e attaccare nello stesso turno.
+**Contrattacco**: se copri almeno una faccia con Parata, nel tuo prossimo turno Sgambetto non spende l'azione. Dopo Puntellarsi vale per Affondo. Le altre Mosse non contrattaccano. La Mossa deve essere nel Guizzo, e dopo puoi ancora fare la tua azione.
 
 ## sfidanti · Gli Sfidanti
 Parole: Sfidante, Aringo, torneo, Armatura, Reattiva, vacilla

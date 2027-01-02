@@ -571,11 +571,11 @@ function attacca(S, db, p, a) {
   if (!dif && e.dist > 2) return 'L\'Entità è lontana.';
   if (!dif && e.esausta) return `${e.nome} è già Esausta.`;
   if (m.Stile !== 'Istintiva' && !p.slot?.includes(m.Stile)) return `Serve lo Stile ${m.Stile} nello Slot Abilità.`;
-  const seguito = p.colpi?.giro === S.giro, gratis = seguito && p.colpi.coperte && db.trova('Mosse', p.colpi.mossa).Incastro === m.Nome && !p.colpi.incastro;
+  const contro = p.contro === m.Nome, seguito = !contro && p.colpi?.giro === S.giro && !p.colpi.contro, gratis = seguito && p.colpi.coperte && db.trova('Mosse', p.colpi.mossa).Incastro === m.Nome && !p.colpi.incastro;
   const extra = lim(Math.floor(+a.extra) || 0, 0, p.extra - (seguito && !gratis ? 1 : 0)), n = Math.min(9, secondaFila(p) + extra + p.bonus);
   if (seguito && !gratis && !p.extra) return 'Il secondo attacco costa 1 Energeno Extra.';
   if (n < 1) return 'Non hai Energeni nella seconda fila: recupera prima di attaccare.';
-  if (!seguito) { const no = usaAzione(p); if (no) return no; } else if (!gratis) p.extra--;
+  if (!seguito) { const no = usaAzione(p, contro); if (no) return no; if (contro) p.contro = ''; } else if (!gratis) p.extra--;
   p.extra -= extra; p.bonus = 0;
   const r = e && db.trova('Entità', e.nome), gia = e?.fugge, eff = m['Effetto (con il 6)']; if (!dif) diventaOstile(S, db, p, e);
   const voluto = forza(db, p, 'Colpi')?.split(' ') || [], dadi = Array.from({ length: n }, (_, i) => +voluto[i] || tira(6));
@@ -620,7 +620,7 @@ function attacca(S, db, p, a) {
   }
   if (e.riga && /si difende/i.test(cella(db, e).azione)) { conto.push([-d, `${e.nome} si difende e annulla tutto`]); d = 0; scrivi(S, p, `${e.nome} si difende e assorbe tutto`); }
   const altra = p.doppio && p.entita.find(x => x !== e && x.ostile && !x.esausta); if (altra) { altra.danni += d; scrivi(S, p, `colpisce anche ${altra.nome}`); } p.doppio = false;
-  e.danni += d; p.colpi = { giro: S.giro, dadi, esiti, mossa: m.Nome, danni: d, conto, facce: m.Facce, tot: e.danni, nero: e.nero, coperte, completa, incastro: gratis, nome: e.nome, esito: '', n: S.n++ };
+  e.danni += d; p.colpi = { giro: S.giro, dadi, esiti, mossa: m.Nome, danni: d, conto, facce: m.Facce, tot: e.danni, nero: e.nero, coperte, completa, contro, incastro: gratis, nome: e.nome, esito: '', n: S.n++ };
   if (gia && completa) { e.esausta = true; segna(p, 'esausta ' + e.nome); p.colpi.esito = `${e.nome} è Esausta.`; }
   else if (e.danni >= e.nero && !e.fugge) {
     const x = tira(facce(r.Dado));
@@ -635,10 +635,11 @@ export const scaldato = p => attrezzo(p)?.cariche > 0 && p.equip.Attrezzo.essenz
 
 /* ---------- turno e Riposo ---------- */
 
-// Una sola azione a turno, la seconda costa 1 Extra.
-function usaAzione(p) {
+// Una sola azione a turno, la seconda costa 1 Extra. Un Contrattacco non la spende.
+function usaAzione(p, gratis) {
   if (esausto(p)) return 'Sei Esausto: puoi solo riposare.';
   if (p.fase !== 'azione') return p.fase === 'inizio' ? 'Prima comincia il turno.' : 'Il tuo turno è finito.';
+  if (gratis) return;
   if (p.azioni > 0 && !p.extra) return 'Hai già agito. Una seconda azione costa 1 Energeno Extra.';
   if (p.azioni > 0) p.extra--;
   p.azioni++;
@@ -731,7 +732,9 @@ const AZIONI = {
   inizia(S, db, p) {
     if (esausto(p)) return 'Sei Esausto: puoi solo riposare.';
     if (p.fase !== 'inizio') return;
-    p.fase = 'azione'; p.cambiata = false; p.doni = {}; if (p.difesa?.rende) recupera(p, p.difesa.rende); p.difesa = null; p.guardia = p.incalza = p.bonus = 0; p.doppio = false; p.pianoFatto = false; if (p.piano) applicaPiano(S, p);
+    p.fase = 'azione'; p.cambiata = false; p.doni = {}; if (p.difesa?.rende) recupera(p, p.difesa.rende);
+    p.contro = p.difesa && db.trova('Mosse', p.difesa.mossa).Incastro.match(/^(.+), nel turno dopo$/)?.[1] || ''; // la sola Mossa con cui si contrattacca
+    p.difesa = null; p.guardia = p.incalza = p.bonus = 0; p.doppio = false; p.pianoFatto = false; if (p.piano) applicaPiano(S, p);
     if (p.aperto) for (const v of db.avventura.passi[p.passo].prendi) if (v.tipo === 'Entità' && v.sempre && vero(db, p, v.se)) accogli(S, db, p, v.nome);
     const l = p.condizioni.find(c => /perdi Energeni pari/.test(db.trova('Condizioni', c.nome).Effetto)); if (l) paga(S, p, l.v);
     if (p.zona !== 's' || p.edificio) lanciaE20(S, db, p);
