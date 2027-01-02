@@ -198,3 +198,6 @@ Fonte unica dei dati delle carte della Nespula: da qui si generano la companion 
 | 2026-12-31 | Gioco web | Oggetti · Bastone da Sentinella | 1 carica dà CD+ a Percorrere. Da Rigenerante a Riparabile: si ricarica con la Resina di Gemma. |
 | 2026-12-31 | Gioco web | Aspirazioni · Stretto è il passaggio | Vale in tutto il Capillare: i Tritumi entrano in Zona Variante (Humus), non in Zona Impervia (Coltura). |
 | 2026-12-31 | Gioco web | Rametti · Bastone da Sentinella | Nuova Conoscenza libera (1 Nozione): si ricarica con la Resina di Gemma. |
+| 2027-01-02 | Gioco web | Abilità · Percorrere | Porta solo in un altro ambiente: tra le zone e negli edifici ci si sposta gratis. |
+| 2027-01-02 | Gioco web | Edifici | Tolte le fasce Scambio e Donazione: si fanno in ogni turno. L'E20 porta solo un evento. |
+| 2027-01-02 | Gioco web | Ciclo · Meteo | Un meteo diverso per ogni fase, da 11 a 20: Brivido, Foschia, Corrente, Condensa. |
